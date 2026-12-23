@@ -68,7 +68,7 @@ def summarize_with_gemini(articles):
 {json.dumps(articles, ensure_ascii=False)}
 """
     response = client.models.generate_content(
-       model="gemini-3.5-flash-lite",,
+       model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
