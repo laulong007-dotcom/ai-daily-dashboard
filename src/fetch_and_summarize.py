@@ -16,8 +16,7 @@ RSS_FEEDS = [
     {"name": "Latent Space", "url": "https://www.latent.space/feed"},
     {"name": "Matt Wolfe (YT)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g"},
     {"name": "AI Explained (YT)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw"},
-    # YouTube 频道原生 RSS（将 CHANNEL_ID 替换为对应频道的 UC 开头 externalId 即可启用）：
-    # {"name": "Pixaroma (YT)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=CHANNEL_ID"},
+    {"name": "Pixaroma (YT)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ"},
 ]
 
 CATEGORIES = [
