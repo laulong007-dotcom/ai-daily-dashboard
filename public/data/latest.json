@@ -1,28 +1,28 @@
 {
   "date": "2026-12-23",
   "weekday": "周三",
-  "headline": "金融大模型与前沿智能体应用加速落地，多模态推理与端侧部署持续突破",
+  "headline": "多款前沿大模型与智能代理迎来重大更新，端侧部署与各垂直领域应用加速落地",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "OpenAI发布GPT-6.3 Astra",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI推出专为金融服务打造的ChatGPT新版本，集成GPT-6.3 Astra，大幅提升金融推理、搜索和公司筛选能力。",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates"
-        },
-        {
-          "title": "Claude 5.6系列发布",
+          "title": "Claude Opus/Sonnet 5.6 发布",
           "source": "Latent Space",
-          "summary": "Claude Opus 5.6与Sonnet 5.6实现SOTA大模型性能，同时带来智能成本的大幅下降。",
+          "summary": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，在提供 SOTA 智能水平的同时大幅降低了推理成本。",
           "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
         },
         {
-          "title": "Google发布EmbeddingGemma",
+          "title": "GPT-6.3 Astra 赋能金融",
+          "source": "OpenAI Blog",
+          "summary": "OpenAI 推出搭载 GPT-6.3 Astra 的全新 ChatGPT 金融服务版，增强了金融推理与搜索能力。",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates"
+        },
+        {
+          "title": "EmbeddingGemma 生物医学版发布",
           "source": "Google AI",
-          "summary": "Google推出面向生物医学领域的EmbeddingGemma模型，助力医疗健康领域的AI研究与应用。",
+          "summary": "谷歌推出面向生物医学领域的 EmbeddingGemma 模型，助力医疗健康领域的 AI 研究。",
           "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
         }
       ]
@@ -32,22 +32,22 @@
       "color": "#10B981",
       "items": [
         {
-          "title": "Devin登陆iPhone与iPad",
+          "title": "Devin 编码代理登陆 iOS",
           "source": "TechCrunch AI",
-          "summary": "Cognition将AI编程助手Devin带到移动端，开发者无需电脑即可随时委派任务和审查代码。",
+          "summary": "Cognition 将其 AI 编程代理 Devin 引入 iPhone 和 iPad，方便开发者随时随地处理代码任务。",
           "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
         },
         {
-          "title": "Friend AI吊坠推出代办服务",
-          "source": "TechCrunch AI",
-          "summary": "AI穿戴设备Friend新增网页浏览和购物代办功能，并转向每月999美元的高端订阅模式。",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+          "title": "谷歌金融 iOS App 上线",
+          "source": "Google AI",
+          "summary": "全新的谷歌金融应用登陆 iOS 平台，提供实时市场数据与即时 AI 洞察功能。",
+          "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
         },
         {
-          "title": "Meta构想AI代理社交网络",
+          "title": "Friend AI 吊坠推出代办服务",
           "source": "TechCrunch AI",
-          "summary": "Meta的未来社交愿景中，用户的AI助手将代表本人与亲友的AI进行互联和日程协调。",
-          "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
+          "summary": "AI 伴侣硬件 Friend 推出网页浏览与购物代办功能，并转向高级订阅模式。",
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
         }
       ]
     },
@@ -56,58 +56,52 @@
       "color": "#F59E0B",
       "items": [
         {
-          "title": "LFM3在端侧实现4.5倍加速",
+          "title": "LFM3 结合 DFlash2 提速",
           "source": "Hugging Face",
-          "summary": "通过DFlash2草稿器，LFM3模型在笔记本和手机端运行速度提升最高达4.5倍。",
+          "summary": "LFM3 模型通过 DFlash2 草稿器在笔记本和手机端实现高达 4.5 倍的推理速度提升。",
           "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         },
         {
-          "title": "GitHub Copilot自适应学习",
-          "source": "GitHub Blog",
-          "summary": "数据分析智能体迎来新突破，实现请求间自主学习，迈向自我进化分析代理的第一步。",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+          "title": "ComfyUI 集成 Ideogram 4.6",
+          "source": "Pixaroma (YT)",
+          "summary": "ComfyUI 接入 Ideogram 4.6 及 Ming Image 0.2，带来更强大的海报与信息图设计工作流。",
+          "url": "https://www.youtube.com/watch?v=M6HMmo-yrqA"
         }
       ]
     },
     {
       "name": "研究安全",
-      "color": "#EF4444",
+      "color": "#8B5CF6",
       "items": [
         {
-          "title": "OpenAI公布安全案例方法论",
+          "title": "OpenAI 公布安全案例更新",
           "source": "OpenAI Blog",
-          "summary": "OpenAI详细阐述如何利用安全案例来评估对齐、围堵和监控，从而决定是否开始或暂停训练运行。",
+          "summary": "OpenAI 详细介绍了如何利用安全案例（Safety Cases）来决定何时开始或暂停训练运行。",
           "url": "https://openai.com/index/openai-safety-cases-update"
         },
         {
-          "title": "GPT-Ada助力物理学研究",
+          "title": "GPT-Ada 助力物理学突破",
           "source": "OpenAI Blog",
-          "summary": "GPT-Ada成功协助物理学家对加速宇宙进行建模，并向实时模拟标准模型迈出关键一步。",
+          "summary": "研究显示，GPT-Ada 成功帮助物理学家对加速宇宙进行建模，并在实时模拟标准模型上取得进展。",
           "url": "https://openai.com/index/gpt-ada-physics"
-        },
-        {
-          "title": "AI实验室引发密码学争议",
-          "source": "TechCrunch AI",
-          "summary": "主流AI实验室近期引入的密码分析限制引发美国密码学界担忧，再次激起关于加密控制权的争论。",
-          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
         }
       ]
     },
     {
       "name": "行业动态",
-      "color": "#8B5CF6",
+      "color": "#EC4899",
       "items": [
         {
-          "title": "Y Combinator全面AI化转型",
+          "title": "Y Combinator 的 AI 转型",
           "source": "Latent Space",
-          "summary": "YC合伙人Jared Friedman分享YC如何重塑自身，如今AI初创公司在孵化期即可实现高额ARR。",
+          "summary": "YC 合伙人分享了孵化器如何全面转向 AI 原生，助力初创公司在早期实现数百万 ARR。",
           "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/"
         },
         {
-          "title": "OpenAI扩张加拿大版图",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI宣布在多伦多开设新办公室并进行本地招聘，深化AI技术在库存管理与金融文档中的应用。",
-          "url": "https://openai.com/index/opening-an-openai-office-in-canada"
+          "title": "AI 实验室引发加密战讨论",
+          "source": "TechCrunch AI",
+          "summary": "主要 AI 实验室近期对密码分析施加的限制，引发了美国密码学界关于加密控制权的激烈争论。",
+          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
         }
       ]
     }
