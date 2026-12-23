@@ -1,29 +1,29 @@
 {
   "date": "2026-12-23",
   "weekday": "周三",
-  "headline": "多款前沿大模型与智能代理迎来重大更新，端侧部署与各垂直领域应用加速落地",
+  "headline": "多款前沿大模型与智能代理迎来重大更新，AI Agent 加速向移动端及专业领域渗透",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "Claude Opus/Sonnet 5.6 发布",
-          "source": "Latent Space",
-          "summary": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，在提供 SOTA 智能水平的同时大幅降低了推理成本。",
-          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
-        },
-        {
-          "title": "GPT-6.3 Astra 赋能金融",
+          "title": "OpenAI 推出 GPT-6.3 Astra",
           "source": "OpenAI Blog",
-          "summary": "OpenAI 推出搭载 GPT-6.3 Astra 的全新 ChatGPT 金融服务版，增强了金融推理与搜索能力。",
+          "summary": "全新 ChatGPT 专为金融服务升级，内置 GPT-6.3 Astra，大幅增强金融推理、搜索及公司筛选能力。",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         },
         {
-          "title": "EmbeddingGemma 生物医学版发布",
-          "source": "Google AI",
-          "summary": "谷歌推出面向生物医学领域的 EmbeddingGemma 模型，助力医疗健康领域的 AI 研究。",
-          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+          "title": "Anthropic 发布 Claude Opus 5.6",
+          "source": "Latent Space",
+          "summary": "Claude Opus 5.6 与 Sonnet 5.6 正式发布，在保持 SOTA 智能水平的同时将成本降低 10 倍。",
+          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
+        },
+        {
+          "title": "GPT-Ada 助力物理学研究",
+          "source": "OpenAI Blog",
+          "summary": "GPT-Ada 协助物理学家成功建模加速宇宙，并向实时模拟标准模型迈出关键一步。",
+          "url": "https://openai.com/index/gpt-ada-physics"
         }
       ]
     },
@@ -32,22 +32,22 @@
       "color": "#10B981",
       "items": [
         {
-          "title": "Devin 编码代理登陆 iOS",
+          "title": "Cognition 将 Devin 引入移动端",
           "source": "TechCrunch AI",
-          "summary": "Cognition 将其 AI 编程代理 Devin 引入 iPhone 和 iPad，方便开发者随时随地处理代码任务。",
-          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
+          "summary": "AI 编程代理 Devin 现已登陆 iPhone 和 iPad，开发者可随时随地委派任务并审查代码。",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad"
         },
         {
-          "title": "谷歌金融 iOS App 上线",
-          "source": "Google AI",
-          "summary": "全新的谷歌金融应用登陆 iOS 平台，提供实时市场数据与即时 AI 洞察功能。",
-          "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
-        },
-        {
-          "title": "Friend AI 吊坠推出代办服务",
+          "title": "Friend AI 吊坠推出高端订阅",
           "source": "TechCrunch AI",
-          "summary": "AI 伴侣硬件 Friend 推出网页浏览与购物代办功能，并转向高级订阅模式。",
+          "summary": "AI 伴侣设备推出网页浏览与购物等帮办功能，转型为月费 999 美元的高端订阅服务。",
           "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+        },
+        {
+          "title": "Google Finance 推出 iOS 新应用",
+          "source": "Google AI",
+          "summary": "全新的 Google Finance 应用现已登陆 iOS，提供实时市场数据与即时 AI 投资洞察。",
+          "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
         }
       ]
     },
@@ -56,16 +56,22 @@
       "color": "#F59E0B",
       "items": [
         {
-          "title": "LFM3 结合 DFlash2 提速",
+          "title": "ComfyUI 集成 Ideogram 4.6",
+          "source": "Pixaroma (YT)",
+          "summary": "ComfyUI 引入 Ideogram 4.6 与 Ming Image 0.2，带来针对海报和信息图等设计的全新工作流。",
+          "url": "https://www.youtube.com/watch?v=M6HMmo-yrqA"
+        },
+        {
+          "title": "Liquid AI 发布 LFM3 优化方案",
           "source": "Hugging Face",
-          "summary": "LFM3 模型通过 DFlash2 草稿器在笔记本和手机端实现高达 4.5 倍的推理速度提升。",
+          "summary": "借助 DFlash2 架构，LFM3 在笔记本和手机上的运行速度提升最高可达 4.5 倍。",
           "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         },
         {
-          "title": "ComfyUI 集成 Ideogram 4.6",
-          "source": "Pixaroma (YT)",
-          "summary": "ComfyUI 接入 Ideogram 4.6 及 Ming Image 0.2，带来更强大的海报与信息图设计工作流。",
-          "url": "https://www.youtube.com/watch?v=M6HMmo-yrqA"
+          "title": "GitHub 数据分析代理自进化",
+          "source": "GitHub Blog",
+          "summary": "GitHub 探索让数据分析代理在请求间实现自主学习，迈向自我提升分析代理的第一步。",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
         }
       ]
     },
@@ -74,16 +80,16 @@
       "color": "#8B5CF6",
       "items": [
         {
-          "title": "OpenAI 公布安全案例更新",
+          "title": "OpenAI 更新安全评估案例方法",
           "source": "OpenAI Blog",
-          "summary": "OpenAI 详细介绍了如何利用安全案例（Safety Cases）来决定何时开始或暂停训练运行。",
+          "summary": "OpenAI 详细阐述了利用安全案例决定启动或暂停训练的具体标准，涵盖对齐与监控评估。",
           "url": "https://openai.com/index/openai-safety-cases-update"
         },
         {
-          "title": "GPT-Ada 助力物理学突破",
-          "source": "OpenAI Blog",
-          "summary": "研究显示，GPT-Ada 成功帮助物理学家对加速宇宙进行建模，并在实时模拟标准模型上取得进展。",
-          "url": "https://openai.com/index/gpt-ada-physics"
+          "title": "NSA 介入前沿 AI 模型安全监管",
+          "source": "AI Explained (YT)",
+          "summary": "随着美国政府认识到 AI 的严重性，美国国家安全局（NSA）开始参与前沿模型的暂停机制与管控。",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
         }
       ]
     },
@@ -92,16 +98,16 @@
       "color": "#EC4899",
       "items": [
         {
-          "title": "Y Combinator 的 AI 转型",
+          "title": "Y Combinator 全面重塑 AI 时代",
           "source": "Latent Space",
-          "summary": "YC 合伙人分享了孵化器如何全面转向 AI 原生，助力初创公司在早期实现数百万 ARR。",
-          "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/"
+          "summary": "YC 合伙人分享了孵化器如何进行激进的 AI 原生重塑，以及初创企业如何聚焦构建 Agent 市场。",
+          "url": "https://latent.space/p/yc-ai/"
         },
         {
-          "title": "AI 实验室引发加密战讨论",
-          "source": "TechCrunch AI",
-          "summary": "主要 AI 实验室近期对密码分析施加的限制，引发了美国密码学界关于加密控制权的激烈争论。",
-          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+          "title": "OpenAI 在加拿大设立新办公室",
+          "source": "OpenAI Blog",
+          "summary": "OpenAI 宣布在多伦多开设办公室并进行本地招聘，以支持当地企业应用 AI 管理业务。",
+          "url": "https://openai.com/index/opening-an-openai-office-in-canada"
         }
       ]
     }
