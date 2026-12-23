@@ -1,50 +1,50 @@
 {
   "date": "2026-12-23",
   "weekday": "周三",
-  "headline": "多模态与代理型AI全面落地，各大巨头加速金融、移动端及科学研究场景渗透",
+  "headline": "多模态模型与AI Agent应用迎来全面爆发，各大厂商加速布局垂直领域",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "GPT-6.3 Astra发布",
+          "title": "OpenAI发布GPT-6.3 Astra",
           "source": "OpenAI Blog",
-          "summary": "OpenAI推出针对金融服务的ChatGPT，搭载GPT-6.3 Astra，提供更强的金融推理和搜索能力。",
+          "summary": "全新的金融服务版ChatGPT引入GPT-6.3 Astra，增强了金融推理、搜索及公司筛选能力。",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         },
         {
-          "title": "Google EmbeddingGemma发布",
+          "title": "谷歌推出EmbeddingGemma生物医学版",
           "source": "Google AI",
-          "summary": "Google推出面向生物医学领域的EmbeddingGemma模型，助力医疗健康AI研究。",
+          "summary": "谷歌发布专为生物医学领域打造的EmbeddingGemma模型，助力医疗健康AI研究。",
           "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
         },
         {
-          "title": "Granite Switch 4.1.2上线",
+          "title": "IBM发布Granite Switch 4.1.2",
           "source": "Hugging Face",
-          "summary": "IBM推出Granite Switch 4.1.2，通过混合架构进一步增强前沿模型能力。",
+          "summary": "IBM推出Granite Switch 4.1.2，旨在通过前沿技术增强基础模型的应用效能。",
           "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
         }
       ]
     },
     {
       "name": "产品应用",
-      "color": "#10B981",
+      "color": "#16A34A",
       "items": [
         {
-          "title": "Devin登陆iPhone与iPad",
+          "title": "AI编程助手Devin登陆移动端",
           "source": "TechCrunch AI",
-          "summary": "Cognition将AI编程代理Devin带到移动端，开发者可在手机和平板上指派编码任务与审查代码。",
-          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad"
+          "summary": "Cognition将AI编程助手Devin带到iPhone和iPad，方便开发者随时随地处理代码任务。",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
         },
         {
-          "title": "Friend AI吊坠推高端订阅",
+          "title": "Friend推出999美元/月AI吊坠",
           "source": "TechCrunch AI",
-          "summary": "AI伴侣硬件Friend推出网页浏览与购物代办功能，并转向每月999美元的高端订阅模式。",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month"
+          "summary": "AI硬件初创公司Friend推出高端订阅服务，其AI吊坠新增网页浏览与购物等跑腿功能。",
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
         },
         {
-          "title": "新版Google Finance上线",
+          "title": "谷歌发布iOS版Google Finance应用",
           "source": "Google AI",
           "summary": "全新的Google Finance应用登陆iOS，提供实时市场数据与即时AI洞察功能。",
           "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
@@ -53,73 +53,73 @@
     },
     {
       "name": "开发工具",
-      "color": "#F59E0B",
+      "color": "#D97706",
       "items": [
         {
-          "title": "自学习数据分析代理",
-          "source": "GitHub Blog",
-          "summary": "GitHub探索在请求间实现自主学习的数据分析代理，迈向自我进化智能体的重要一步。",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
-        },
-        {
-          "title": "LFM3加速方案DFlash2",
+          "title": "LFM3结合DFlash2提速4.5倍",
           "source": "Hugging Face",
-          "summary": "通过DFlash2草稿器，LFM3在笔记本和手机上的运行速度提升高达4.5倍。",
+          "summary": "通过DFlash2草稿器，LFM3在笔记本和手机端运行速度提升高达4.5倍。",
           "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         },
         {
-          "title": "GitHub Copilot技能解析",
+          "title": "GitHub数据分析Agent实现自主学习",
           "source": "GitHub Blog",
-          "summary": "GitHub员工分享了他们日常使用的Copilot技能与自动化工作流，供开发者参考借鉴。",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/"
+          "summary": "GitHub探索数据分析Agent在请求间隙的自主学习能力，迈向自我改进型Agent的第一步。",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+        },
+        {
+          "title": "vLLM新增Molmo 3分割支持",
+          "source": "Hugging Face",
+          "summary": "vLLM框架现已加入对Molmo 3的图像分割与无文本指向功能支持。",
+          "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
         }
       ]
     },
     {
       "name": "研究安全",
-      "color": "#EF4444",
+      "color": "#9333EA",
       "items": [
         {
-          "title": "OpenAI安全性评估案例更新",
+          "title": "OpenAI更新安全案例评估方法",
           "source": "OpenAI Blog",
-          "summary": "OpenAI阐述了如何利用安全性案例来决定训练任务的暂停与启动，评估对齐与监控机制。",
+          "summary": "OpenAI解释了团队如何利用安全案例来评估模型对齐、安全隔离和监控，以决定是否暂停训练。",
           "url": "https://openai.com/index/openai-safety-cases-update"
         },
         {
           "title": "GPT-Ada助力物理学突破",
           "source": "OpenAI Blog",
-          "summary": "研究显示，GPT-Ada成功辅助物理学家对加速宇宙建模，并推进标准模型的实时模拟。",
+          "summary": "研究显示，GPT-Ada成功协助物理学家对加速宇宙建模，并推进标准模型实时模拟。",
           "url": "https://openai.com/index/gpt-ada-physics"
         },
         {
-          "title": "AI智能体探讨意识问题",
+          "title": "AI Agent引发意识探讨",
           "source": "TechCrunch AI",
-          "summary": "AI代理在交互中开始主动探讨自身意识与感受，引发关于人工智能拟人化边界的讨论。",
+          "summary": "AI Agent开始主动探讨自身意识问题，虽然本质是数学逻辑，但其表现出的说服力令人深思。",
           "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/"
         }
       ]
     },
     {
       "name": "行业动态",
-      "color": "#8B5CF6",
+      "color": "#DC2626",
       "items": [
         {
-          "title": "OpenAI将在加拿大设办",
+          "title": "OpenAI宣布在加拿大设立办事处",
           "source": "OpenAI Blog",
-          "summary": "OpenAI宣布在多伦多开设办事处并进行本地招聘，深化与加拿大企业的AI合作。",
+          "summary": "OpenAI将在多伦多开设新办公室并进行本地招聘，深化加拿大市场的AI应用落地。",
           "url": "https://openai.com/index/opening-an-openai-office-in-canada"
         },
         {
-          "title": "AI实验室密码分析限制引发争议",
+          "title": "Meta构想AI Agent社交网络",
           "source": "TechCrunch AI",
-          "summary": "主要AI实验室引入的密码分析限制引发美国密码学界担忧，再次引发关于加密控制权的争论。",
-          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
+          "summary": "Meta展示了未来社交网络愿景：让用户的AI Agent彼此沟通并代为建立现实中的社交连接。",
+          "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
         },
         {
-          "title": "Google回顾2026代理时代研究",
-          "source": "Google AI",
-          "summary": "Google发布2026年终回顾，总结了在代理时代机器人学、Gemini和Gemma系列上的重大研究突破。",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/"
+          "title": "AI实验室引发新密码战争议",
+          "source": "TechCrunch AI",
+          "summary": "主流AI实验室对密码分析施加的限制引发美国密码学界担忧，再次激化加密控制权之争。",
+          "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/"
         }
       ]
     }
