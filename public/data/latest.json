@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-23",
+  "weekday": "周三",
+  "headline": "今日精选 12 条 AI 动态：多模态推理与本地工作流工具集中更新",
+  "categories": [
+    {
+      "name": "模型发布",
+      "color": "#2563EB",
+      "items": [
+        {
+          "title": "开源视觉理解模型迎来新版本，长图与表格解析精度提升",
+          "source": "Hugging Face",
+          "summary": "新版本在保持显存占用不变的前提下，显著增强了文档排版还原与多语言 OCR 能力。",
+          "url": "https://example.com/news-1"
+        }
+      ]
+    },
+    {
+      "name": "开发工具",
+      "color": "#7C3AED",
+      "items": [
+        {
+          "title": "主流 AI 编程插件新增自动工作流与多仓库上下文同步",
+          "source": "GitHub Blog",
+          "summary": "支持跨项目引用设计规范与 API 文档，减少重复提示词配置。",
+          "url": "https://example.com/news-2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 早报资讯看板</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F4F5F7] text-gray-900 min-h-screen antialiased">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <header class="mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <span id="badge-date" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 border border-indigo-100">DAILY BRIEF</span>
+        <span class="text-xs text-gray-400">自动更新 · GitHub Pages</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 mb-2">AI 早报看板</h1>
+      <p id="headline" class="text-base text-gray-500 max-w-2xl">正在加载今日最新动态...</p>
+    </header>
+    <nav id="tabs" class="flex flex-wrap items-center gap-2 mb-8">
+      <button data-cat="ALL" class="tab-btn px-4 py-1.5 rounded-full text-sm font-medium bg-gray-900 text-white transition">全部</button>
+    </nav>
+    <main id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></main>
+    <footer class="mt-14 pt-6 border-t border-gray-200 text-center text-xs text-gray-400">
+      Powered by GitHub Actions &amp; Gemini · 点击卡片标题可直达原文
+    </footer>
+  </div>
+  <script>
+    let globalData = null;
+    let currentCat = "ALL";
+    async function loadDigest() {
+      try {
+        const res = await fetch("./data/latest.json?t=" + Date.now());
+        globalData = await res.json();
+        document.getElementById("badge-date").textContent = `DAILY BRIEF · ${globalData.date} ${globalData.weekday}`;
+        document.getElementById("headline").textContent = globalData.headline;
+        renderTabs();
+        renderCards();
+      } catch (err) {
+        document.getElementById("headline").textContent = "暂未找到今日数据，请先运行 GitHub Actions 生成 latest.json。";
+      }
+    }
+    function renderTabs() {
+      const tabs = document.getElementById("tabs");
+      const extra = globalData.categories.map(cat => `
+        <button data-cat="${cat.name}" class="tab-btn px-4 py-1.5 rounded-full text-sm font-medium bg-white text-gray-600 border border-gray-200 hover:bg-gray-100 transition flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full" style="background:${cat.color}"></span>
+          ${cat.name}
+        </button>
+      `).join("");
+      tabs.innerHTML += extra;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCat = btn.dataset.cat;
+          document.querySelectorAll(".tab-btn").forEach(b => {
+            b.classList.remove("bg-gray-900", "text-white", "border-transparent");
+            b.classList.add("bg-white", "text-gray-600", "border-gray-200");
+          });
+          btn.classList.remove("bg-white", "text-gray-600", "border-gray-200");
+          btn.classList.add("bg-gray-900", "text-white", "border-transparent");
+          renderCards();
+        });
+      });
+    }
+    function renderCards() {
+      const grid = document.getElementById("cards-grid");
+      const items = [];
+      globalData.categories.forEach(cat => {
+        if (currentCat === "ALL" || currentCat === cat.name) {
+          cat.items.forEach(item => items.push({ ...item, catName: cat.name, catColor: cat.color }));
+        }
+      });
+      grid.innerHTML = items.map(item => `
+        <article class="bg-white rounded-2xl p-5 border border-gray-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600">
+                <span class="w-2 h-2 rounded-full" style="background:${item.catColor}"></span>
+                ${item.catName}
+              </span>
+              <span class="text-[11px] font-medium text-gray-400 uppercase tracking-wide">${item.source}</span>
+            </div>
+            <a href="${item.url}" target="_blank" rel="noopener" class="block text-base font-semibold text-gray-900 hover:text-indigo-600 leading-snug mb-2 transition">${item.title}</a>
+            <p class="text-sm text-gray-500 leading-relaxed">${item.summary}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-100 flex justify-end">
+            <a href="${item.url}" target="_blank" rel="noopener" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">阅读原文 →</a>
+          </div>
+        </article>
+      `).join("");
+    }
+    loadDigest();
+  </script>
+</body>
+</html>
