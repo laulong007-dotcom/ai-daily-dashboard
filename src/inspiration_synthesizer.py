@@ -1,4 +1,4 @@
-"""Deep module synthesizing cross-channel InspirationBriefs from active Channel Digests."""
+"""Deep module synthesizing cross-channel InspirationBriefs and rolling InspirationArchive from active Channel Digests."""
 
 from __future__ import annotations
 
@@ -21,6 +21,9 @@ from src.digest_pipeline import (
 )
 
 INSPIRATIONS_FILENAME = "inspirations.json"
+INSPIRATIONS_HISTORY_FILENAME = "inspirations_history.json"
+DEFAULT_ARCHIVE_DAYS = 14
+DEFAULT_DEDUP_LOOKBACK_DAYS = 5
 
 
 @dataclass(frozen=True)
@@ -68,10 +71,12 @@ class InspirationResult:
     source_channels: tuple[str, ...]
     spark_count: int
     warnings: tuple[str, ...] = field(default_factory=tuple)
+    archive_path: Path | None = None
+    archived_days: int = 0
 
 
 class InspirationSynthesizer:
-    """Deep module turning Channel Digests into a validated InspirationBrief on disk."""
+    """Deep module turning Channel Digests into a validated InspirationBrief and rolling InspirationArchive."""
 
     def __init__(
         self,
@@ -81,6 +86,8 @@ class InspirationSynthesizer:
         retry_wait_seconds: float = DEFAULT_RETRY_WAIT_SECONDS,
         sleep_fn: Callable[[float], None] = time.sleep,
         now_fn: Callable[[], datetime.datetime] = default_beijing_now,
+        archive_days: int = DEFAULT_ARCHIVE_DAYS,
+        dedup_lookback_days: int = DEFAULT_DEDUP_LOOKBACK_DAYS,
     ) -> None:
         self._summarizer = summarizer
         self._data_dir = Path(data_dir)
@@ -88,6 +95,8 @@ class InspirationSynthesizer:
         self._retry_wait_seconds = retry_wait_seconds
         self._sleep_fn = sleep_fn
         self._now_fn = now_fn
+        self._archive_days = max(1, archive_days)
+        self._dedup_lookback_days = max(0, dedup_lookback_days)
 
     def synthesize(self, channels: Sequence[ChannelSpec]) -> InspirationResult:
         warnings: list[str] = []
@@ -99,19 +108,97 @@ class InspirationSynthesizer:
         today = now.date()
         weekday = WEEKDAYS_ZH[today.weekday()]
 
-        prompt = self._build_prompt(channel_summaries, today, weekday)
+        archive_entries = self._load_archive(warnings)
+        recent_sparks = self._extract_recent_sparks(archive_entries, today.isoformat())
+
+        prompt = self._build_prompt(channel_summaries, today, weekday, recent_sparks)
         raw_payload = self._summarize_with_retry(prompt)
         brief = self._normalize_brief(raw_payload, today, weekday, warnings)
 
         out_path = self._data_dir / INSPIRATIONS_FILENAME
         self._write_json_atomically(out_path, brief)
 
+        updated_entries = self._merge_archive_entries(archive_entries, brief)
+        archive_path = self._data_dir / INSPIRATIONS_HISTORY_FILENAME
+        archive_payload = {
+            "updatedAt": today.isoformat(),
+            "maxDays": self._archive_days,
+            "entries": updated_entries,
+        }
+        self._write_json_atomically(archive_path, archive_payload)
+
         return InspirationResult(
             output_path=out_path,
             source_channels=tuple(entry["channelId"] for entry in channel_summaries),
             spark_count=len(brief["sparks"]),
             warnings=tuple(warnings),
+            archive_path=archive_path,
+            archived_days=len(updated_entries),
         )
+
+    def _load_archive(self, warnings: list[str]) -> list[dict]:
+        path = self._data_dir / INSPIRATIONS_HISTORY_FILENAME
+        if not path.exists():
+            return []
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            entries = raw.get("entries") if isinstance(raw, dict) else None
+            if not isinstance(entries, list):
+                warnings.append(f"灵感历史归档格式异常（{path.name}），已忽略旧归档并重建。")
+                return []
+            valid: list[dict] = []
+            for entry in entries:
+                if (
+                    isinstance(entry, dict)
+                    and isinstance(entry.get("date"), str)
+                    and entry["date"].strip()
+                    and isinstance(entry.get("sparks"), list)
+                ):
+                    valid.append(entry)
+            return valid
+        except Exception as exc:  # noqa: BLE001 - never block synthesis on corrupt archive
+            warnings.append(f"灵感历史归档读取失败，已忽略旧归档并重建：{exc}")
+            return []
+
+    def _extract_recent_sparks(
+        self, archive_entries: Sequence[dict], today_iso: str
+    ) -> list[dict]:
+        if self._dedup_lookback_days <= 0:
+            return []
+        prior_entries = sorted(
+            (e for e in archive_entries if str(e.get("date", "")).strip() != today_iso),
+            key=lambda e: str(e.get("date", "")),
+            reverse=True,
+        )[: self._dedup_lookback_days]
+
+        recent: list[dict] = []
+        for entry in prior_entries:
+            entry_date = str(entry.get("date", "")).strip()
+            for spark in entry.get("sparks", []):
+                if not isinstance(spark, dict):
+                    continue
+                title = str(spark.get("title", "")).strip()
+                if title:
+                    recent.append(
+                        {
+                            "date": entry_date,
+                            "lensLabel": str(spark.get("lensLabel", "")).strip() or "✦ 灵感",
+                            "title": title,
+                        }
+                    )
+        return recent
+
+    def _merge_archive_entries(
+        self, existing_entries: Sequence[dict], new_brief: dict
+    ) -> list[dict]:
+        by_date: dict[str, dict] = {}
+        for entry in existing_entries:
+            date_key = str(entry.get("date", "")).strip()
+            if date_key:
+                by_date[date_key] = entry
+        by_date[new_brief["date"]] = new_brief
+        ordered = [by_date[key] for key in sorted(by_date.keys(), reverse=True)]
+        return ordered[: self._archive_days]
 
     def _load_source_digests(
         self, channels: Sequence[ChannelSpec], warnings: list[str]
@@ -157,15 +244,28 @@ class InspirationSynthesizer:
         channel_summaries: Sequence[dict],
         today: datetime.date,
         weekday: str,
+        recent_sparks: Sequence[dict] = (),
     ) -> str:
         lens_rules = "\n".join(
-            f"- lens=\"{lens.id}\" ({lens.label}): {lens.guidance}" for lens in LENSES
+            f'- lens="{lens.id}" ({lens.label}): {lens.guidance}' for lens in LENSES
         )
+        dedup_block = ""
+        if recent_sparks:
+            lines = "\n".join(
+                f"- [{item['date']}] {item['lensLabel']}：{item['title']}"
+                for item in recent_sparks
+            )
+            dedup_block = (
+                "\n跨天去重约束（最近几期已经写过的角度，禁止重复，请切换全新切入点或换用其他资讯组合）：\n"
+                f"{lines}\n"
+            )
+
         source_json = json.dumps(list(channel_summaries), ensure_ascii=False)
         return (
             "你是一位极具洞察力的跨界创意策展人。请阅读下方今天各频道的真实资讯，\n"
             "不要复述新闻，而是为读者提炼 4 张高浓度「今日灵感卡（Spark）」，每张对应一个固定思维透镜：\n"
-            f"{lens_rules}\n\n"
+            f"{lens_rules}\n"
+            f"{dedup_block}\n"
             "要求：\n"
             "1. 严格输出 4 条 sparks，分别覆盖上述 4 个 lens ID。\n"
             "2. title 简短有锋芒（22字以内）；one_liner 为 1 句适合放进早报邮件顶部的浓缩启发（45字以内）。\n"

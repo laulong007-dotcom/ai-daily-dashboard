@@ -587,6 +587,53 @@
     .inspiration-view[hidden] {
       display: none;
     }
+    .inspiration-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .history-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding: 2px 0;
+    }
+    .history-pills::-webkit-scrollbar { display: none; }
+    .history-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease-spring);
+    }
+    .history-pill:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .history-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .history-pill.bookmark-pill {
+      color: #B45309;
+      border-color: #FDE68A;
+      background: #FFFBEB;
+    }
+    .history-pill.bookmark-pill.active {
+      background: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
     .inspiration-intro {
       background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
       color: #F8FAFC;
@@ -631,6 +678,13 @@
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
+    .spark-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .spark-lens {
       display: inline-flex;
       align-items: center;
@@ -641,6 +695,11 @@
       border-radius: 999px;
       background: var(--surface-subtle);
       border: 1px solid var(--border);
+    }
+    .spark-date-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
     }
     .spark-title {
       font-size: 19px;
@@ -680,7 +739,6 @@
       color: var(--ink-secondary);
     }
     .spark-sources {
-      margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid #F1F5F9;
       display: flex;
@@ -718,6 +776,44 @@
       text-overflow: ellipsis;
       white-space: nowrap;
       max-width: 240px;
+    }
+    .spark-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spark-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+    .spark-action-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+    .spark-action-btn.bookmarked {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+      color: #B45309;
+    }
+    .spark-action-btn.copied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #166534;
     }
 
     /* 05 | 卡片空间展开详情浮层 */
@@ -973,7 +1069,9 @@
 
   <script>
     const INSPIRATION_CHANNEL_ID = 'inspirations';
+    const BOOKMARKS_TAB_ID = '__bookmarks__';
     const STORAGE_KEY = 'ai_daily_bento_order_v1';
+    const BOOKMARKS_STORAGE_KEY = 'ai_daily_spark_bookmarks_v1';
 
     let channelsMap = {};
     let channelsList = [];
@@ -984,6 +1082,8 @@
     let searchKeyword = '';
     let sourceChartInstance = null;
     let categoryChartInstance = null;
+    let inspirationEntries = [];
+    let selectedInspirationTab = '';
 
     function animateNumber(el, target, duration = 650) {
       const startTime = performance.now();
@@ -1238,122 +1338,340 @@
       return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
     }
 
-    function renderInspirations(data) {
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(BOOKMARKS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveBookmarks(list) {
+      try {
+        localStorage.setItem(BOOKMARKS_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getSparkKey(date, spark) {
+      return `${date || 'unknown'}::${spark.lens || ''}::${spark.title || ''}`;
+    }
+
+    function isBookmarked(key) {
+      return loadBookmarks().some((item) => item.id === key);
+    }
+
+    function toggleBookmark(date, weekday, spark) {
+      const key = getSparkKey(date, spark);
+      const current = loadBookmarks();
+      const exists = current.some((item) => item.id === key);
+      const next = exists
+        ? current.filter((item) => item.id !== key)
+        : [{ id: key, date: date || '', weekday: weekday || '', savedAt: Date.now(), spark }, ...current];
+      saveBookmarks(next);
+      return !exists;
+    }
+
+    function buildSparkPrompt(spark, date) {
+      const sourcesText = (Array.isArray(spark.sources) ? spark.sources : [])
+        .map((s) => `- [${s.channel || '情报源'}] ${s.title || ''} (${s.url || ''})`)
+        .join('\n');
+      return [
+        '我想基于这条今日灵感做一次深度展开和 15 分钟微实验，请帮我一起推进：',
+        '',
+        `【日期】${date || '今日'}`,
+        `【思维透镜】${spark.lensLabel || '✦ 灵感'}`,
+        `【灵感标题】${spark.title || ''}`,
+        spark.oneLiner ? `【一句话启发】${spark.oneLiner}` : '',
+        spark.insight ? `【底层逻辑】${spark.insight}` : '',
+        spark.experiment ? `【15 分钟微实验】${spark.experiment}` : '',
+        sourcesText ? `【触发原资讯】\n${sourcesText}` : '',
+        '',
+        '请先帮我把上面的 15 分钟微实验拆成 3 个可直接执行的具体步骤，并给我一个最容易落地的切入模板。',
+      ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== '')).join('\n');
+    }
+
+    function buildSparkMarkdown(spark, date) {
+      const sourcesLines = (Array.isArray(spark.sources) ? spark.sources : [])
+        .map((s) => `- [${s.channel || '情报源'}] [${s.title || '原文'}](${s.url || ''})`)
+        .join('\n');
+      return [
+        `### ${spark.lensLabel || '✦ 灵感'} · ${spark.title || ''}`,
+        date ? `> 日期：${date}` : '',
+        '',
+        spark.oneLiner ? `**核心启发**：${spark.oneLiner}` : '',
+        spark.insight ? `\n${spark.insight}` : '',
+        spark.experiment ? `\n- **⏱ 15 分钟微实验**：${spark.experiment}` : '',
+        sourcesLines ? `\n**引爆源**：\n${sourcesLines}` : '',
+      ].filter(Boolean).join('\n');
+    }
+
+    async function copyTextWithFeedback(text, btn, defaultLabel) {
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(ta);
+      }
+      if (ok) {
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+          btn.classList.remove('copied');
+        }, 1600);
+      }
+    }
+
+    function buildSparkCard(spark, date, weekday, idx, showDateTag) {
+      const accentColor = spark.color || '#4F46E5';
+      const card = document.createElement('article');
+      card.className = 'spark-card wake';
+      card.style.borderTopColor = accentColor;
+      card.style.animationDelay = `${Math.min(idx * 0.06, 0.3)}s`;
+
+      const head = document.createElement('div');
+      head.className = 'spark-head';
+
+      const lens = document.createElement('span');
+      lens.className = 'spark-lens';
+      lens.style.color = accentColor;
+      lens.textContent = spark.lensLabel || '✦ 灵感';
+      head.appendChild(lens);
+
+      if (showDateTag && date) {
+        const dateTag = document.createElement('span');
+        dateTag.className = 'spark-date-tag';
+        dateTag.textContent = `${date} ${weekday || ''}`.trim();
+        head.appendChild(dateTag);
+      }
+      card.appendChild(head);
+
+      const title = document.createElement('h2');
+      title.className = 'spark-title';
+      title.textContent = spark.title || '';
+      card.appendChild(title);
+
+      if (spark.oneLiner) {
+        const oneLiner = document.createElement('p');
+        oneLiner.className = 'spark-oneliner';
+        oneLiner.textContent = spark.oneLiner;
+        card.appendChild(oneLiner);
+      }
+
+      if (spark.insight) {
+        const insight = document.createElement('p');
+        insight.className = 'spark-insight';
+        insight.textContent = spark.insight;
+        card.appendChild(insight);
+      }
+
+      if (spark.experiment) {
+        const expBox = document.createElement('div');
+        expBox.className = 'spark-experiment';
+
+        const expLabel = document.createElement('div');
+        expLabel.className = 'spark-experiment-label';
+        expLabel.textContent = '⏱ 15 分钟微实验';
+
+        const expText = document.createElement('div');
+        expText.className = 'spark-experiment-text';
+        expText.textContent = spark.experiment;
+
+        expBox.appendChild(expLabel);
+        expBox.appendChild(expText);
+        card.appendChild(expBox);
+      }
+
+      const sources = Array.isArray(spark.sources) ? spark.sources : [];
+      if (sources.length) {
+        const sourcesWrap = document.createElement('div');
+        sourcesWrap.className = 'spark-sources';
+        sources.forEach((src) => {
+          const safeUrl = isSafeHttpUrl(src.url) ? src.url.trim() : '';
+          const el = document.createElement(safeUrl ? 'a' : 'span');
+          el.className = 'spark-source-link';
+          if (safeUrl) {
+            el.href = safeUrl;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+          }
+
+          if (src.channel) {
+            const ch = document.createElement('span');
+            ch.className = 'spark-source-ch';
+            ch.textContent = String(src.channel).toUpperCase();
+            el.appendChild(ch);
+          }
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'spark-source-title';
+          titleSpan.textContent = src.title || '查看来源';
+          el.appendChild(titleSpan);
+
+          sourcesWrap.appendChild(el);
+        });
+        card.appendChild(sourcesWrap);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'spark-actions';
+
+      const sparkKey = getSparkKey(date, spark);
+      const bookmarkedNow = isBookmarked(sparkKey);
+      const starBtn = document.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = 'spark-action-btn' + (bookmarkedNow ? ' bookmarked' : '');
+      starBtn.textContent = bookmarkedNow ? '★ 已收藏' : '☆ 收藏';
+      starBtn.addEventListener('click', () => {
+        const active = toggleBookmark(date, weekday, spark);
+        starBtn.classList.toggle('bookmarked', active);
+        starBtn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+        renderInspirationView();
+      });
+      actions.appendChild(starBtn);
+
+      const promptLabel = '📋 复制 Prompt';
+      const promptBtn = document.createElement('button');
+      promptBtn.type = 'button';
+      promptBtn.className = 'spark-action-btn';
+      promptBtn.textContent = promptLabel;
+      promptBtn.addEventListener('click', () => {
+        copyTextWithFeedback(buildSparkPrompt(spark, date), promptBtn, promptLabel);
+      });
+      actions.appendChild(promptBtn);
+
+      const mdLabel = '📝 复制 MD';
+      const mdBtn = document.createElement('button');
+      mdBtn.type = 'button';
+      mdBtn.className = 'spark-action-btn';
+      mdBtn.textContent = mdLabel;
+      mdBtn.addEventListener('click', () => {
+        copyTextWithFeedback(buildSparkMarkdown(spark, date), mdBtn, mdLabel);
+      });
+      actions.appendChild(mdBtn);
+
+      card.appendChild(actions);
+      return card;
+    }
+
+    function formatShortDate(dateStr, weekday, isFirst) {
+      const parts = String(dateStr || '').split('-');
+      const short = parts.length === 3 ? `${parts[1]}-${parts[2]}` : dateStr;
+      const suffix = weekday ? ` ${weekday}` : '';
+      return isFirst ? `${short}${suffix} · 最新` : `${short}${suffix}`;
+    }
+
+    function renderInspirationView() {
       const view = document.getElementById('inspirationView');
       view.innerHTML = '';
 
-      if (data.intro) {
+      const bookmarks = loadBookmarks();
+      const toolbar = document.createElement('div');
+      toolbar.className = 'inspiration-toolbar';
+
+      const pills = document.createElement('div');
+      pills.className = 'history-pills';
+
+      inspirationEntries.forEach((entry, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-pill' + (selectedInspirationTab === entry.date ? ' active' : '');
+        btn.textContent = formatShortDate(entry.date, entry.weekday, idx === 0);
+        btn.addEventListener('click', () => {
+          selectedInspirationTab = entry.date;
+          renderInspirationView();
+        });
+        pills.appendChild(btn);
+      });
+
+      const bmBtn = document.createElement('button');
+      bmBtn.type = 'button';
+      bmBtn.className = 'history-pill bookmark-pill' + (selectedInspirationTab === BOOKMARKS_TAB_ID ? ' active' : '');
+      bmBtn.textContent = `★ 已收藏 (${bookmarks.length})`;
+      bmBtn.addEventListener('click', () => {
+        selectedInspirationTab = BOOKMARKS_TAB_ID;
+        renderInspirationView();
+      });
+      pills.appendChild(bmBtn);
+
+      toolbar.appendChild(pills);
+      view.appendChild(toolbar);
+
+      if (selectedInspirationTab === BOOKMARKS_TAB_ID) {
+        document.getElementById('updatedAt').textContent = `本地收藏 · ${bookmarks.length} 条`;
+        const grid = document.createElement('div');
+        grid.className = 'inspiration-grid';
+        if (!bookmarks.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = '还没有收藏任何灵感卡。点击任意卡片底部的「☆ 收藏」，就能跨天保存在本地浏览器。';
+          grid.appendChild(empty);
+        } else {
+          bookmarks.forEach((item, idx) => {
+            grid.appendChild(buildSparkCard(item.spark, item.date, item.weekday, idx, true));
+          });
+        }
+        view.appendChild(grid);
+        return;
+      }
+
+      const activeEntry = inspirationEntries.find((e) => e.date === selectedInspirationTab) || inspirationEntries[0];
+      if (!activeEntry) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '今日暂未生成灵感卡片，请先运行一次每日任务。';
+        view.appendChild(empty);
+        return;
+      }
+
+      document.getElementById('updatedAt').textContent = `${activeEntry.date || ''} ${activeEntry.weekday || ''}`.trim() || '今日';
+
+      if (activeEntry.intro) {
         const introBox = document.createElement('div');
         introBox.className = 'inspiration-intro wake';
 
         const introTag = document.createElement('div');
         introTag.className = 'inspiration-intro-tag';
-        introTag.textContent = '✦ TODAY\'S INSPIRATION BRIEF';
+        introTag.textContent = `✦ INSPIRATION BRIEF · ${activeEntry.date || ''}`;
 
         const introText = document.createElement('div');
         introText.className = 'inspiration-intro-text';
-        introText.textContent = data.intro;
+        introText.textContent = activeEntry.intro;
 
         introBox.appendChild(introTag);
         introBox.appendChild(introText);
         view.appendChild(introBox);
       }
 
-      const sparks = Array.isArray(data.sparks) ? data.sparks : [];
+      const sparks = Array.isArray(activeEntry.sparks) ? activeEntry.sparks : [];
       const grid = document.createElement('div');
       grid.className = 'inspiration-grid';
 
       if (!sparks.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = '今日暂未生成灵感卡片，请先运行一次每日任务。';
+        empty.textContent = '该日期暂未记录灵感卡片。';
         grid.appendChild(empty);
-        view.appendChild(grid);
-        return;
+      } else {
+        sparks.forEach((spark, idx) => {
+          grid.appendChild(buildSparkCard(spark, activeEntry.date, activeEntry.weekday, idx, false));
+        });
       }
-
-      sparks.forEach((spark, idx) => {
-        const accentColor = spark.color || '#4F46E5';
-        const card = document.createElement('article');
-        card.className = 'spark-card wake';
-        card.style.borderTopColor = accentColor;
-        card.style.animationDelay = `${Math.min(idx * 0.06, 0.3)}s`;
-
-        const lens = document.createElement('span');
-        lens.className = 'spark-lens';
-        lens.style.color = accentColor;
-        lens.textContent = spark.lensLabel || '✦ 灵感';
-        card.appendChild(lens);
-
-        const title = document.createElement('h2');
-        title.className = 'spark-title';
-        title.textContent = spark.title || '';
-        card.appendChild(title);
-
-        if (spark.oneLiner) {
-          const oneLiner = document.createElement('p');
-          oneLiner.className = 'spark-oneliner';
-          oneLiner.textContent = spark.oneLiner;
-          card.appendChild(oneLiner);
-        }
-
-        if (spark.insight) {
-          const insight = document.createElement('p');
-          insight.className = 'spark-insight';
-          insight.textContent = spark.insight;
-          card.appendChild(insight);
-        }
-
-        if (spark.experiment) {
-          const expBox = document.createElement('div');
-          expBox.className = 'spark-experiment';
-
-          const expLabel = document.createElement('div');
-          expLabel.className = 'spark-experiment-label';
-          expLabel.textContent = '⏱ 15 分钟微实验';
-
-          const expText = document.createElement('div');
-          expText.className = 'spark-experiment-text';
-          expText.textContent = spark.experiment;
-
-          expBox.appendChild(expLabel);
-          expBox.appendChild(expText);
-          card.appendChild(expBox);
-        }
-
-        const sources = Array.isArray(spark.sources) ? spark.sources : [];
-        if (sources.length) {
-          const sourcesWrap = document.createElement('div');
-          sourcesWrap.className = 'spark-sources';
-          sources.forEach((src) => {
-            const safeUrl = isSafeHttpUrl(src.url) ? src.url.trim() : '';
-            const el = document.createElement(safeUrl ? 'a' : 'span');
-            el.className = 'spark-source-link';
-            if (safeUrl) {
-              el.href = safeUrl;
-              el.target = '_blank';
-              el.rel = 'noopener noreferrer';
-            }
-
-            if (src.channel) {
-              const ch = document.createElement('span');
-              ch.className = 'spark-source-ch';
-              ch.textContent = String(src.channel).toUpperCase();
-              el.appendChild(ch);
-            }
-
-            const titleSpan = document.createElement('span');
-            titleSpan.className = 'spark-source-title';
-            titleSpan.textContent = src.title || '查看来源';
-            el.appendChild(titleSpan);
-
-            sourcesWrap.appendChild(el);
-          });
-          card.appendChild(sourcesWrap);
-        }
-
-        grid.appendChild(card);
-      });
 
       view.appendChild(grid);
     }
@@ -1361,21 +1679,35 @@
     async function loadInspirations() {
       setInspirationMode(true);
       document.getElementById('heroTitle').textContent = '✦ 今日灵感';
-      document.getElementById('heroSub').textContent = '不限类目的 4 种思维透镜 · 从今日 AI 与电商资讯中提炼的可执行启发';
+      document.getElementById('heroSub').textContent = '不限类目的 4 种思维透镜 · 支持 14 天历史回看、本地收藏与一键带走 Prompt / Markdown';
       document.getElementById('updatedAt').textContent = '加载中…';
 
       try {
-        const res = await fetch('./data/inspirations.json?t=' + Date.now());
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        document.getElementById('updatedAt').textContent = `${data.date || ''} ${data.weekday || ''}`.trim() || '今日';
-        renderInspirations(data);
+        let entries = [];
+        const histRes = await fetch('./data/inspirations_history.json?t=' + Date.now());
+        if (histRes.ok) {
+          const histData = await histRes.json();
+          if (Array.isArray(histData.entries) && histData.entries.length) {
+            entries = histData.entries;
+          }
+        }
+        if (!entries.length) {
+          const latestRes = await fetch('./data/inspirations.json?t=' + Date.now());
+          if (!latestRes.ok) throw new Error(`HTTP ${latestRes.status}`);
+          const latestData = await latestRes.json();
+          entries = [latestData];
+        }
+        inspirationEntries = entries;
+        if (selectedInspirationTab !== BOOKMARKS_TAB_ID) {
+          selectedInspirationTab = entries[0]?.date || '';
+        }
+        renderInspirationView();
       } catch (err) {
         const view = document.getElementById('inspirationView');
         view.innerHTML = '';
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = `暂未读取到 ./data/inspirations.json（${err.message}）。请运行一次每日任务生成今日灵感。`;
+        empty.textContent = `暂未读取到今日灵感数据（${err.message}）。请运行一次每日任务生成灵感。`;
         view.appendChild(empty);
       }
     }
