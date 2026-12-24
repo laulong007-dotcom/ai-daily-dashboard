@@ -40,6 +40,10 @@ _Avoid_: Idea, tip, insight card
 The daily JSON collection (`public/data/inspirations.json`) of **Spark**s synthesized across active **Channel**s, consumed by the dashboard inspiration view and **EmailDelivery**.
 _Avoid_: Inspiration payload, sparks json
 
+**InspirationArchive**:
+The rolling JSON history (`public/data/inspirations_history.json`) retaining up to 14 daily **InspirationBrief**s in reverse chronological order, used for cross-day anti-repetition prompting and dashboard history browsing.
+_Avoid_: History log, spark cache, backup json
+
 **InspirationSynthesizer**:
-The deep module responsible for reading active **Channel** **Digest**s and synthesizing a validated **InspirationBrief** across a **Summarizer** seam.
+The deep module responsible for reading active **Channel** **Digest**s and synthesizing a validated **InspirationBrief** (and updating **InspirationArchive**) across a **Summarizer** seam.
 _Avoid_: Idea generator, brainstormer, prompt script
