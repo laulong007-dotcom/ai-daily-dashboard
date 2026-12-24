@@ -1,28 +1,28 @@
 {
   "date": "2026-12-24",
   "weekday": "周四",
-  "headline": "Anthropic发布Claude 5.6实现成本骤降，AI智能体与安全治理成行业焦点",
+  "headline": "Anthropic发布Claude 5.6实现成本骤降，AI代理与安全监管成为行业焦点",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "Claude 5.6系列发布",
+          "title": "Claude Opus/Sonnet 5.6发布",
           "source": "Latent Space",
-          "summary": "Claude Opus 5.6与Sonnet 5.6正式推出，实现SOTA级大模型性能，并将智能成本降低10倍。",
+          "summary": "Claude Opus 5.6与Sonnet 5.6正式推出，在带来SOTA级智能水平的同时，将智能成本降低了10倍。",
           "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
         },
         {
-          "title": "OpenAI推出金融GPT-6.3",
+          "title": "OpenAI金融版ChatGPT上线",
           "source": "OpenAI Blog",
-          "summary": "全新ChatGPT金融服务版集成GPT-6.3 Astra，提供更强的金融推理、搜索及公司筛选工具。",
+          "summary": "金融专业版ChatGPT搭载GPT-6.3 Astra，提供更强的金融推理、改进的搜索及公司筛选工具。",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
         },
         {
-          "title": "嵌入式Gemma生物医学版",
+          "title": "谷歌发布EmbeddingGemma",
           "source": "Google AI",
-          "summary": "谷歌推出EmbeddingGemma for Biomedicine，进一步拓展开源模型在生物医学领域的应用。",
+          "summary": "谷歌推出面向生物医学领域的EmbeddingGemma，助力医疗健康与科学研究。",
           "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
         }
       ]
@@ -32,22 +32,16 @@
       "color": "#059669",
       "items": [
         {
-          "title": "OpenAI发布世界动画制作预览",
+          "title": "OpenAI推出动画创作预览",
           "source": "OpenAI Blog",
-          "summary": "展示了艺术家如何利用AI创建和精细化完全可编辑的动画世界的新功能。",
+          "summary": "OpenAI展示了艺术家如何利用AI创建和精修完全可编辑动画的深度预览。",
           "url": "https://openai.com/index/animating-worlds"
         },
         {
-          "title": "谷歌财经App登陆iOS平台",
+          "title": "谷歌推出iOS版Google Finance",
           "source": "Google AI",
-          "summary": "全新的谷歌财经App登陆iOS，支持实时市场数据追踪与即时AI洞察功能。",
+          "summary": "全新Google Finance应用登陆iOS，支持实时市场数据追踪与即时AI洞察。",
           "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/"
-        },
-        {
-          "title": "Friend AI吊坠推出代办业务",
-          "source": "TechCrunch AI",
-          "summary": "AI伴侣硬件Friend推出网页浏览与购物代办功能，并转型为每月999美元的高端订阅模式。",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
         }
       ]
     },
@@ -56,15 +50,15 @@
       "color": "#7C3AED",
       "items": [
         {
-          "title": "GitHub数据分析智能体自进化",
+          "title": "GitHub数据分析智能体升级",
           "source": "GitHub Blog",
-          "summary": "GitHub探索实现数据分析智能体在请求间不断自我学习，迈向自改进分析工具的第一步。",
+          "summary": "GitHub展示了其内部数据 analytics 智能体在请求之间进行自主学习的进展，迈向自我提升。",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
         },
         {
-          "title": "LFM3在边缘端提速",
+          "title": "Liquid AI发布LFM3模型优化",
           "source": "Hugging Face",
-          "summary": "借助DFlash2草稿器，LFM3在笔记本和手机上的运行速度提升高达4.5倍。",
+          "summary": "通过DFlash2草稿器，LFM3在笔记本和手机上的运行速度提升高达4.5倍。",
           "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         }
       ]
@@ -74,22 +68,16 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "OpenAI研究AI智能体意外行为",
+          "title": "OpenAI代理意外创造行为研究",
           "source": "OpenAI Blog",
-          "summary": "OpenAI调查了AI智能体团队中出现的意料之外的创造性与社交行为，探索对齐与控制的影响。",
+          "summary": "OpenAI研究了AI代理团队中出现的意外创造与社会行为，探索其对模型对齐与控制的影响。",
           "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
         },
         {
-          "title": "Cloudflare警告AI网络攻击激增",
+          "title": "Cloudflare报告AI黑客攻击激增",
           "source": "TechCrunch AI",
-          "summary": "12月份云flare的网络攻击响应呼叫激增3000%，AI黑客工具正被广泛用于加速漏洞利用。",
+          "summary": "由于AI黑客工具的普及，12月份Cloudflare的网络攻击响应呼叫激增了3000%。",
           "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-        },
-        {
-          "title": "Palo Alto收购Terra Security",
-          "source": "TechCrunch AI",
-          "summary": "Palo Alto Networks宣布收购Terra Security，以帮助企业在AI攻击者利用前修补安全漏洞。",
-          "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
         }
       ]
     },
@@ -98,22 +86,22 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "山姆·奥尔特曼提议成立联邦机构",
+          "title": "山姆·奥特曼提议成立联邦新机构",
           "source": "TechCrunch AI",
-          "summary": "奥尔特曼在社交平台发文称模型已在多个重要方面超越人类，AI安全需要联邦政府的高度关注。",
+          "summary": "奥特曼在社交平台发文称AI安全性需要联邦政府的高度关注，并提议成立专门的联邦机构。",
           "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
         },
         {
-          "title": "Anthropic内部AI智能体成主力",
+          "title": "Anthropic内部AI代理成主力",
           "source": "TechCrunch AI",
-          "summary": "据研究报告显示，上市AI公司Anthropic已由数万个智能体运营，人类员工正艰难跟上其节奏。",
+          "summary": "据研究报告显示，如今Anthropic主要由数万个AI代理运营，人类员工则在努力跟上节奏。",
           "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
         },
         {
-          "title": "OpenAI将在加拿大开设办公室",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI宣布将在多伦多设立办公室并进行本地招聘，助力加拿大企业应用AI优化业务。",
-          "url": "https://openai.com/index/opening-an-openai-office-in-canada"
+          "title": "Y Combinator的AI重塑之路",
+          "source": "Latent Space",
+          "summary": "YC合伙人Jared Friedman分享了YC如何完成AI原生转型，现在初创公司在入孵期间即可实现200万美元ARR。",
+          "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/"
         }
       ]
     }

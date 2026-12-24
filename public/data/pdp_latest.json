@@ -1,17 +1,23 @@
 {
   "date": "2026-12-24",
   "weekday": "周四",
-  "headline": "优化结账UX与售前视觉呈现成为提升转化率与降低退货率的核心驱动力",
+  "headline": "优化结账UX与售前视觉指引，减少转化流失并降低退货率",
   "categories": [
     {
       "name": "平台规则",
       "color": "#DC2626",
       "items": [
         {
-          "title": "2026年电商UX大奖揭晓：盘点全球顶尖1%网站",
+          "title": "2026电商UX大奖揭晓：全网前1%顶尖网站盘点",
           "source": "Baymard Institute",
-          "summary": "Baymard Institute 发布 2026 年度电商 UX 大奖，展示并解析了全球排名前 1% 的顶尖电商网站的优秀设计标准。",
+          "summary": "Baymard公布2026年电商UX大奖，展示了全球排名前1%的顶尖电商网站的优秀设计案例与标杆体验。",
           "url": "https://baymard.com/blog/ux-awards-2026"
+        },
+        {
+          "title": "大型零售商用户体验基准测试报告发布",
+          "source": "Baymard Institute",
+          "summary": "分析了10家大型零售商在6大购物旅程中的表现，揭示了商家在网站体验中常忽视的两大关键短板。",
+          "url": "https://baymard.com/lp/mass-merchant-benchmark-report"
         }
       ]
     },
@@ -20,9 +26,9 @@
       "color": "#2563EB",
       "items": [
         {
-          "title": "降低退货率的售前视觉与图文指南",
+          "title": "利用售前视觉与详情页优化降低退货率",
           "source": "Baymard Institute",
-          "summary": "通过优化商品图片、详细描述、尺码指引等售前视觉与体验最佳实践，有效降低消费者冲动购买后的退货率。",
+          "summary": "通过改进商品主图、详情描述、尺码指南和配送说明等售前UX最佳实践，有效降低电商退货率。",
           "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
         }
       ]
@@ -32,40 +38,34 @@
       "color": "#059669",
       "items": [
         {
-          "title": "五个顶尖结账页设计蓝图与UX标准",
+          "title": "结账UX实战指南：减少70%购物车弃购率",
           "source": "Baymard Institute",
-          "summary": "针对约 70% 的购物车放弃率，解析五大最佳结账页面设计案例及背后的研究支持，减少结账摩擦力。",
-          "url": "https://baymard.com/blog/checkout-page-design-examples"
-        },
-        {
-          "title": "如何构建兼具投资回报率的电商良好UX",
-          "source": "Baymard Institute",
-          "summary": "探讨UX问题如何隐性消耗营收，并提供建立具有防御力的商业论证方法，帮助团队评估UX升级的财务回报。",
-          "url": "https://baymard.com/blog/roi-of-good-ux"
-        },
-        {
-          "title": "UI/UX进度指示器：电商最佳实践",
-          "source": "Baymard Institute",
-          "summary": "基于研究的最佳实践，优化步骤指示器与加载状态，让购物者在购买旅程中保持清晰方向并持续转化。",
-          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
-        },
-        {
-          "title": "全方位结账UX手册与标准",
-          "source": "Baymard Institute",
-          "summary": "获取包含可落地 UX 标准的综合结账体验手册，全面提升支付环节的顺畅度与转化表现。",
+          "summary": "获取包含实操UX标准的结账手册，解决导致约70%用户弃购的可预防交互摩擦，提升转化收益。",
           "url": "https://baymard.com/lp/checkout-ux-playbook"
         },
         {
-          "title": "2026年购物车放弃率统计与流失原因分析",
+          "title": "如何论证UX投资回报率：挽回流失收益",
           "source": "Baymard Institute",
-          "summary": "汇总 50 项全面的电商购物车放弃率统计数据，并深度剖析大规模定性调查中用户选择放弃购买的真实原因。",
-          "url": "https://baymard.com/blog/cart-abandonment-rate"
+          "summary": "探讨UX问题如何悄然蚕食营收，教你如何建立具有说服力的商业论证以证明设计投资的财务回报。",
+          "url": "https://baymard.com/blog/roi-of-good-ux"
         },
         {
-          "title": "大众零售商 UX 评测与转化差距剖析",
+          "title": "5个标杆级结账页面设计蓝图解析",
           "source": "Baymard Institute",
-          "summary": "对比 10 家大型零售商在 6 个核心购物旅程区域的评分表现，指出独立站自查时需要重点关注的两个体验漏洞。",
-          "url": "https://baymard.com/lp/mass-merchant-benchmark-report"
+          "summary": "深入剖析5个现实中的优秀结账设计案例，以及背后支撑用户顺畅完成购买的研究级UX标准。",
+          "url": "https://baymard.com/blog/checkout-page-design-examples"
+        },
+        {
+          "title": "UI/UX进度指示器定义与电商最佳实践",
+          "source": "Baymard Institute",
+          "summary": "基于研究的最佳实践，指导如何利用步骤条和加载状态让购物者保持方向感，持续推进购买。",
+          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+        },
+        {
+          "title": "2026购物车放弃率统计与流失原因分析",
+          "source": "Baymard Institute",
+          "summary": "汇集50项电商购物车放弃率数据，并基于大规模定性调研揭示用户在结账环节放弃购买的深层原因。",
+          "url": "https://baymard.com/blog/cart-abandonment-rate"
         }
       ]
     }
