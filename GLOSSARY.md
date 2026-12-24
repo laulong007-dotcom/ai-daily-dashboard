@@ -47,3 +47,11 @@ _Avoid_: History log, spark cache, backup json
 **InspirationSynthesizer**:
 The deep module responsible for reading active **Channel** **Digest**s and synthesizing a validated **InspirationBrief** (and updating **InspirationArchive**) across a **Summarizer** seam.
 _Avoid_: Idea generator, brainstormer, prompt script
+
+**WeeklyBrief**:
+The Sunday JSON synthesis (`public/data/weekly_brief.json`) distilled from up to 7 days of **InspirationArchive**, capturing 3 cross-day hidden themes and 1 concrete 2-hour weekend micro-project.
+_Avoid_: Weekly report, Sunday digest, recap json
+
+**WeeklySynthesizer**:
+The deep module responsible for reading **InspirationArchive** on Sundays (or when forced) and synthesizing a validated **WeeklyBrief** across a **Summarizer** seam.
+_Avoid_: Weekly job, recap script, Sunday generator

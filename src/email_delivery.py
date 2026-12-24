@@ -1,4 +1,4 @@
-"""Deep module for loading Channel Digests + InspirationBrief, rendering the HTML newsletter, and sending via MailTransport."""
+"""Deep module for loading Channel Digests, InspirationBrief, and optional Sunday WeeklyBrief, rendering the HTML newsletter, and sending via MailTransport."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from src.channels import ChannelSpec
 from src.inspiration_synthesizer import INSPIRATIONS_FILENAME
+from src.weekly_synthesizer import WEEKLY_BRIEF_FILENAME
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = ROOT_DIR / "public" / "data"
@@ -115,8 +116,33 @@ class _SparkSummary:
     one_liner: str
 
 
+@dataclass(frozen=True)
+class _WeeklyTheme:
+    title: str
+    signal: str
+    implication: str
+    related_dates: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class _WeekendProject:
+    title: str
+    goal: str
+    steps: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class _WeeklyBriefSummary:
+    date: str
+    period_start: str
+    period_end: str
+    headline: str
+    themes: tuple[_WeeklyTheme, ...]
+    weekend_project: _WeekendProject | None
+
+
 class EmailDelivery:
-    """Deep module that loads Channel Digests and optional Sparks, renders one HTML email, and sends it."""
+    """Deep module that loads Channel Digests, optional Sparks, and same-day Sunday WeeklyBrief, renders one HTML email, and sends it."""
 
     def __init__(
         self,
@@ -150,9 +176,10 @@ class EmailDelivery:
             raise RuntimeError(f"所有频道的 Digest 均不可用，已中止发信：{detail}")
 
         sparks = self._load_optional_sparks(warnings)
+        weekly_brief = self._load_matching_weekly_brief(sections[0].date, warnings)
 
-        subject = self._build_subject(sections)
-        html = self._render_html(sections, sparks, clean_dashboard_url)
+        subject = self._build_subject(sections, has_weekly_brief=weekly_brief is not None)
+        html = self._render_html(sections, sparks, weekly_brief, clean_dashboard_url)
         message = EmailMessage(
             sender=clean_sender,
             recipients=parsed_recipients,
@@ -215,6 +242,70 @@ class EmailDelivery:
             warnings.append(f"今日灵感模块加载失败，已跳过：{exc}")
             return ()
 
+    def _load_matching_weekly_brief(
+        self, primary_date: str, warnings: list[str]
+    ) -> _WeeklyBriefSummary | None:
+        path = self._data_dir / WEEKLY_BRIEF_FILENAME
+        if not path.exists():
+            return None
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(raw, dict):
+                return None
+            brief_date = str(raw.get("date", "")).strip()
+            if not brief_date or brief_date != primary_date:
+                return None
+
+            raw_themes = raw.get("themes")
+            if not isinstance(raw_themes, list):
+                return None
+            themes = tuple(
+                _WeeklyTheme(
+                    title=str(item.get("title", "")).strip(),
+                    signal=str(item.get("signal", "")).strip(),
+                    implication=str(item.get("implication", "")).strip(),
+                    related_dates=tuple(
+                        str(d).strip()
+                        for d in (
+                            item.get("relatedDates")
+                            if isinstance(item.get("relatedDates"), list)
+                            else ()
+                        )
+                        if str(d).strip()
+                    ),
+                )
+                for item in raw_themes
+                if isinstance(item, dict) and str(item.get("title", "")).strip()
+            )
+            if not themes:
+                return None
+
+            raw_proj = raw.get("weekendProject")
+            weekend_project = None
+            if isinstance(raw_proj, dict) and str(raw_proj.get("title", "")).strip():
+                raw_steps = raw_proj.get("steps")
+                weekend_project = _WeekendProject(
+                    title=str(raw_proj.get("title", "")).strip(),
+                    goal=str(raw_proj.get("goal", "")).strip(),
+                    steps=tuple(
+                        str(s).strip()
+                        for s in (raw_steps if isinstance(raw_steps, list) else ())
+                        if str(s).strip()
+                    ),
+                )
+
+            return _WeeklyBriefSummary(
+                date=brief_date,
+                period_start=str(raw.get("periodStart", "")).strip(),
+                period_end=str(raw.get("periodEnd", "")).strip(),
+                headline=str(raw.get("headline", "")).strip(),
+                themes=themes,
+                weekend_project=weekend_project,
+            )
+        except Exception as exc:  # noqa: BLE001 - never block email on optional weekly brief
+            warnings.append(f"本周灵感复盘模块加载失败，已跳过：{exc}")
+            return None
+
     def _load_single_digest(self, channel: ChannelSpec, path: Path) -> _ChannelDigest:
         if not path.exists():
             raise FileNotFoundError(f"未找到 Digest 文件：{path}")
@@ -272,7 +363,9 @@ class EmailDelivery:
             categories=tuple(categories),
         )
 
-    def _build_subject(self, sections: Sequence[_ChannelDigest]) -> str:
+    def _build_subject(
+        self, sections: Sequence[_ChannelDigest], has_weekly_brief: bool = False
+    ) -> str:
         primary = sections[0]
         headline = primary.headline
         if len(headline) > MAX_SUBJECT_HEADLINE_CHARS:
@@ -283,12 +376,15 @@ class EmailDelivery:
         else:
             joined = " + ".join(section.display_name for section in sections)
             prefix = f"每日情报合刊（{joined}）"
-        return f"{prefix} · {primary.date} {primary.weekday}｜{headline}"
+
+        special_tag = " · 周报特刊" if has_weekly_brief else ""
+        return f"{prefix}{special_tag} · {primary.date} {primary.weekday}｜{headline}"
 
     def _render_html(
         self,
         sections: Sequence[_ChannelDigest],
         sparks: Sequence[_SparkSummary],
+        weekly_brief: _WeeklyBriefSummary | None,
         dashboard_url: str,
     ) -> str:
         env = Environment(
@@ -308,6 +404,7 @@ class EmailDelivery:
             headline=primary.headline,
             sections=sections,
             sparks=sparks,
+            weekly_brief=weekly_brief,
             is_multi_channel=len(sections) > 1,
             dashboard_url=dashboard_url,
             inspirations_url=insp_url,
