@@ -1,0 +1,212 @@
+"""End-to-end tests at the EmailDelivery interface (no network I/O)."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from src.channels import AI_CHANNEL, PDP_CHANNEL
+from src.email_delivery import EmailDelivery, EmailMessage
+
+
+class SpyTransport:
+    def __init__(self, response: dict | None = None) -> None:
+        self.sent: list[EmailMessage] = []
+        self._response = response if response is not None else {"id": "msg_test_123"}
+
+    def send(self, message: EmailMessage) -> dict:
+        self.sent.append(message)
+        return self._response
+
+
+def _write_digest(path: Path, *, date: str, weekday: str, headline: str, category: str, color: str, title: str) -> None:
+    payload = {
+        "date": date,
+        "weekday": weekday,
+        "headline": headline,
+        "categories": [
+            {
+                "name": category,
+                "color": color,
+                "items": [
+                    {
+                        "title": title,
+                        "source": "Test Source",
+                        "summary": "测试核心要点。",
+                        "url": "https://example.com/article",
+                    }
+                ],
+            }
+        ],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+class EmailDeliveryTest(unittest.TestCase):
+    def test_delivers_combined_multi_channel_email(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="大模型推理成本继续下探",
+                category="模型发布",
+                color="#2563EB",
+                title="新推理模型发布",
+            )
+            _write_digest(
+                data_dir / PDP_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="商品详情页首屏转化优化趋势",
+                category="视觉趋势",
+                color="#2563EB",
+                title="Baymard PDP 主图研究",
+            )
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL, PDP_CHANNEL],
+                recipients="alice@example.com, bob@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(result.delivered_channels, ("ai", "pdp"))
+            self.assertEqual(result.recipients, ("alice@example.com", "bob@example.com"))
+            self.assertEqual(result.warnings, ())
+            self.assertEqual(len(transport.sent), 1)
+
+            message = transport.sent[0]
+            self.assertIn("AI 日报 + 电商详情页", message.subject)
+            self.assertIn("2026-12-24 周四", message.subject)
+            self.assertIn("查看完整交互版看板 →", message.html)
+            self.assertIn("新推理模型发布", message.html)
+            self.assertIn("Baymard PDP 主图研究", message.html)
+            self.assertIn("商品详情页首屏转化优化趋势", message.html)
+
+    def test_degrades_gracefully_when_one_channel_missing(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="仅 AI 频道可用",
+                category="开发工具",
+                color="#7C3AED",
+                title="AI 编程工具更新",
+            )
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL, PDP_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(result.delivered_channels, ("ai",))
+            self.assertEqual(len(result.warnings), 1)
+            self.assertIn("pdp", result.warnings[0])
+            self.assertEqual(len(transport.sent), 1)
+            self.assertTrue(transport.sent[0].subject.startswith("AI 日报 · 2026-12-24 周四"))
+            self.assertIn("AI 编程工具更新", transport.sent[0].html)
+
+    def test_degrades_gracefully_when_one_channel_malformed(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="AI 频道正常",
+                category="行业动态",
+                color="#D97706",
+                title="行业动态速览",
+            )
+            (data_dir / PDP_CHANNEL.output_filename).write_text('{"broken": true}', encoding="utf-8")
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL, PDP_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(result.delivered_channels, ("ai",))
+            self.assertEqual(len(result.warnings), 1)
+            self.assertIn("pdp", result.warnings[0])
+
+    def test_raises_when_all_channels_unavailable(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            delivery = EmailDelivery(transport=transport, data_dir=Path(tmpdir))
+            with self.assertRaises(RuntimeError):
+                delivery.deliver(
+                    channels=[AI_CHANNEL, PDP_CHANNEL],
+                    recipients="alice@example.com",
+                    dashboard_url="https://example.github.io/ai-daily-dashboard/",
+                )
+            self.assertEqual(len(transport.sent), 0)
+
+    def test_parses_mixed_recipient_delimiters_and_rejects_empty(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="收件人解析测试",
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="a@example.com; b@example.com,  ",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+            self.assertEqual(result.recipients, ("a@example.com", "b@example.com"))
+
+            with self.assertRaises(ValueError):
+                delivery.deliver(
+                    channels=[AI_CHANNEL],
+                    recipients=" , ; ",
+                    dashboard_url="https://example.github.io/ai-daily-dashboard/",
+                )
+
+    def test_truncates_long_headline_in_subject(self) -> None:
+        transport = SpyTransport()
+        long_headline = "超长标题测试" * 15
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline=long_headline,
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="a@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+            self.assertTrue(result.subject.endswith("…"))
+            headline_part = result.subject.split("｜", 1)[1]
+            self.assertEqual(len(headline_part), 61)
+
+
+if __name__ == "__main__":
+    unittest.main()

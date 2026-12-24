@@ -17,9 +17,13 @@ A single unprocessed item fetched from a **Feed** before AI selection and summar
 _Avoid_: Entry, raw item, post
 
 **Digest**:
-The validated, normalized daily JSON summary produced for a single **Channel**, consumed by the web dashboard and email delivery.
+The validated, normalized daily JSON summary produced for a single **Channel**, consumed by the web dashboard and **EmailDelivery**.
 _Avoid_: Report, output, payload
 
 **DigestPipeline**:
 The single deep module responsible for turning a **Channel**'s **Feed**s into a validated **Digest** on disk.
 _Avoid_: Fetcher, scraper, worker, service
+
+**EmailDelivery**:
+The single deep module responsible for loading one or more **Channel** **Digest**s, rendering the combined HTML newsletter, and dispatching it across a **MailTransport** seam.
+_Avoid_: Mailer, sender, email script, notification service
