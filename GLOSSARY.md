@@ -40,6 +40,10 @@ _Avoid_: Mailer, sender, email script, notification service
 The exported JSON contract (`public/data/channels.json`) listing all active **Channel**s and their display metadata, generated from the backend registry and consumed by the web dashboard.
 _Avoid_: Config json, metadata file, channel index
 
+**FocusProfile**:
+The user-editable JSON context (`public/data/focus.json`) storing active projects and current blockers configured from the dashboard UI, injected into **InspirationSynthesizer** and **WeeklySynthesizer** prompts with zero extra API calls.
+_Avoid_: User settings, preferences file, prompt config
+
 **Spark**:
 A single structured inspiration card produced under a fixed thinking lens, linking back to the **Digest** items that triggered it and proposing a concrete 15-minute micro-experiment.
 _Avoid_: Idea, tip, insight card
@@ -53,7 +57,7 @@ The rolling JSON history (`public/data/inspirations_history.json`) retaining up 
 _Avoid_: History log, spark cache, backup json
 
 **InspirationSynthesizer**:
-The deep module responsible for reading active **Channel** **Digest**s and synthesizing a validated **InspirationBrief** (and updating **InspirationArchive**) across a **Summarizer** seam.
+The deep module responsible for reading active **Channel** **Digest**s and **FocusProfile** to synthesize a validated **InspirationBrief** (and update **InspirationArchive**) across a **Summarizer** seam.
 _Avoid_: Idea generator, brainstormer, prompt script
 
 **WeeklyBrief**:
@@ -61,5 +65,5 @@ The Sunday JSON synthesis (`public/data/weekly_brief.json`) distilled from up to
 _Avoid_: Weekly report, Sunday digest, recap json
 
 **WeeklySynthesizer**:
-The deep module responsible for reading **InspirationArchive** on Sundays (or when forced) and synthesizing a validated **WeeklyBrief** across a **Summarizer** seam.
+The deep module responsible for reading **InspirationArchive** and **FocusProfile** on Sundays (or when forced) and synthesizing a validated **WeeklyBrief** across a **Summarizer** seam.
 _Avoid_: Weekly job, recap script, Sunday generator

@@ -19,6 +19,7 @@ from src.digest_pipeline import (
     _is_transient_error,
     default_beijing_now,
 )
+from src.focus_profile import FocusProfile, load_focus_profile
 
 INSPIRATIONS_FILENAME = "inspirations.json"
 INSPIRATIONS_HISTORY_FILENAME = "inspirations_history.json"
@@ -110,8 +111,15 @@ class InspirationSynthesizer:
 
         archive_entries = self._load_archive(warnings)
         recent_sparks = self._extract_recent_sparks(archive_entries, today.isoformat())
+        focus_profile = load_focus_profile(self._data_dir, warnings)
 
-        prompt = self._build_prompt(channel_summaries, today, weekday, recent_sparks)
+        prompt = self._build_prompt(
+            channel_summaries,
+            today,
+            weekday,
+            recent_sparks=recent_sparks,
+            focus_profile=focus_profile,
+        )
         raw_payload = self._summarize_with_retry(prompt)
         brief = self._normalize_brief(raw_payload, today, weekday, warnings)
 
@@ -245,6 +253,7 @@ class InspirationSynthesizer:
         today: datetime.date,
         weekday: str,
         recent_sparks: Sequence[dict] = (),
+        focus_profile: FocusProfile | None = None,
     ) -> str:
         lens_rules = "\n".join(
             f'- lens="{lens.id}" ({lens.label}): {lens.guidance}' for lens in LENSES
@@ -260,12 +269,15 @@ class InspirationSynthesizer:
                 f"{lines}\n"
             )
 
+        focus_block = focus_profile.to_prompt_block(target="daily") if focus_profile else ""
+
         source_json = json.dumps(list(channel_summaries), ensure_ascii=False)
         return (
             "你是一位极具洞察力的跨界创意策展人。请阅读下方今天各频道的真实资讯，\n"
             "不要复述新闻，而是为读者提炼 4 张高浓度「今日灵感卡（Spark）」，每张对应一个固定思维透镜：\n"
             f"{lens_rules}\n"
-            f"{dedup_block}\n"
+            f"{dedup_block}"
+            f"{focus_block}\n"
             "要求：\n"
             "1. 严格输出 4 条 sparks，分别覆盖上述 4 个 lens ID。\n"
             "2. title 简短有锋芒（22字以内）；one_liner 为 1 句适合放进早报邮件顶部的浓缩启发（45字以内）。\n"
@@ -292,7 +304,8 @@ class InspirationSynthesizer:
         )
 
     def _summarize_with_retry(self, prompt: str) -> dict:
-        for attempt in range(1, self._retry_attempts + 2):
+        max_retries = 0 if getattr(self._summarizer, "handles_retries", False) else self._retry_attempts
+        for attempt in range(1, max_retries + 2):
             try:
                 raw_text = self._summarizer.summarize(prompt)
                 parsed = json.loads(raw_text)
@@ -300,11 +313,11 @@ class InspirationSynthesizer:
                     raise ValueError("LLM 返回的灵感顶层 JSON 必须是对象。")
                 return parsed
             except Exception as exc:
-                if attempt > self._retry_attempts or not _is_transient_error(exc):
+                if attempt > max_retries or not _is_transient_error(exc):
                     raise
                 print(f"⚠️ [inspirations] 第 {attempt} 次调用 Summarizer 失败：{exc}")
                 print(
-                    f"   {self._retry_wait_seconds} 秒后重试，最多重试 {self._retry_attempts} 次"
+                    f"   {self._retry_wait_seconds} 秒后重试，最多重试 {max_retries} 次"
                 )
                 self._sleep_fn(self._retry_wait_seconds)
         raise RuntimeError("灵感合成重试耗尽。")
