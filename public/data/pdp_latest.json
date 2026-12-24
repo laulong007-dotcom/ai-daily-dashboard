@@ -1,71 +1,77 @@
 {
-  "date": "2026-12-23",
-  "weekday": "周三",
-  "headline": "优化电商结账体验与详情页预购交互，减少转化流失与退货率",
+  "date": "2026-12-24",
+  "weekday": "周四",
+  "headline": "优化结账UX与前置引导：降低转化流失与退货率的电商实战指南",
   "categories": [
     {
-      "name": "交互案例",
-      "color": "#2563EB",
+      "name": "平台规则",
+      "color": "#DC2626",
       "items": [
         {
-          "title": "五大最佳结账页面设计蓝图与UX标准",
+          "title": "大卖场电商UX基准报告发布",
           "source": "Baymard Institute",
-          "summary": "分析七成用户放弃结账的防范痛点，通过真实设计案例与研究支持的UX标准，保持用户购买意向。",
-          "url": "https://baymard.com/blog/checkout-page-design-examples"
-        },
-        {
-          "title": "2026电商UX大奖：评选全球前1%顶尖站点",
-          "source": "Baymard Institute",
-          "summary": "年度电商UX大奖揭晓，展示并剖析了全球排名前1%的顶尖电商网站的优秀交互设计实践。",
-          "url": "https://baymard.com/blog/ux-awards-2026"
-        },
-        {
-          "title": "UI/UX进度指示器定义与电商最佳实践",
-          "source": "Baymard Institute",
-          "summary": "基于研究的最佳实践，指导如何利用步骤条与加载状态引导购物者方向，推动其完成购买。",
-          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+          "summary": "分析了10个主流大卖场网站在六大旅程区域的评分表现，揭示了商家自查时需要重点关注的两大体验缺口。",
+          "url": "https://baymard.com/lp/mass-merchant-benchmark-report"
         }
       ]
     },
     {
       "name": "视觉趋势",
-      "color": "#059669",
+      "color": "#2563EB",
       "items": [
         {
-          "title": "降低退货率的预购阶段视觉与UX最佳实践",
+          "title": "以视觉和尺码优化降低退货率",
           "source": "Baymard Institute",
-          "summary": "探讨如何通过优化主图、商品描述、尺码指引及配送说明等预购阶段的UX，大幅降低商品退货率。",
+          "summary": "通过前置的商品图像、描述、尺码指引以及配送沟通最佳实践，有效解决消费者疑虑并大幅削减电商退货率。",
           "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
-        },
-        {
-          "title": "全面结账UX指南与实操标准手册",
-          "source": "Baymard Institute",
-          "summary": "获取包含实用UX标准的综合结账手册，系统性提升整套结账流程的用户体验。",
-          "url": "https://baymard.com/lp/checkout-ux-playbook"
         }
       ]
     },
     {
-      "name": "平台规则",
-      "color": "#D97706",
+      "name": "交互案例",
+      "color": "#059669",
       "items": [
         {
-          "title": "良好UX的投资回报率：收入增长与财务评估",
+          "title": "结账UX策略指南与行动标准",
           "source": "Baymard Institute",
-          "summary": "UX问题会悄悄吞噬收入。本文教你如何建立极具说服力的商业论证，向高层证明UX投资的财务回报。",
-          "url": "https://baymard.com/blog/roi-of-good-ux"
+          "summary": "获取包含实操性UX标准的综合结账手册，全面优化支付环节的用户体验，提升最终转化率。",
+          "url": "https://baymard.com/lp/checkout-ux-playbook"
         },
         {
-          "title": "2026购物车放弃率统计与用户流失原因",
+          "title": "5大标杆结账页设计与UX标准",
           "source": "Baymard Institute",
-          "summary": "汇集50项电商购物车放弃率核心数据，并基于大规模定性调研深度剖析用户中途放弃的真实原因。",
+          "summary": "针对70%因可预防摩擦而流失的用户，解析5个真实世界的结账设计蓝图与研究支撑的UX标准。",
+          "url": "https://baymard.com/blog/checkout-page-design-examples"
+        },
+        {
+          "title": "2026全球电商UX大奖揭晓",
+          "source": "Baymard Institute",
+          "summary": "在2026年终之际，Baymard评选并展示了全球排名前1%的顶尖电商网站UX获奖名单。",
+          "url": "https://baymard.com/blog/ux-awards-2026"
+        },
+        {
+          "title": "UI/UX进度指示器的最佳实践",
+          "source": "Baymard Institute",
+          "summary": "基于研究的步骤条与加载状态最佳实践，帮助保持购物者方向感，持续引导其走向购买。",
+          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+        },
+        {
+          "title": "50条购物车放弃率数据与调研",
+          "source": "Baymard Institute",
+          "summary": "汇总了50项电商购物车放弃率统计数据，并提供关于用户为何放弃的大规模定性调研结果。",
           "url": "https://baymard.com/blog/cart-abandonment-rate"
-        },
+        }
+      ]
+    },
+    {
+      "name": "AIGC提效",
+      "color": "#7C3AED",
+      "items": [
         {
-          "title": "大型零售商电商UX基准评估报告",
+          "title": "良性UX投资回报：论证财务收益",
           "source": "Baymard Institute",
-          "summary": "评估10家大型零售商在6大核心购物旅程中的得分情况，找出并检查你自身网站存在的关键体验差距。",
-          "url": "https://baymard.com/lp/mass-merchant-benchmark-report"
+          "summary": "深入探讨UX问题如何悄然吞噬营收，教你如何建立可辩护的商业案例来证明UX投资的财务回报。",
+          "url": "https://baymard.com/blog/roi-of-good-ux"
         }
       ]
     }
