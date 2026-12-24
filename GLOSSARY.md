@@ -27,3 +27,7 @@ _Avoid_: Fetcher, scraper, worker, service
 **EmailDelivery**:
 The single deep module responsible for loading one or more **Channel** **Digest**s, rendering the combined HTML newsletter, and dispatching it across a **MailTransport** seam.
 _Avoid_: Mailer, sender, email script, notification service
+
+**ChannelManifest**:
+The exported JSON contract (`public/data/channels.json`) listing all active **Channel**s and their display metadata, generated from the backend registry and consumed by the web dashboard.
+_Avoid_: Config json, metadata file, channel index

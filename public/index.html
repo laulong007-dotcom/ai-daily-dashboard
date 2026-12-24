@@ -678,10 +678,7 @@
           <span class="brand-dot">✦</span>
           <span>AI Daily</span>
         </div>
-        <div class="channel-switch" role="tablist" aria-label="频道切换">
-          <button type="button" class="channel-btn active" data-channel="ai">AI 日报</button>
-          <button type="button" class="channel-btn" data-channel="pdp">电商详情页</button>
-        </div>
+        <div class="channel-switch" id="channelSwitch" role="tablist" aria-label="频道切换"></div>
       </div>
 
       <nav class="nav-tabs" id="navTabs" aria-label="分类筛选">
@@ -810,26 +807,9 @@
   </div>
 
   <script>
-    const CHANNELS = {
-      ai: {
-        dataUrl: './data/latest.json',
-        title: 'Dashboard Overview',
-        sub: '每日自动抓取并由 Gemini 精炼的 AI 行业动态与开发情报',
-        headlineLabel: '✦ 今日核心趋势',
-        sourcesMeta: '官方博客、社区汇总与 YouTube',
-        donutSub: '今日 5 大维度',
-      },
-      pdp: {
-        dataUrl: './data/pdp_latest.json',
-        title: '电商详情页情报看板',
-        sub: '聚焦商品详情页 UX 研究、视觉趋势、转化体验与 AIGC 商拍提效',
-        headlineLabel: '✦ 电商详情页核心趋势',
-        sourcesMeta: 'Baymard Institute 与 Shopify 等',
-        donutSub: '本期 4 大维度',
-      },
-    };
-
-    let currentChannel = 'ai';
+    let channelsMap = {};
+    let channelsList = [];
+    let currentChannel = '';
     let allItems = [];
     let categoriesData = [];
     let activeCategory = '全部';
@@ -1082,16 +1062,29 @@
       renderNewsList();
     });
 
-    document.querySelectorAll('.channel-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const ch = btn.dataset.channel;
-        if (ch === currentChannel) return;
-        currentChannel = ch;
-        activeCategory = '全部';
-        document.querySelectorAll('.channel-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        loadChannel(ch);
+    function renderChannelSwitch() {
+      const container = document.getElementById('channelSwitch');
+      if (!container) return;
+      container.innerHTML = '';
+      channelsList.forEach((ch) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'channel-btn' + (ch.id === currentChannel ? ' active' : '');
+        btn.dataset.channel = ch.id;
+        btn.textContent = ch.displayName;
+        btn.addEventListener('click', () => {
+          if (ch.id === currentChannel) return;
+          currentChannel = ch.id;
+          activeCategory = '全部';
+          container.querySelectorAll('.channel-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const url = new URL(window.location.href);
+          url.searchParams.set('channel', ch.id);
+          window.history.replaceState({}, '', url);
+          loadChannel(ch.id);
+        });
+        container.appendChild(btn);
       });
-    });
+    }
 
     window.addEventListener('resize', () => {
       const activeBtn = document.querySelector('.nav-tab.active');
@@ -1099,7 +1092,8 @@
     });
 
     async function loadChannel(channelKey) {
-      const meta = CHANNELS[channelKey] || CHANNELS.ai;
+      const meta = channelsMap[channelKey] || channelsList[0];
+      if (!meta) return;
       document.getElementById('heroTitle').textContent = meta.title;
       document.getElementById('heroSub').textContent = meta.sub;
       document.getElementById('headlineLabel').textContent = meta.headlineLabel;
@@ -1155,9 +1149,35 @@
       }
     }
 
-    bindTiltCards();
-    initSortable();
-    loadChannel('ai');
+    async function initDashboard() {
+      bindTiltCards();
+      initSortable();
+      try {
+        const res = await fetch('./data/channels.json?t=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const manifest = await res.json();
+        channelsList = Array.isArray(manifest.channels) ? manifest.channels : [];
+        if (!channelsList.length) throw new Error('channels.json 中未定义任何频道');
+
+        channelsMap = {};
+        channelsList.forEach((ch) => {
+          channelsMap[ch.id] = ch;
+        });
+
+        const requested = new URLSearchParams(window.location.search).get('channel');
+        currentChannel = (requested && channelsMap[requested])
+          ? requested
+          : (channelsMap[manifest.defaultChannel] ? manifest.defaultChannel : channelsList[0].id);
+
+        renderChannelSwitch();
+        await loadChannel(currentChannel);
+      } catch (err) {
+        document.getElementById('headlineText').textContent = '频道清单加载失败，请确认 ./data/channels.json 已生成。';
+        document.getElementById('newsGrid').innerHTML = `<div class="empty-state">无法读取 <code>./data/channels.json</code>（${err.message}）。请通过 HTTP 服务或 GitHub Pages 打开，或运行一次 GitHub Actions 生成频道清单。</div>`;
+      }
+    }
+
+    initDashboard();
   </script>
 </body>
 </html>

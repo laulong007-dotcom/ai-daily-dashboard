@@ -1,0 +1,27 @@
+{
+  "defaultChannel": "ai",
+  "channels": [
+    {
+      "id": "ai",
+      "displayName": "AI 日报",
+      "dataUrl": "./data/latest.json",
+      "title": "Dashboard Overview",
+      "sub": "每日自动抓取并由 Gemini 精炼的 AI 行业动态与开发情报",
+      "headlineLabel": "✦ 今日核心趋势",
+      "sourcesMeta": "官方博客、社区汇总与 YouTube",
+      "categoryCount": 5,
+      "donutSub": "本期 5 大维度"
+    },
+    {
+      "id": "pdp",
+      "displayName": "电商详情页",
+      "dataUrl": "./data/pdp_latest.json",
+      "title": "电商详情页情报看板",
+      "sub": "聚焦商品详情页 UX 研究、视觉趋势、转化体验与 AIGC 商拍提效",
+      "headlineLabel": "✦ 电商详情页核心趋势",
+      "sourcesMeta": "Baymard Institute 与 Shopify 等",
+      "categoryCount": 4,
+      "donutSub": "本期 4 大维度"
+    }
+  ]
+}
