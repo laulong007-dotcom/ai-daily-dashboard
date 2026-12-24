@@ -1,4 +1,4 @@
-"""CLI entry point for generating Digests, ChannelManifest, and InspirationBrief."""
+"""CLI entry point for generating Digests, ChannelManifest, InspirationBrief, and Sunday WeeklyBrief."""
 
 from __future__ import annotations
 
@@ -19,10 +19,11 @@ from src.digest_pipeline import (  # noqa: E402
     RssFeedFetcher,
 )
 from src.inspiration_synthesizer import InspirationSynthesizer  # noqa: E402
+from src.weekly_synthesizer import WeeklySynthesizer  # noqa: E402
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="抓取并生成每日情报 Digest 与今日灵感。")
+    parser = argparse.ArgumentParser(description="抓取并生成每日情报 Digest、今日灵感与周日复盘。")
     parser.add_argument(
         "--channel",
         action="append",
@@ -39,6 +40,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--skip-inspirations",
         action="store_true",
         help="跳过今日灵感（inspirations.json）合成。",
+    )
+    parser.add_argument(
+        "--skip-weekly",
+        action="store_true",
+        help="跳过周日周报复盘（weekly_brief.json）合成。",
+    )
+    parser.add_argument(
+        "--force-weekly",
+        action="store_true",
+        help="忽略周日判断，强制生成一期本周灵感复盘（weekly_brief.json）。",
     )
     return parser.parse_args(argv)
 
@@ -105,6 +116,24 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"   ⚠️ {warning}")
         except Exception as exc:  # noqa: BLE001 - never fail main digest build
             print(f"⚠️ [inspirations] 合成失败（已降级跳过，不影响主频道）：{exc}", file=sys.stderr)
+
+    if not args.skip_weekly:
+        try:
+            weekly = WeeklySynthesizer(
+                summarizer=summarizer,
+                data_dir=args.output_dir,
+            ).synthesize(force=args.force_weekly)
+            if weekly.generated and weekly.output_path is not None:
+                print(
+                    f"🗓️ [weekly] 已生成 {weekly.output_path} "
+                    f"（汇总近 {weekly.source_days} 天 → {weekly.theme_count} 条跨界暗线）"
+                )
+            elif weekly.skipped_reason:
+                print(f"ℹ️ [weekly] {weekly.skipped_reason}")
+            for warning in weekly.warnings:
+                print(f"   ⚠️ {warning}")
+        except Exception as exc:  # noqa: BLE001 - never fail main digest build
+            print(f"⚠️ [weekly] 周报复盘合成失败（已降级跳过，不影响主频道）：{exc}", file=sys.stderr)
 
     return 0
 

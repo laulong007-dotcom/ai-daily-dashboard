@@ -10,6 +10,7 @@ from pathlib import Path
 from src.channels import AI_CHANNEL, PDP_CHANNEL
 from src.email_delivery import EmailDelivery, EmailMessage
 from src.inspiration_synthesizer import INSPIRATIONS_FILENAME
+from src.weekly_synthesizer import WEEKLY_BRIEF_FILENAME
 
 
 class SpyTransport:
@@ -294,6 +295,101 @@ class EmailDeliveryTest(unittest.TestCase):
             self.assertIn("今日灵感", result.warnings[0])
             self.assertNotIn("✦ 今日灵感速览", transport.sent[0].html)
 
+
+    def test_renders_weekly_brief_only_when_date_matches_today(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-27",
+                weekday="周日",
+                headline="周日头条动态",
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            weekly_payload = {
+                "date": "2026-12-27",
+                "weekday": "周日",
+                "periodStart": "2026-12-21",
+                "periodEnd": "2026-12-27",
+                "headline": "本周最强跨界暗线：界面减法与本地闭环",
+                "themes": [
+                    {
+                        "title": "交互减法胜过功能堆砌",
+                        "signal": "多天信号共同指向首屏极简锚点。",
+                        "implication": "先砍冗余说明再谈转化优化。",
+                        "relatedDates": ["2026-12-21", "2026-12-27"],
+                    }
+                ],
+                "weekendProject": {
+                    "title": "2 小时极简首屏自检表",
+                    "goal": "产出一页可复用的首屏诊断清单。",
+                    "steps": ["挑 3 条灵感", "搭 HTML 自检表"],
+                },
+            }
+            (data_dir / WEEKLY_BRIEF_FILENAME).write_text(
+                json.dumps(weekly_payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(result.warnings, ())
+            self.assertIn("周报特刊", result.subject)
+            html = transport.sent[0].html
+            self.assertIn("🗓️ 本周灵感复盘", html)
+            self.assertIn("交互减法胜过功能堆砌", html)
+            self.assertIn("2 小时极简首屏自检表", html)
+
+    def test_omits_weekly_brief_on_weekdays_when_brief_is_older(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-28",
+                weekday="周一",
+                headline="周一常规头条",
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            weekly_payload = {
+                "date": "2026-12-27",
+                "weekday": "周日",
+                "periodStart": "2026-12-21",
+                "periodEnd": "2026-12-27",
+                "headline": "昨日周报头条",
+                "themes": [
+                    {
+                        "title": "昨日周报暗线",
+                        "signal": "信号",
+                        "implication": "启示",
+                        "relatedDates": ["2026-12-27"],
+                    }
+                ],
+            }
+            (data_dir / WEEKLY_BRIEF_FILENAME).write_text(
+                json.dumps(weekly_payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertNotIn("周报特刊", result.subject)
+            self.assertNotIn("🗓️ 本周灵感复盘", transport.sent[0].html)
 
 if __name__ == "__main__":
     unittest.main()
