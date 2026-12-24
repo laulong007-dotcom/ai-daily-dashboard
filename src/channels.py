@@ -1,6 +1,13 @@
-"""Channel specifications for AI Daily Dashboard."""
+"""Channel specifications and ChannelManifest export for AI Daily Dashboard."""
 
+from __future__ import annotations
+
+import json
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Sequence
+
+MANIFEST_FILENAME = "channels.json"
 
 
 @dataclass(frozen=True)
@@ -31,10 +38,27 @@ class ChannelSpec:
     summary_max_chars: int
     selection_guidance: str
     headline_guidance: str
+    dashboard_title: str
+    dashboard_subtitle: str
+    headline_label: str
+    sources_meta: str
 
     @property
     def color_by_category(self) -> dict[str, str]:
         return {category.name: category.color for category in self.categories}
+
+    def to_manifest_entry(self) -> dict[str, object]:
+        return {
+            "id": self.id,
+            "displayName": self.display_name,
+            "dataUrl": f"./data/{self.output_filename}",
+            "title": self.dashboard_title,
+            "sub": self.dashboard_subtitle,
+            "headlineLabel": self.headline_label,
+            "sourcesMeta": self.sources_meta,
+            "categoryCount": len(self.categories),
+            "donutSub": f"本期 {len(self.categories)} 大维度",
+        }
 
 
 AI_CHANNEL = ChannelSpec(
@@ -68,6 +92,10 @@ AI_CHANNEL = ChannelSpec(
     summary_max_chars=60,
     selection_guidance="挑选最有价值的资讯，翻译并精炼为适合卡片式早报阅读的中文 JSON。",
     headline_guidance="一句话概括今日核心趋势",
+    dashboard_title="Dashboard Overview",
+    dashboard_subtitle="每日自动抓取并由 Gemini 精炼的 AI 行业动态与开发情报",
+    headline_label="✦ 今日核心趋势",
+    sources_meta="官方博客、社区汇总与 YouTube",
 )
 
 PDP_CHANNEL = ChannelSpec(
@@ -96,9 +124,38 @@ PDP_CHANNEL = ChannelSpec(
         "翻译并精炼为适合卡片式看板阅读的中文 JSON。"
     ),
     headline_guidance="一句话概括本期电商详情页与转化体验核心趋势",
+    dashboard_title="电商详情页情报看板",
+    dashboard_subtitle="聚焦商品详情页 UX 研究、视觉趋势、转化体验与 AIGC 商拍提效",
+    headline_label="✦ 电商详情页核心趋势",
+    sources_meta="Baymard Institute 与 Shopify 等",
 )
 
 CHANNELS: dict[str, ChannelSpec] = {
     AI_CHANNEL.id: AI_CHANNEL,
     PDP_CHANNEL.id: PDP_CHANNEL,
 }
+
+
+def build_channel_manifest(channels: Sequence[ChannelSpec] | None = None) -> dict[str, object]:
+    """Build the ChannelManifest payload consumed by the web dashboard."""
+    active = list(CHANNELS.values()) if channels is None else list(channels)
+    if not active:
+        raise ValueError("ChannelManifest 至少需要包含一个 Channel。")
+    return {
+        "defaultChannel": active[0].id,
+        "channels": [channel.to_manifest_entry() for channel in active],
+    }
+
+
+def write_channel_manifest(
+    output_dir: Path,
+    channels: Sequence[ChannelSpec] | None = None,
+) -> Path:
+    """Atomically write ChannelManifest (`channels.json`) to `output_dir`."""
+    manifest = build_channel_manifest(channels)
+    out_path = Path(output_dir) / MANIFEST_FILENAME
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(out_path)
+    return out_path

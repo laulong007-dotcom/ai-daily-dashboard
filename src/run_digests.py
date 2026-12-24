@@ -1,4 +1,4 @@
-"""CLI entry point for generating Digests across registered Channels."""
+"""CLI entry point for generating Digests and ChannelManifest across registered Channels."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.channels import CHANNELS, ChannelSpec  # noqa: E402
+from src.channels import CHANNELS, ChannelSpec, write_channel_manifest  # noqa: E402
 from src.digest_pipeline import (  # noqa: E402
     DigestPipeline,
     GeminiSummarizer,
@@ -55,6 +55,9 @@ def main(argv: list[str] | None = None) -> int:
     if not api_key:
         print("❌ 缺少必需的环境变量：GEMINI_API_KEY", file=sys.stderr)
         return 1
+
+    manifest_path = write_channel_manifest(args.output_dir)
+    print(f"✅ 已同步频道清单：{manifest_path}")
 
     channels = resolve_channels(args.channel)
     pipeline = DigestPipeline(
