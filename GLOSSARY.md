@@ -20,12 +20,16 @@ _Avoid_: Entry, raw item, post
 The validated, normalized daily JSON summary produced for a single **Channel**, consumed by the web dashboard and **EmailDelivery**.
 _Avoid_: Report, output, payload
 
+**SeenUrlStore**:
+The rolling 7-day per-**Channel** URL index (`public/data/seen_urls.json`) used by **DigestPipeline** to filter already-published articles and skip LLM calls when a **Channel** has no new articles.
+_Avoid_: Dedup cache, url log, history file
+
 **DigestPipeline**:
-The single deep module responsible for turning a **Channel**'s **Feed**s into a validated **Digest** and **FeedHealthReport** on disk.
+The single deep module responsible for turning a **Channel**'s **Feed**s into a validated **Digest**, updated **SeenUrlStore**, and **FeedHealthReport** on disk.
 _Avoid_: Fetcher, scraper, worker, service
 
 **FeedHealthReport**:
-The JSON health snapshot (`public/data/feed_health.json`) recording per-**Feed** fetch status (`ok`, `empty`, `error`), article count, latency, and error details across active **Channel**s.
+The JSON health snapshot (`public/data/feed_health.json`) recording per-**Feed** fetch status (`ok`, `empty`, `error`), article count, latency, error details, and per-**Channel** run status (`updated`, `unchanged`, `error`) across active **Channel**s.
 _Avoid_: Health log, rss status json, ping report
 
 **EmailDelivery**:
