@@ -35,7 +35,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--channel",
         action="append",
         choices=sorted(CHANNELS.keys()),
-        help="指定要包含的 Channel ID（可多次传入）；不传则发送全部已注册频道。",
+        help="指定要包含的 Channel ID（可多次传入）；不传则发送所有默认进入邮件的频道。",
     )
     parser.add_argument(
         "--data-dir",
@@ -48,7 +48,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def resolve_channels(selected_ids: list[str] | None) -> list[ChannelSpec]:
     if not selected_ids:
-        return list(CHANNELS.values())
+        return [channel for channel in CHANNELS.values() if channel.include_in_email]
     seen: set[str] = set()
     ordered: list[ChannelSpec] = []
     for channel_id in selected_ids:

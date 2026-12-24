@@ -10,7 +10,8 @@
       "headlineLabel": "✦ 今日核心趋势",
       "sourcesMeta": "官方博客、社区汇总与 YouTube",
       "categoryCount": 5,
-      "donutSub": "本期 5 大维度"
+      "donutSub": "本期 5 大维度",
+      "includeInEmail": true
     },
     {
       "id": "pdp",
@@ -21,7 +22,20 @@
       "headlineLabel": "✦ 电商详情页核心趋势",
       "sourcesMeta": "Baymard Institute 与 Shopify 等",
       "categoryCount": 4,
-      "donutSub": "本期 4 大维度"
+      "donutSub": "本期 4 大维度",
+      "includeInEmail": true
+    },
+    {
+      "id": "design",
+      "displayName": "视觉与动效",
+      "dataUrl": "./data/design_latest.json",
+      "title": "视觉美学与交互动效",
+      "sub": "精选国际前沿视觉设计、微交互动效、WebGL 创意实验与设计系统动态",
+      "headlineLabel": "✦ 视觉与动效核心趋势",
+      "sourcesMeta": "Codrops、Awwwards、It's Nice That 等",
+      "categoryCount": 4,
+      "donutSub": "本期 4 大维度",
+      "includeInEmail": false
     }
   ]
 }
