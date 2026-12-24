@@ -9,6 +9,7 @@ from pathlib import Path
 
 from src.channels import AI_CHANNEL, PDP_CHANNEL
 from src.email_delivery import EmailDelivery, EmailMessage
+from src.inspiration_synthesizer import INSPIRATIONS_FILENAME
 
 
 class SpyTransport:
@@ -206,6 +207,92 @@ class EmailDeliveryTest(unittest.TestCase):
             self.assertTrue(result.subject.endswith("…"))
             headline_part = result.subject.split("｜", 1)[1]
             self.assertEqual(len(headline_part), 61)
+
+    def test_renders_top_inspirations_block_when_present(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="灵感测试头条",
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            inspirations_payload = {
+                "date": "2026-12-24",
+                "weekday": "周四",
+                "intro": "今日灵感导语",
+                "sparks": [
+                    {
+                        "lens": "cross_pollination",
+                        "lensLabel": "⚡ 跨界碰撞",
+                        "color": "#2563EB",
+                        "title": "把 Agent 护栏搬进商品详情页",
+                        "oneLiner": "用结构化约束卡片替代大段说明文字。",
+                        "insight": "详细推演内容。",
+                        "experiment": "15 分钟微实验。",
+                        "sources": [],
+                    },
+                    {
+                        "lens": "contrarian",
+                        "lensLabel": "🤔 反常识一问",
+                        "color": "#D97706",
+                        "title": "减少信息密度反而提升转化？",
+                        "oneLiner": "首屏只保留 1 个决策锚点。",
+                        "insight": "详细推演内容。",
+                        "experiment": "15 分钟微实验。",
+                        "sources": [],
+                    },
+                ],
+            }
+            (data_dir / INSPIRATIONS_FILENAME).write_text(
+                json.dumps(inspirations_payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(result.warnings, ())
+            html = transport.sent[0].html
+            self.assertIn("✦ 今日灵感速览", html)
+            self.assertIn("把 Agent 护栏搬进商品详情页", html)
+            self.assertIn("用结构化约束卡片替代大段说明文字。", html)
+            self.assertIn("https://example.github.io/ai-daily-dashboard/?channel=inspirations", html)
+
+    def test_degrades_gracefully_when_inspirations_malformed(self) -> None:
+        transport = SpyTransport()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            data_dir = Path(tmpdir)
+            _write_digest(
+                data_dir / AI_CHANNEL.output_filename,
+                date="2026-12-24",
+                weekday="周四",
+                headline="灵感降级测试",
+                category="模型发布",
+                color="#2563EB",
+                title="测试条目",
+            )
+            (data_dir / INSPIRATIONS_FILENAME).write_text("{not-valid-json", encoding="utf-8")
+
+            delivery = EmailDelivery(transport=transport, data_dir=data_dir)
+            result = delivery.deliver(
+                channels=[AI_CHANNEL],
+                recipients="alice@example.com",
+                dashboard_url="https://example.github.io/ai-daily-dashboard/",
+            )
+
+            self.assertEqual(len(transport.sent), 1)
+            self.assertEqual(len(result.warnings), 1)
+            self.assertIn("今日灵感", result.warnings[0])
+            self.assertNotIn("✦ 今日灵感速览", transport.sent[0].html)
 
 
 if __name__ == "__main__":

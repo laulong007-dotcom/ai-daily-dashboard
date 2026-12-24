@@ -1,4 +1,4 @@
-"""CLI entry point for generating Digests and ChannelManifest across registered Channels."""
+"""CLI entry point for generating Digests, ChannelManifest, and InspirationBrief."""
 
 from __future__ import annotations
 
@@ -18,10 +18,11 @@ from src.digest_pipeline import (  # noqa: E402
     GeminiSummarizer,
     RssFeedFetcher,
 )
+from src.inspiration_synthesizer import InspirationSynthesizer  # noqa: E402
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="抓取并生成每日情报 Digest。")
+    parser = argparse.ArgumentParser(description="抓取并生成每日情报 Digest 与今日灵感。")
     parser.add_argument(
         "--channel",
         action="append",
@@ -33,6 +34,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=ROOT_DIR / "public" / "data",
         help="Digest JSON 输出目录，默认 public/data。",
+    )
+    parser.add_argument(
+        "--skip-inspirations",
+        action="store_true",
+        help="跳过今日灵感（inspirations.json）合成。",
     )
     return parser.parse_args(argv)
 
@@ -59,10 +65,11 @@ def main(argv: list[str] | None = None) -> int:
     manifest_path = write_channel_manifest(args.output_dir)
     print(f"✅ 已同步频道清单：{manifest_path}")
 
+    summarizer = GeminiSummarizer(api_key=api_key)
     channels = resolve_channels(args.channel)
     pipeline = DigestPipeline(
         feed_fetcher=RssFeedFetcher(),
-        summarizer=GeminiSummarizer(api_key=api_key),
+        summarizer=summarizer,
         output_dir=args.output_dir,
     )
 
@@ -82,6 +89,22 @@ def main(argv: list[str] | None = None) -> int:
     if not results:
         print("❌ 所有频道均生成失败，中止本次构建。", file=sys.stderr)
         return 1
+
+    if not args.skip_inspirations:
+        try:
+            synthesizer = InspirationSynthesizer(
+                summarizer=summarizer,
+                data_dir=args.output_dir,
+            )
+            insp = synthesizer.synthesize(list(CHANNELS.values()))
+            print(
+                f"✨ [inspirations] 已生成 {insp.output_path} "
+                f"（融合 {', '.join(insp.source_channels)} → {insp.spark_count} 张灵感卡）"
+            )
+            for warning in insp.warnings:
+                print(f"   ⚠️ {warning}")
+        except Exception as exc:  # noqa: BLE001 - never fail main digest build
+            print(f"⚠️ [inspirations] 合成失败（已降级跳过，不影响主频道）：{exc}", file=sys.stderr)
 
     return 0
 

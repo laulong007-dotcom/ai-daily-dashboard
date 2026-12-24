@@ -1,4 +1,4 @@
-"""Deep module for loading Channel Digests, rendering the HTML newsletter, and sending via MailTransport."""
+"""Deep module for loading Channel Digests + InspirationBrief, rendering the HTML newsletter, and sending via MailTransport."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from typing import Protocol, Sequence
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from src.channels import ChannelSpec
+from src.inspiration_synthesizer import INSPIRATIONS_FILENAME
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_DIR = ROOT_DIR / "public" / "data"
@@ -106,8 +107,16 @@ class _ChannelDigest:
     categories: tuple[_DigestCategory, ...]
 
 
+@dataclass(frozen=True)
+class _SparkSummary:
+    lens_label: str
+    color: str
+    title: str
+    one_liner: str
+
+
 class EmailDelivery:
-    """Deep module that loads Channel Digests, renders one combined HTML email, and sends it."""
+    """Deep module that loads Channel Digests and optional Sparks, renders one HTML email, and sends it."""
 
     def __init__(
         self,
@@ -140,8 +149,10 @@ class EmailDelivery:
             detail = "；".join(warnings) if warnings else "未提供任何 Channel"
             raise RuntimeError(f"所有频道的 Digest 均不可用，已中止发信：{detail}")
 
+        sparks = self._load_optional_sparks(warnings)
+
         subject = self._build_subject(sections)
-        html = self._render_html(sections, clean_dashboard_url)
+        html = self._render_html(sections, sparks, clean_dashboard_url)
         message = EmailMessage(
             sender=clean_sender,
             recipients=parsed_recipients,
@@ -179,6 +190,30 @@ class EmailDelivery:
             except Exception as exc:  # noqa: BLE001 - degrade per Channel
                 warnings.append(f"频道 [{channel.id}] 跳过发信：{exc}")
         return loaded
+
+    def _load_optional_sparks(self, warnings: list[str]) -> tuple[_SparkSummary, ...]:
+        path = self._data_dir / INSPIRATIONS_FILENAME
+        if not path.exists():
+            return ()
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+            raw_sparks = raw.get("sparks") if isinstance(raw, dict) else None
+            if not isinstance(raw_sparks, list):
+                return ()
+            sparks = tuple(
+                _SparkSummary(
+                    lens_label=str(item.get("lensLabel", "✦ 灵感")).strip(),
+                    color=str(item.get("color", "#4F46E5")).strip() or "#4F46E5",
+                    title=str(item.get("title", "")).strip(),
+                    one_liner=str(item.get("oneLiner", item.get("insight", ""))).strip(),
+                )
+                for item in raw_sparks
+                if isinstance(item, dict) and str(item.get("title", "")).strip()
+            )
+            return sparks
+        except Exception as exc:  # noqa: BLE001 - never block email on optional sparks
+            warnings.append(f"今日灵感模块加载失败，已跳过：{exc}")
+            return ()
 
     def _load_single_digest(self, channel: ChannelSpec, path: Path) -> _ChannelDigest:
         if not path.exists():
@@ -250,18 +285,30 @@ class EmailDelivery:
             prefix = f"每日情报合刊（{joined}）"
         return f"{prefix} · {primary.date} {primary.weekday}｜{headline}"
 
-    def _render_html(self, sections: Sequence[_ChannelDigest], dashboard_url: str) -> str:
+    def _render_html(
+        self,
+        sections: Sequence[_ChannelDigest],
+        sparks: Sequence[_SparkSummary],
+        dashboard_url: str,
+    ) -> str:
         env = Environment(
             loader=FileSystemLoader(str(self._template_dir)),
             autoescape=select_autoescape(["html", "xml"]),
         )
         template = env.get_template(self._template_name)
         primary = sections[0]
+        insp_url = (
+            f"{dashboard_url}&channel=inspirations"
+            if "?" in dashboard_url
+            else f"{dashboard_url}?channel=inspirations"
+        )
         return template.render(
             date=primary.date,
             weekday=primary.weekday,
             headline=primary.headline,
             sections=sections,
+            sparks=sparks,
             is_multi_channel=len(sections) > 1,
             dashboard_url=dashboard_url,
+            inspirations_url=insp_url,
         )
