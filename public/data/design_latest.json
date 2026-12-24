@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-24",
+  "weekday": "周四",
+  "headline": "探索 WebGPU 与现代 CSS 驱动的沉浸式微交互、AI 时代设计系统演化及视觉美学创新",
+  "categories": [
+    {
+      "name": "交互动效",
+      "color": "#7C3AED",
+      "items": [
+        {
+          "title": "WebGPU 驱动的粒子系统构建",
+          "source": "Codrops",
+          "summary": "探索如何利用 WebGPU 计算着色器与 TSL 重新构建可组合的粒子系统，打造身临其境的交互式短片体验。",
+          "url": "https://tympanus.net/codrops/2026/12/22/the-spark/"
+        },
+        {
+          "title": "基于动画时间线的可重组滚动叙事",
+          "source": "CSS-Tricks",
+          "summary": "利用现代 CSS 动画时间线特性，实现兼具个性化与技术深度的沉浸式 Scrollytelling 交互体验。",
+          "url": "https://css-tricks.com/scrollytelling-css-animation-timelines/"
+        }
+      ]
+    },
+    {
+      "name": "视觉美学",
+      "color": "#EC4899",
+      "items": [
+        {
+          "title": "从 Blender 到浏览器的 3D 页面重构",
+          "source": "Codrops",
+          "summary": "解析如何将 Blender 几何节点设计的 3D 场景转化为轻量 JSON 配方，并在 Three.js 共享画布中重建。",
+          "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
+        },
+        {
+          "title": "超越扁平化：迈向沉浸式交互视觉",
+          "source": "Smashing Magazine",
+          "summary": "回顾从拟物、扁平到新拟物、玻璃态及苹果液态玻璃演变，探索如何结合各风格优势打造引人入胜的界面。",
+          "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/"
+        },
+        {
+          "title": "AI 赋能的可变字体设计实践",
+          "source": "Codrops",
+          "summary": "结合 AI 代理与手绘关键字符，从设计Token到字形微调，完整呈现 Mittel Grotesk 可变字体的诞生过程。",
+          "url": "https://tympanus.net/codrops/2026/12/17/mittel-grotesk-variable-font/"
+        }
+      ]
+    },
+    {
+      "name": "设计系统",
+      "color": "#2563EB",
+      "items": [
+        {
+          "title": "打造 AI 就绪的设计系统文档",
+          "source": "Smashing Magazine",
+          "summary": "通过分析上千次 AI 智能体运行日志，揭示智能体如何阅读设计系统文档及优化内容排版的关键策略。",
+          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
+        },
+        {
+          "title": "成熟设计系统：构建成长与稳定框架",
+          "source": "Smashing Magazine",
+          "summary": "汲取多年设计系统咨询与建设经验，为团队规模化落地、长期成长和架构稳定提供全新的方法论框架。",
+          "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/"
+        }
+      ]
+    },
+    {
+      "name": "创意前沿",
+      "color": "#059669",
+      "items": [
+        {
+          "title": "网页上的情感代理单世界架构",
+          "source": "Codrops",
+          "summary": "将工作室官网革新为单一的 WebGL 虚拟世界，让每一次页面跳转都变成在不同空间中的身临其境旅行。",
+          "url": "https://tympanus.net/codrops/2026/12/18/emotion-agency/"
+        },
+        {
+          "title": "使用 CSS ::highlight() 进行精准文本高亮",
+          "source": "CSS-Tricks",
+          "summary": "深入探讨通过 ::highlight() 伪元素在页面特定文本或片段上应用自定义高亮样式的现代 CSS 方案。",
+          "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/"
+        },
+        {
+          "title": "设计用户可掌控的 AI 推荐体验",
+          "source": "Smashing Magazine",
+          "summary": "引入五问诊断法，帮助 UX 从业者围绕证据、假设、影响及控制机制，设计出支持用户自主决策的 AI 界面。",
+          "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/"
+        }
+      ]
+    }
+  ]
+}

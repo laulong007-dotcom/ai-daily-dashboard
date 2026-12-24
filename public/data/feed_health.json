@@ -1,0 +1,155 @@
+{
+  "checkedAt": "2026-12-24T14:50:00+08:00",
+  "summary": {
+    "total": 16,
+    "ok": 13,
+    "empty": 0,
+    "error": 3
+  },
+  "feeds": [
+    {
+      "channelId": "ai",
+      "feedName": "OpenAI Blog",
+      "url": "https://openai.com/news/rss.xml",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 621,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 125,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "GitHub Blog",
+      "url": "https://github.blog/feed/",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 273,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "Google AI",
+      "url": "https://blog.google/technology/ai/rss/",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 247,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 83,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "Latent Space",
+      "url": "https://www.latent.space/feed",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 538,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "Matt Wolfe (YT)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 104,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "AI Explained (YT)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 70,
+      "error": ""
+    },
+    {
+      "channelId": "ai",
+      "feedName": "Pixaroma (YT)",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ",
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 306,
+      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
+    },
+    {
+      "channelId": "pdp",
+      "feedName": "Baymard Institute",
+      "url": "https://baymard.com/blog/feed.xml",
+      "status": "ok",
+      "articleCount": 8,
+      "durationMs": 180,
+      "error": ""
+    },
+    {
+      "channelId": "pdp",
+      "feedName": "Shopify Blog",
+      "url": "https://www.shopify.com/blog.atom",
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 293,
+      "error": "RSS 解析失败: <unknown>:2:190: not well-formed (invalid token)"
+    },
+    {
+      "channelId": "design",
+      "feedName": "Codrops",
+      "url": "https://tympanus.net/codrops/feed/",
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 931,
+      "error": ""
+    },
+    {
+      "channelId": "design",
+      "feedName": "Awwwards",
+      "url": "https://www.awwwards.com/blog/feed/",
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 716,
+      "error": ""
+    },
+    {
+      "channelId": "design",
+      "feedName": "It's Nice That",
+      "url": "https://www.itsnicethat.com/rss",
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 417,
+      "error": "RSS 解析失败: <unknown>:2:0: syntax error"
+    },
+    {
+      "channelId": "design",
+      "feedName": "Smashing Magazine",
+      "url": "https://www.smashingmagazine.com/feed/",
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 709,
+      "error": ""
+    },
+    {
+      "channelId": "design",
+      "feedName": "CSS-Tricks",
+      "url": "https://css-tricks.com/feed/",
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 633,
+      "error": ""
+    }
+  ]
+}
