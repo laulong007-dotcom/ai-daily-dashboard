@@ -14,11 +14,16 @@ if str(ROOT_DIR) not in sys.path:
 
 from src.channels import CHANNELS, ChannelSpec, write_channel_manifest  # noqa: E402
 from src.digest_pipeline import (  # noqa: E402
+    DEFAULT_MODEL,
     DigestPipeline,
     GeminiSummarizer,
     RssFeedFetcher,
+    parse_fallback_models,
 )
-from src.inspiration_synthesizer import InspirationSynthesizer  # noqa: E402
+from src.inspiration_synthesizer import (  # noqa: E402
+    INSPIRATIONS_FILENAME,
+    InspirationSynthesizer,
+)
 from src.weekly_synthesizer import WeeklySynthesizer  # noqa: E402
 
 
@@ -35,6 +40,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=ROOT_DIR / "public" / "data",
         help="Digest JSON 输出目录，默认 public/data。",
+    )
+    parser.add_argument(
+        "--ignore-seen",
+        action="store_true",
+        help="忽略近 7 天已读去重索引，强制重新总结所有抓取到的文章。",
     )
     parser.add_argument(
         "--skip-inspirations",
@@ -76,21 +86,36 @@ def main(argv: list[str] | None = None) -> int:
     manifest_path = write_channel_manifest(args.output_dir)
     print(f"✅ 已同步频道清单：{manifest_path}")
 
-    summarizer = GeminiSummarizer(api_key=api_key)
+    primary_model = os.environ.get("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
+    fallback_models = parse_fallback_models(os.environ.get("GEMINI_FALLBACK_MODELS"))
+    summarizer = GeminiSummarizer(
+        api_key=api_key,
+        model=primary_model,
+        fallback_models=fallback_models,
+    )
     channels = resolve_channels(args.channel)
     pipeline = DigestPipeline(
         feed_fetcher=RssFeedFetcher(),
         summarizer=summarizer,
         output_dir=args.output_dir,
+        ignore_seen=args.ignore_seen,
     )
 
     results, errors = pipeline.run_channels(channels)
 
+    updated_count = 0
     for result in results:
-        print(
-            f"✅ [{result.channel_id}] 已生成 {result.output_path} "
-            f"（原始 {result.article_count} 条 → 精选 {result.item_count} 条）"
-        )
+        if result.skipped_unchanged:
+            print(
+                f"⏭️ [{result.channel_id}] 今日无新增文章（已过滤 {result.article_count} 条已读），"
+                f"跳过 Gemini 调用并保留 {result.output_path}"
+            )
+        else:
+            updated_count += 1
+            print(
+                f"✅ [{result.channel_id}] 已生成 {result.output_path} "
+                f"（新文章 {result.article_count} 条 → 精选 {result.item_count} 条）"
+            )
         for warning in result.warnings:
             print(f"   ⚠️ {warning}")
 
@@ -102,20 +127,24 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     if not args.skip_inspirations:
-        try:
-            synthesizer = InspirationSynthesizer(
-                summarizer=summarizer,
-                data_dir=args.output_dir,
-            )
-            insp = synthesizer.synthesize(list(CHANNELS.values()))
-            print(
-                f"✨ [inspirations] 已生成 {insp.output_path} "
-                f"（融合 {', '.join(insp.source_channels)} → {insp.spark_count} 张灵感卡）"
-            )
-            for warning in insp.warnings:
-                print(f"   ⚠️ {warning}")
-        except Exception as exc:  # noqa: BLE001 - never fail main digest build
-            print(f"⚠️ [inspirations] 合成失败（已降级跳过，不影响主频道）：{exc}", file=sys.stderr)
+        insp_path = Path(args.output_dir) / INSPIRATIONS_FILENAME
+        if updated_count == 0 and insp_path.exists():
+            print("⏭️ [inspirations] 所有频道今日均无新文章，跳过灵感重算并保留旧版 inspirations.json")
+        else:
+            try:
+                synthesizer = InspirationSynthesizer(
+                    summarizer=summarizer,
+                    data_dir=args.output_dir,
+                )
+                insp = synthesizer.synthesize(list(CHANNELS.values()))
+                print(
+                    f"✨ [inspirations] 已生成 {insp.output_path} "
+                    f"（融合 {', '.join(insp.source_channels)} → {insp.spark_count} 张灵感卡）"
+                )
+                for warning in insp.warnings:
+                    print(f"   ⚠️ {warning}")
+            except Exception as exc:  # noqa: BLE001 - never fail main digest build
+                print(f"⚠️ [inspirations] 合成失败（已降级跳过，不影响主频道）：{exc}", file=sys.stderr)
 
     if not args.skip_weekly:
         try:

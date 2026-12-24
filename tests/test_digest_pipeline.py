@@ -226,7 +226,7 @@ class DigestPipelineTest(unittest.TestCase):
 
             self.assertEqual(result.item_count, 1)
             self.assertEqual(len(summarizer.calls), 3)
-            self.assertEqual(sleeps, [5.0, 5.0])
+            self.assertEqual(sleeps, [5.0, 10.0])
 
     def test_non_transient_error_fails_immediately_without_retry(self) -> None:
         fetcher = FakeFeedFetcher(
