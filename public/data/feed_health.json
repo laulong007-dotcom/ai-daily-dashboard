@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-24T14:50:00+08:00",
+  "checkedAt": "2026-12-24T15:44:58+08:00",
   "summary": {
     "total": 16,
-    "ok": 13,
+    "ok": 11,
     "empty": 0,
-    "error": 3
+    "error": 5
   },
   "feeds": [
     {
@@ -13,7 +13,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 621,
+      "durationMs": 770,
       "error": ""
     },
     {
@@ -22,7 +22,7 @@
       "url": "https://huggingface.co/blog/feed.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 125,
+      "durationMs": 84,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://github.blog/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 273,
+      "durationMs": 191,
       "error": ""
     },
     {
@@ -40,7 +40,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 247,
+      "durationMs": 270,
       "error": ""
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 83,
+      "durationMs": 101,
       "error": ""
     },
     {
@@ -58,26 +58,26 @@
       "url": "https://www.latent.space/feed",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 538,
+      "durationMs": 657,
       "error": ""
     },
     {
       "channelId": "ai",
       "feedName": "Matt Wolfe (YT)",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
-      "status": "ok",
-      "articleCount": 5,
-      "durationMs": 104,
-      "error": ""
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 145,
+      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
       "channelId": "ai",
       "feedName": "AI Explained (YT)",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
-      "status": "ok",
-      "articleCount": 5,
-      "durationMs": 70,
-      "error": ""
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 117,
+      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
       "channelId": "ai",
@@ -85,7 +85,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 306,
+      "durationMs": 48,
       "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
@@ -94,7 +94,7 @@
       "url": "https://baymard.com/blog/feed.xml",
       "status": "ok",
       "articleCount": 8,
-      "durationMs": 180,
+      "durationMs": 428,
       "error": ""
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://www.shopify.com/blog.atom",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 293,
+      "durationMs": 318,
       "error": "RSS 解析失败: <unknown>:2:190: not well-formed (invalid token)"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://tympanus.net/codrops/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 931,
+      "durationMs": 114,
       "error": ""
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.awwwards.com/blog/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 716,
+      "durationMs": 506,
       "error": ""
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://www.itsnicethat.com/rss",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 417,
+      "durationMs": 322,
       "error": "RSS 解析失败: <unknown>:2:0: syntax error"
     },
     {
@@ -139,7 +139,7 @@
       "url": "https://www.smashingmagazine.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 709,
+      "durationMs": 533,
       "error": ""
     },
     {
@@ -148,8 +148,13 @@
       "url": "https://css-tricks.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 633,
+      "durationMs": 612,
       "error": ""
     }
-  ]
+  ],
+  "channels": {
+    "ai": "updated",
+    "pdp": "updated",
+    "design": "updated"
+  }
 }

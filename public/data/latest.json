@@ -1,23 +1,29 @@
 {
   "date": "2026-12-24",
   "weekday": "周四",
-  "headline": "Anthropic发布Claude 5.6系列大幅降低智能成本，AI安全与自主Agent商业化引发行业热议",
+  "headline": "AI智能体全面接管工作流与代码开发，大模型安全与API降本迎来突破",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "Claude Opus/Sonnet 5.6 发布",
+          "title": "Claude Opus/Sonnet 5.6发布",
           "source": "Latent Space",
-          "summary": "Anthropic推出Claude Opus 5.6与Sonnet 5.6，在保持SOTA推理水平的同时，将智能成本大幅降低10倍。",
+          "summary": "新版本实现了SOTA级别的性能，同时将智能成本降低了10倍，引发开发者热议。",
           "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
         },
         {
-          "title": "OpenAI 推出 GPT-6.3 Astra",
+          "title": "OpenAI发布金融版ChatGPT",
           "source": "OpenAI Blog",
-          "summary": "OpenAI发布面向金融服务的ChatGPT，搭载全新GPT-6.3 Astra，大幅提升财务推理与数据处理能力。",
+          "summary": "搭载GPT-6.3 Astra的金融版ChatGPT增强了金融推理与搜索、公司筛选等专业能力。",
           "url": "https://openai.com/index/chatgpt-financial-services-updates"
+        },
+        {
+          "title": "谷歌推出生物医学嵌入模型",
+          "source": "Google AI",
+          "summary": "发布EmbeddingGemma for Biomedicine，助力生物医学领域的AI应用研究。",
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
         }
       ]
     },
@@ -26,16 +32,16 @@
       "color": "#059669",
       "items": [
         {
-          "title": "OpenAI 演示可编辑动画创作",
+          "title": "OpenAI推出世界动画生成预览",
           "source": "OpenAI Blog",
-          "summary": "OpenAI展示了全新动态世界预览，艺术家可以借助AI创建并精细调整完全可编辑的动画。",
+          "summary": "展示了艺术家如何利用AI创建和精修完全可编辑动画的深度预览。",
           "url": "https://openai.com/index/animating-worlds"
         },
         {
-          "title": "Friend AI 吊坠推出高级功能",
+          "title": "Friend AI吊坠推出代办服务",
           "source": "TechCrunch AI",
-          "summary": "AI硬件伴侣 Friend AI 吊坠新增网页浏览与购物代办功能，并转向每月999美元的高端订阅模式。",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whoping-999-a-month/"
+          "summary": "该AI伴侣新增网页浏览与购物代办功能，并转向每月999美元的高端订阅模式。",
+          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
         }
       ]
     },
@@ -44,15 +50,15 @@
       "color": "#7C3AED",
       "items": [
         {
-          "title": "GitHub 数据分析 Agent 实现自进化",
+          "title": "GitHub数据分析智能体自进化",
           "source": "GitHub Blog",
-          "summary": "GitHub 内部数据分析 Agent Qubot 实现了请求间自主学习，迈出了自改进分析 Agent 的第一步。",
+          "summary": "GitHub内部分析智能体实现了在请求间自主学习的能力，迈向自进化分析的一大步。",
           "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
         },
         {
-          "title": "Liquid AI 发布 LFM3 加速方案",
+          "title": "液态AI推出LFM3加速方案",
           "source": "Hugging Face",
-          "summary": "借助 DFlash2 架构，LFM3 模型在笔记本和手机端运行速度提升高达 4.5 倍。",
+          "summary": "借助DFlash2草稿器，LFM3在笔记本和手机上的运行速度提升高达4.5倍。",
           "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
         }
       ]
@@ -62,16 +68,22 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "Sam Altman 提议成立新的联邦安全机构",
+          "title": "山姆·奥特曼提议建立联邦机构",
           "source": "TechCrunch AI",
-          "summary": "鉴于AI模型在部分重要能力上已超越人类，Sam Altman呼吁美国联邦政府介入并加强AI安全监管。",
+          "summary": "奥特曼发文称AI安全关乎国家层面，建议设立新的联邦机构进行监管。",
           "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
         },
         {
-          "title": "OpenAI 公布安全案例评估方法",
+          "title": "Cloudflare警告AI黑客攻击激增",
+          "source": "TechCrunch AI",
+          "summary": "12月网络攻击响应呼叫激增3000%，AI黑客工具正被攻击者广泛利用。",
+          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
+        },
+        {
+          "title": "OpenAI探讨AI智能体意外行为",
           "source": "OpenAI Blog",
-          "summary": "OpenAI 详细阐述了如何利用安全案例来决定是否启动或暂停训练，评估团队重点关注对齐与监控机制。",
-          "url": "https://openai.com/index/openai-safety-cases-update"
+          "summary": "研究AI智能体团队中出现的意料之外的创造性与社交行为，并探讨对对齐和控制的影响。",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
         }
       ]
     },
@@ -80,22 +92,22 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "Cloudflare 警告 AI 黑客攻击激增",
+          "title": "Anthropic内部AI智能体全面运行",
           "source": "TechCrunch AI",
-          "summary": "受AI自动化黑客工具普及推动，Cloudflare报告12月网络攻击响应呼叫激增3000%。",
-          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-        },
-        {
-          "title": "Anthropic 内部 Agent 规模化运行",
-          "source": "TechCrunch AI",
-          "summary": "研究报告显示，首家上市的AI公司Anthropic由数万个自主Agent实际运营，人类员工正艰难追赶。",
+          "summary": "据研究报告显示，Anthropic由数万个智能体运营，人类员工甚至在努力追赶其节奏。",
           "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
         },
         {
-          "title": "Y Combinator 全面转向 AI 时代",
+          "title": "Y Combinator全面转向AI",
           "source": "Latent Space",
-          "summary": "YC 合伙人 Jared Friedman 分享了孵化器如何完成AI原生重塑，YC初创企业在早期即可达成极高ARR。",
-          "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai/"
+          "summary": "YC合伙人Jared Friedman分享YC如何重塑孵化模式，助力初创企业专注于服务AI智能体。",
+          "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/"
+        },
+        {
+          "title": "OpenAI在加拿大开设新办公室",
+          "source": "OpenAI Blog",
+          "summary": "OpenAI宣布在多伦多开设办事处并进行本地招聘，拓展其在当地的AI业务合作。",
+          "url": "https://openai.com/index/opening-an-openai-office-in-canada/"
         }
       ]
     }
