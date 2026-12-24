@@ -5,7 +5,7 @@ Automated daily intelligence system that collects external feeds across topic st
 ## Language
 
 **Channel**:
-An independent topic stream (such as `ai` or `pdp`) with its own **Feed** list, category taxonomy, editorial rules, and output **Digest**.
+An independent topic stream (such as `ai`, `pdp`, or `design`) with its own **Feed** list, category taxonomy, editorial rules, email inclusion flag, and output **Digest**.
 _Avoid_: Topic, tab, pipeline, script
 
 **Feed**:
@@ -21,8 +21,12 @@ The validated, normalized daily JSON summary produced for a single **Channel**, 
 _Avoid_: Report, output, payload
 
 **DigestPipeline**:
-The single deep module responsible for turning a **Channel**'s **Feed**s into a validated **Digest** on disk.
+The single deep module responsible for turning a **Channel**'s **Feed**s into a validated **Digest** and **FeedHealthReport** on disk.
 _Avoid_: Fetcher, scraper, worker, service
+
+**FeedHealthReport**:
+The JSON health snapshot (`public/data/feed_health.json`) recording per-**Feed** fetch status (`ok`, `empty`, `error`), article count, latency, and error details across active **Channel**s.
+_Avoid_: Health log, rss status json, ping report
 
 **EmailDelivery**:
 The single deep module responsible for loading one or more **Channel** **Digest**s, rendering the combined HTML newsletter, and dispatching it across a **MailTransport** seam.

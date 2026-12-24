@@ -1,4 +1,4 @@
-"""Deep module for fetching, summarizing, normalizing, and writing Channel Digests."""
+"""Deep module for fetching, summarizing, normalizing, and writing Channel Digests and FeedHealthReport."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from src.channels import ChannelSpec, FeedSpec
 BEIJING_TZ = datetime.timezone(datetime.timedelta(hours=8))
 WEEKDAYS_ZH = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
 
+FEED_HEALTH_FILENAME = "feed_health.json"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_RETRY_ATTEMPTS = 3
 DEFAULT_RETRY_WAIT_SECONDS = 10.0
@@ -53,12 +54,35 @@ class RawArticle:
 
 
 @dataclass(frozen=True)
+class FeedHealthEntry:
+    channel_id: str
+    feed_name: str
+    url: str
+    status: str  # "ok" | "empty" | "error"
+    article_count: int
+    duration_ms: int
+    error: str = ""
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "channelId": self.channel_id,
+            "feedName": self.feed_name,
+            "url": self.url,
+            "status": self.status,
+            "articleCount": self.article_count,
+            "durationMs": self.duration_ms,
+            "error": self.error,
+        }
+
+
+@dataclass(frozen=True)
 class DigestResult:
     channel_id: str
     output_path: Path
     article_count: int
     item_count: int
     warnings: tuple[str, ...] = field(default_factory=tuple)
+    feed_health: tuple[FeedHealthEntry, ...] = field(default_factory=tuple)
 
 
 class FeedFetcher(Protocol):
@@ -123,6 +147,40 @@ def default_beijing_now() -> datetime.datetime:
     return datetime.datetime.now(BEIJING_TZ)
 
 
+def build_feed_health_report(
+    entries: Sequence[FeedHealthEntry],
+    now_fn: Callable[[], datetime.datetime] = default_beijing_now,
+) -> dict[str, object]:
+    now = now_fn().astimezone(BEIJING_TZ)
+    ok_count = sum(1 for e in entries if e.status == "ok")
+    empty_count = sum(1 for e in entries if e.status == "empty")
+    error_count = sum(1 for e in entries if e.status == "error")
+    return {
+        "checkedAt": now.isoformat(timespec="seconds"),
+        "summary": {
+            "total": len(entries),
+            "ok": ok_count,
+            "empty": empty_count,
+            "error": error_count,
+        },
+        "feeds": [entry.to_dict() for entry in entries],
+    }
+
+
+def write_feed_health_report(
+    output_dir: Path,
+    entries: Sequence[FeedHealthEntry],
+    now_fn: Callable[[], datetime.datetime] = default_beijing_now,
+) -> Path:
+    report = build_feed_health_report(entries, now_fn=now_fn)
+    out_path = Path(output_dir) / FEED_HEALTH_FILENAME
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = out_path.with_suffix(out_path.suffix + ".tmp")
+    tmp_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_path.replace(out_path)
+    return out_path
+
+
 def _is_transient_error(exc: Exception) -> bool:
     code = getattr(exc, "code", None)
     if code is None:
@@ -139,7 +197,7 @@ def _is_transient_error(exc: Exception) -> bool:
 
 
 class DigestPipeline:
-    """Deep module turning Channel specs into validated Digests on disk."""
+    """Deep module turning Channel specs into validated Digests and FeedHealthReport on disk."""
 
     def __init__(
         self,
@@ -158,10 +216,18 @@ class DigestPipeline:
         self._retry_wait_seconds = retry_wait_seconds
         self._sleep_fn = sleep_fn
         self._now_fn = now_fn
+        self._last_health_entries: list[FeedHealthEntry] = []
+
+    @property
+    def last_feed_health(self) -> tuple[FeedHealthEntry, ...]:
+        return tuple(self._last_health_entries)
 
     def run_channel(self, channel: ChannelSpec) -> DigestResult:
         warnings: list[str] = []
-        articles = self._collect_articles(channel, warnings)
+        health_entries: list[FeedHealthEntry] = []
+        articles = self._collect_articles(channel, warnings, health_entries)
+        self._last_health_entries = list(health_entries)
+
         if not articles:
             raise RuntimeError(
                 f"频道 [{channel.id}] 未抓取到任何 RawArticle，已熔断并保留旧版 Digest。"
@@ -185,6 +251,7 @@ class DigestPipeline:
             article_count=len(articles),
             item_count=item_count,
             warnings=tuple(warnings),
+            feed_health=tuple(health_entries),
         )
 
     def run_channels(
@@ -192,16 +259,31 @@ class DigestPipeline:
     ) -> tuple[list[DigestResult], dict[str, Exception]]:
         results: list[DigestResult] = []
         errors: dict[str, Exception] = {}
+        all_health: list[FeedHealthEntry] = []
         for channel in channels:
+            self._last_health_entries = []
             try:
-                results.append(self.run_channel(channel))
+                result = self.run_channel(channel)
+                results.append(result)
+                all_health.extend(result.feed_health)
             except Exception as exc:  # noqa: BLE001 - isolate failure per Channel
                 errors[channel.id] = exc
+                all_health.extend(self._last_health_entries)
+
+        self._last_health_entries = all_health
+        if all_health:
+            write_feed_health_report(self._output_dir, all_health, now_fn=self._now_fn)
         return results, errors
 
-    def _collect_articles(self, channel: ChannelSpec, warnings: list[str]) -> list[RawArticle]:
+    def _collect_articles(
+        self,
+        channel: ChannelSpec,
+        warnings: list[str],
+        health_entries: list[FeedHealthEntry],
+    ) -> list[RawArticle]:
         articles: list[RawArticle] = []
         for feed in channel.feeds:
+            started = time.perf_counter()
             try:
                 fetched = self._feed_fetcher.fetch(
                     feed,
@@ -209,13 +291,46 @@ class DigestPipeline:
                     summary_char_limit=channel.summary_char_limit,
                 )
             except Exception as exc:  # noqa: BLE001 - skip failed Feed and continue
+                elapsed_ms = int((time.perf_counter() - started) * 1000)
+                health_entries.append(
+                    FeedHealthEntry(
+                        channel_id=channel.id,
+                        feed_name=feed.name,
+                        url=feed.url,
+                        status="error",
+                        article_count=0,
+                        duration_ms=elapsed_ms,
+                        error=str(exc)[:240],
+                    )
+                )
                 warnings.append(f"Feed [{feed.name}] 抓取失败，已跳过：{exc}")
                 continue
 
+            elapsed_ms = int((time.perf_counter() - started) * 1000)
             if not fetched:
+                health_entries.append(
+                    FeedHealthEntry(
+                        channel_id=channel.id,
+                        feed_name=feed.name,
+                        url=feed.url,
+                        status="empty",
+                        article_count=0,
+                        duration_ms=elapsed_ms,
+                    )
+                )
                 warnings.append(f"Feed [{feed.name}] 返回 0 条资讯，已跳过。")
                 continue
 
+            health_entries.append(
+                FeedHealthEntry(
+                    channel_id=channel.id,
+                    feed_name=feed.name,
+                    url=feed.url,
+                    status="ok",
+                    article_count=len(fetched),
+                    duration_ms=elapsed_ms,
+                )
+            )
             articles.extend(fetched)
         return articles
 
