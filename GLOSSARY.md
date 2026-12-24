@@ -31,3 +31,15 @@ _Avoid_: Mailer, sender, email script, notification service
 **ChannelManifest**:
 The exported JSON contract (`public/data/channels.json`) listing all active **Channel**s and their display metadata, generated from the backend registry and consumed by the web dashboard.
 _Avoid_: Config json, metadata file, channel index
+
+**Spark**:
+A single structured inspiration card produced under a fixed thinking lens, linking back to the **Digest** items that triggered it and proposing a concrete 15-minute micro-experiment.
+_Avoid_: Idea, tip, insight card
+
+**InspirationBrief**:
+The daily JSON collection (`public/data/inspirations.json`) of **Spark**s synthesized across active **Channel**s, consumed by the dashboard inspiration view and **EmailDelivery**.
+_Avoid_: Inspiration payload, sparks json
+
+**InspirationSynthesizer**:
+The deep module responsible for reading active **Channel** **Digest**s and synthesizing a validated **InspirationBrief** across a **Summarizer** seam.
+_Avoid_: Idea generator, brainstormer, prompt script

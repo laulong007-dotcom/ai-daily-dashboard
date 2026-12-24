@@ -91,7 +91,7 @@
       font-size: 14px;
     }
 
-    /* 双频道切换胶囊 */
+    /* 频道与灵感切换胶囊 */
     .channel-switch {
       display: inline-flex;
       align-items: center;
@@ -100,6 +100,7 @@
       padding: 3px;
       border-radius: 999px;
       gap: 2px;
+      flex-wrap: wrap;
     }
     .channel-btn {
       border: none;
@@ -117,6 +118,14 @@
       background: #FFFFFF;
       color: var(--ink);
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    .channel-btn.inspiration-tab {
+      color: #4F46E5;
+    }
+    .channel-btn.inspiration-tab.active {
+      background: linear-gradient(135deg, #0F172A 0%, #312E81 100%);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(49, 46, 129, 0.25);
     }
 
     /* 04 | 滑动高亮块导航 */
@@ -215,6 +224,17 @@
       background: var(--accent-soft);
       border-color: var(--accent);
       color: #166534;
+    }
+
+    /* 灵感模式隐藏资讯专属控件 */
+    body.inspiration-mode .nav-tabs,
+    body.inspiration-mode .search-box,
+    body.inspiration-mode #focusToggle,
+    body.inspiration-mode .collapsible-zone,
+    body.inspiration-mode .compact-bar,
+    body.inspiration-mode .section-bar,
+    body.inspiration-mode #newsGrid {
+      display: none !important;
     }
 
     /* 标题栏 */
@@ -558,6 +578,148 @@
       gap: 4px;
     }
 
+    /* ✦ 今日灵感 独立视图 */
+    .inspiration-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .inspiration-view[hidden] {
+      display: none;
+    }
+    .inspiration-intro {
+      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+      color: #F8FAFC;
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .inspiration-intro-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A5B4FC;
+    }
+    .inspiration-intro-text {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #FFFFFF;
+    }
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .spark-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid #4F46E5;
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease;
+    }
+    .spark-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .spark-lens {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+    .spark-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .spark-oneliner {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #1E293B;
+    }
+    .spark-insight {
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+    .spark-experiment {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 2px;
+    }
+    .spark-experiment-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .spark-experiment-text {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+    .spark-sources {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spark-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      max-width: 100%;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .spark-source-link:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .spark-source-ch {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #4F46E5;
+      letter-spacing: 0.04em;
+    }
+    .spark-source-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 240px;
+    }
+
     /* 05 | 卡片空间展开详情浮层 */
     .modal-backdrop {
       position: fixed;
@@ -665,7 +827,7 @@
       .topbar { border-radius: 20px; }
       .search-input { width: 150px; }
       .search-input:focus { width: 170px; }
-      .bento-grid, .news-grid { grid-template-columns: 1fr; }
+      .bento-grid, .news-grid, .inspiration-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -787,6 +949,9 @@
 
     <main class="news-grid" id="newsGrid"></main>
 
+    <!-- ✦ 今日灵感 独立视图 -->
+    <section id="inspirationView" class="inspiration-view" hidden aria-label="今日灵感"></section>
+
     <footer>
       由 GitHub Actions 自动整理并推送 · 拖拽上方 Bento 卡片可自定义布局（自动保存在本地浏览器）
     </footer>
@@ -807,6 +972,9 @@
   </div>
 
   <script>
+    const INSPIRATION_CHANNEL_ID = 'inspirations';
+    const STORAGE_KEY = 'ai_daily_bento_order_v1';
+
     let channelsMap = {};
     let channelsList = [];
     let currentChannel = '';
@@ -816,8 +984,6 @@
     let searchKeyword = '';
     let sourceChartInstance = null;
     let categoryChartInstance = null;
-
-    const STORAGE_KEY = 'ai_daily_bento_order_v1';
 
     function animateNumber(el, target, duration = 650) {
       const startTime = performance.now();
@@ -1062,28 +1228,201 @@
       renderNewsList();
     });
 
+    function setInspirationMode(isInspiration) {
+      document.body.classList.toggle('inspiration-mode', isInspiration);
+      const view = document.getElementById('inspirationView');
+      if (view) view.hidden = !isInspiration;
+    }
+
+    function isSafeHttpUrl(url) {
+      return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+    }
+
+    function renderInspirations(data) {
+      const view = document.getElementById('inspirationView');
+      view.innerHTML = '';
+
+      if (data.intro) {
+        const introBox = document.createElement('div');
+        introBox.className = 'inspiration-intro wake';
+
+        const introTag = document.createElement('div');
+        introTag.className = 'inspiration-intro-tag';
+        introTag.textContent = '✦ TODAY\'S INSPIRATION BRIEF';
+
+        const introText = document.createElement('div');
+        introText.className = 'inspiration-intro-text';
+        introText.textContent = data.intro;
+
+        introBox.appendChild(introTag);
+        introBox.appendChild(introText);
+        view.appendChild(introBox);
+      }
+
+      const sparks = Array.isArray(data.sparks) ? data.sparks : [];
+      const grid = document.createElement('div');
+      grid.className = 'inspiration-grid';
+
+      if (!sparks.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '今日暂未生成灵感卡片，请先运行一次每日任务。';
+        grid.appendChild(empty);
+        view.appendChild(grid);
+        return;
+      }
+
+      sparks.forEach((spark, idx) => {
+        const accentColor = spark.color || '#4F46E5';
+        const card = document.createElement('article');
+        card.className = 'spark-card wake';
+        card.style.borderTopColor = accentColor;
+        card.style.animationDelay = `${Math.min(idx * 0.06, 0.3)}s`;
+
+        const lens = document.createElement('span');
+        lens.className = 'spark-lens';
+        lens.style.color = accentColor;
+        lens.textContent = spark.lensLabel || '✦ 灵感';
+        card.appendChild(lens);
+
+        const title = document.createElement('h2');
+        title.className = 'spark-title';
+        title.textContent = spark.title || '';
+        card.appendChild(title);
+
+        if (spark.oneLiner) {
+          const oneLiner = document.createElement('p');
+          oneLiner.className = 'spark-oneliner';
+          oneLiner.textContent = spark.oneLiner;
+          card.appendChild(oneLiner);
+        }
+
+        if (spark.insight) {
+          const insight = document.createElement('p');
+          insight.className = 'spark-insight';
+          insight.textContent = spark.insight;
+          card.appendChild(insight);
+        }
+
+        if (spark.experiment) {
+          const expBox = document.createElement('div');
+          expBox.className = 'spark-experiment';
+
+          const expLabel = document.createElement('div');
+          expLabel.className = 'spark-experiment-label';
+          expLabel.textContent = '⏱ 15 分钟微实验';
+
+          const expText = document.createElement('div');
+          expText.className = 'spark-experiment-text';
+          expText.textContent = spark.experiment;
+
+          expBox.appendChild(expLabel);
+          expBox.appendChild(expText);
+          card.appendChild(expBox);
+        }
+
+        const sources = Array.isArray(spark.sources) ? spark.sources : [];
+        if (sources.length) {
+          const sourcesWrap = document.createElement('div');
+          sourcesWrap.className = 'spark-sources';
+          sources.forEach((src) => {
+            const safeUrl = isSafeHttpUrl(src.url) ? src.url.trim() : '';
+            const el = document.createElement(safeUrl ? 'a' : 'span');
+            el.className = 'spark-source-link';
+            if (safeUrl) {
+              el.href = safeUrl;
+              el.target = '_blank';
+              el.rel = 'noopener noreferrer';
+            }
+
+            if (src.channel) {
+              const ch = document.createElement('span');
+              ch.className = 'spark-source-ch';
+              ch.textContent = String(src.channel).toUpperCase();
+              el.appendChild(ch);
+            }
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'spark-source-title';
+            titleSpan.textContent = src.title || '查看来源';
+            el.appendChild(titleSpan);
+
+            sourcesWrap.appendChild(el);
+          });
+          card.appendChild(sourcesWrap);
+        }
+
+        grid.appendChild(card);
+      });
+
+      view.appendChild(grid);
+    }
+
+    async function loadInspirations() {
+      setInspirationMode(true);
+      document.getElementById('heroTitle').textContent = '✦ 今日灵感';
+      document.getElementById('heroSub').textContent = '不限类目的 4 种思维透镜 · 从今日 AI 与电商资讯中提炼的可执行启发';
+      document.getElementById('updatedAt').textContent = '加载中…';
+
+      try {
+        const res = await fetch('./data/inspirations.json?t=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        document.getElementById('updatedAt').textContent = `${data.date || ''} ${data.weekday || ''}`.trim() || '今日';
+        renderInspirations(data);
+      } catch (err) {
+        const view = document.getElementById('inspirationView');
+        view.innerHTML = '';
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = `暂未读取到 ./data/inspirations.json（${err.message}）。请运行一次每日任务生成今日灵感。`;
+        view.appendChild(empty);
+      }
+    }
+
+    function activateSwitch(channelId) {
+      if (channelId === currentChannel) return;
+      currentChannel = channelId;
+      activeCategory = '全部';
+      const container = document.getElementById('channelSwitch');
+      if (container) {
+        container.querySelectorAll('.channel-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.channel === channelId);
+        });
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set('channel', channelId);
+      window.history.replaceState({}, '', url);
+
+      if (channelId === INSPIRATION_CHANNEL_ID) {
+        loadInspirations();
+      } else {
+        loadChannel(channelId);
+      }
+    }
+
     function renderChannelSwitch() {
       const container = document.getElementById('channelSwitch');
       if (!container) return;
       container.innerHTML = '';
+
       channelsList.forEach((ch) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'channel-btn' + (ch.id === currentChannel ? ' active' : '');
         btn.dataset.channel = ch.id;
         btn.textContent = ch.displayName;
-        btn.addEventListener('click', () => {
-          if (ch.id === currentChannel) return;
-          currentChannel = ch.id;
-          activeCategory = '全部';
-          container.querySelectorAll('.channel-btn').forEach((b) => b.classList.toggle('active', b === btn));
-          const url = new URL(window.location.href);
-          url.searchParams.set('channel', ch.id);
-          window.history.replaceState({}, '', url);
-          loadChannel(ch.id);
-        });
+        btn.addEventListener('click', () => activateSwitch(ch.id));
         container.appendChild(btn);
       });
+
+      const inspBtn = document.createElement('button');
+      inspBtn.type = 'button';
+      inspBtn.className = 'channel-btn inspiration-tab' + (currentChannel === INSPIRATION_CHANNEL_ID ? ' active' : '');
+      inspBtn.dataset.channel = INSPIRATION_CHANNEL_ID;
+      inspBtn.textContent = '✦ 今日灵感';
+      inspBtn.addEventListener('click', () => activateSwitch(INSPIRATION_CHANNEL_ID));
+      container.appendChild(inspBtn);
     }
 
     window.addEventListener('resize', () => {
@@ -1092,6 +1431,7 @@
     });
 
     async function loadChannel(channelKey) {
+      setInspirationMode(false);
       const meta = channelsMap[channelKey] || channelsList[0];
       if (!meta) return;
       document.getElementById('heroTitle').textContent = meta.title;
@@ -1165,12 +1505,20 @@
         });
 
         const requested = new URLSearchParams(window.location.search).get('channel');
-        currentChannel = (requested && channelsMap[requested])
-          ? requested
-          : (channelsMap[manifest.defaultChannel] ? manifest.defaultChannel : channelsList[0].id);
+        if (requested === INSPIRATION_CHANNEL_ID) {
+          currentChannel = INSPIRATION_CHANNEL_ID;
+        } else if (requested && channelsMap[requested]) {
+          currentChannel = requested;
+        } else {
+          currentChannel = channelsMap[manifest.defaultChannel] ? manifest.defaultChannel : channelsList[0].id;
+        }
 
         renderChannelSwitch();
-        await loadChannel(currentChannel);
+        if (currentChannel === INSPIRATION_CHANNEL_ID) {
+          await loadInspirations();
+        } else {
+          await loadChannel(currentChannel);
+        }
       } catch (err) {
         document.getElementById('headlineText').textContent = '频道清单加载失败，请确认 ./data/channels.json 已生成。';
         document.getElementById('newsGrid').innerHTML = `<div class="empty-state">无法读取 <code>./data/channels.json</code>（${err.message}）。请通过 HTTP 服务或 GitHub Pages 打开，或运行一次 GitHub Actions 生成频道清单。</div>`;

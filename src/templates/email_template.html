@@ -31,6 +31,31 @@
               </div>
             </td>
           </tr>
+          {% if sparks %}
+          <tr>
+            <td style="padding:20px 28px 16px 28px; background-color:#F8FAFC; border-bottom:1px solid #E5E7EB;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom:12px;">
+                <tr>
+                  <td style="font-size:13px; font-weight:700; color:#0F172A; letter-spacing:0.3px;">✦ 今日灵感速览</td>
+                  <td align="right">
+                    <a href="{{ inspirations_url }}" target="_blank" style="font-size:12px; font-weight:600; color:#4F46E5; text-decoration:none;">完整灵感画板 →</a>
+                  </td>
+                </tr>
+              </table>
+              {% for spark in sparks %}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#FFFFFF; border:1px solid #E2E8F0; border-left:3px solid {{ spark.color }}; border-radius:10px; margin-bottom:10px;">
+                <tr>
+                  <td style="padding:12px 14px;">
+                    <div style="font-size:11px; font-weight:700; color:{{ spark.color }}; margin-bottom:4px;">{{ spark.lens_label }}</div>
+                    <div style="font-size:14px; font-weight:700; color:#111827; line-height:1.4; margin-bottom:4px;">{{ spark.title }}</div>
+                    <div style="font-size:12px; color:#475569; line-height:1.55;">{{ spark.one_liner }}</div>
+                  </td>
+                </tr>
+              </table>
+              {% endfor %}
+            </td>
+          </tr>
+          {% endif %}
           <tr>
             <td style="padding:20px 28px 8px 28px;">
               {% for section in sections %}
