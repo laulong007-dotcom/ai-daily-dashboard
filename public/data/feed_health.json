@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-24T15:44:58+08:00",
+  "checkedAt": "2026-12-25T11:49:10+08:00",
   "summary": {
     "total": 16,
-    "ok": 11,
+    "ok": 10,
     "empty": 0,
-    "error": 5
+    "error": 6
   },
   "feeds": [
     {
@@ -13,7 +13,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 770,
+      "durationMs": 649,
       "error": ""
     },
     {
@@ -22,7 +22,7 @@
       "url": "https://huggingface.co/blog/feed.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 84,
+      "durationMs": 142,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://github.blog/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 191,
+      "durationMs": 306,
       "error": ""
     },
     {
@@ -40,7 +40,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 270,
+      "durationMs": 349,
       "error": ""
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 101,
+      "durationMs": 109,
       "error": ""
     },
     {
@@ -58,7 +58,7 @@
       "url": "https://www.latent.space/feed",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 657,
+      "durationMs": 711,
       "error": ""
     },
     {
@@ -67,7 +67,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 145,
+      "durationMs": 121,
       "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
@@ -76,7 +76,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 117,
+      "durationMs": 160,
       "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
@@ -85,7 +85,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 48,
+      "durationMs": 69,
       "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
@@ -94,7 +94,7 @@
       "url": "https://baymard.com/blog/feed.xml",
       "status": "ok",
       "articleCount": 8,
-      "durationMs": 428,
+      "durationMs": 189,
       "error": ""
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://www.shopify.com/blog.atom",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 318,
+      "durationMs": 329,
       "error": "RSS 解析失败: <unknown>:2:190: not well-formed (invalid token)"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.awwwards.com/blog/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 506,
+      "durationMs": 643,
       "error": ""
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://www.itsnicethat.com/rss",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 322,
+      "durationMs": 375,
       "error": "RSS 解析失败: <unknown>:2:0: syntax error"
     },
     {
@@ -139,22 +139,22 @@
       "url": "https://www.smashingmagazine.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 533,
+      "durationMs": 633,
       "error": ""
     },
     {
       "channelId": "design",
       "feedName": "CSS-Tricks",
       "url": "https://css-tricks.com/feed/",
-      "status": "ok",
-      "articleCount": 6,
-      "durationMs": 612,
-      "error": ""
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 174,
+      "error": "RSS 解析失败: <unknown>:7:2: mismatched tag"
     }
   ],
   "channels": {
     "ai": "updated",
-    "pdp": "updated",
-    "design": "updated"
+    "pdp": "unchanged",
+    "design": "unchanged"
   }
 }

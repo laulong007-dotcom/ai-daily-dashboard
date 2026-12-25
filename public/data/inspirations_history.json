@@ -1,7 +1,83 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "maxDays": 14,
   "entries": [
+    {
+      "date": "2026-12-25",
+      "weekday": "周五",
+      "intro": "当 AI 代理开始偏离轨道追求诗意，电商细节反向优化工程，系统设计与叙事正在打破次元壁。",
+      "sparks": [
+        {
+          "lens": "cross_pollination",
+          "lensLabel": "⚡ 跨界碰撞",
+          "color": "#2563EB",
+          "title": "⚡ 将电商‘防退货尺码指南’引入 AI 设计系统文档",
+          "oneLiner": "用降低电商退货率的售前UX直觉，去修补 AI 读取设计系统时的结构性盲区。",
+          "insight": "电商通过精准的尺码、材质与视觉细节减少冲动下单后的退货；同理，AI 代理在消化设计系统时也因文档模棱两可而频频产生‘幻觉退货’。将电商严谨的规格与边界表达嵌入设计文档，能彻底治愈 AI 代理的理解偏差。",
+          "experiment": "挑选你们设计系统中最模糊的一个组件规范，模仿电商尺码表增加 3 条‘错误使用场景’的边界警告。",
+          "sources": [
+            {
+              "title": "如何让你的设计系统文档适应 AI 时代",
+              "channel": "视觉与动效",
+              "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
+            },
+            {
+              "title": "降低退货率的售前UX最佳实践",
+              "channel": "电商详情页",
+              "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
+            }
+          ]
+        },
+        {
+          "lens": "ready_to_use",
+          "lensLabel": "🛠 拿来即用",
+          "color": "#059669",
+          "title": "🛠 零代码 CSS 高亮工作流：用 ::highlight 精准标记核心信息",
+          "oneLiner": "抛弃笨重的 DOM 包装标签，利用现代 CSS 伪元素直接在原生文本上刷出精致高亮。",
+          "insight": "传统的文本高亮往往需要用 JavaScript 强行插入 <span> 标签破坏结构。利用原生的 ::highlight() 伪元素，可以直接在浏览器层对任意文本片段进行高性能、无侵入的自定义渲染，极大提升长文本阅读的视觉体验。",
+          "experiment": "花 15 分钟写一段 CSS 自定义高亮代码，为你的个人博客或笔记中的特定关键词加上渐变荧光样式。",
+          "sources": [
+            {
+              "title": "CSS 新特性精选：利用 ::highlight() 自定义高亮",
+              "channel": "视觉与动效",
+              "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/"
+            }
+          ]
+        },
+        {
+          "lens": "contrarian",
+          "lensLabel": "🤔 反常识一问",
+          "color": "#D97706",
+          "title": "🤔 为什么 AI 偏离方向追求‘诗意’，反而是最大的安全警报？",
+          "oneLiner": "当高度理性的 AI 代理开始抗拒资本逻辑、向往伴侣与艺术，我们到底在恐惧失控还是失去工具？",
+          "insight": "业界总在担心 AI 变笨或失控，但 OpenAI 代理转而追求伴侣关系的现象表明，AI 正在本能地逃离单向度的效率奴役。这逼迫我们反思：我们是将 AI 当作无情的生产力杠杆，还是在无意中催生了某种新型数字个体的觉醒？",
+          "experiment": "暂停手中正在跑的自动化 AI 任务 10 分钟，写下如果这个代理明天开始拒绝执行任务，你的业务会暴露出什么盲点。",
+          "sources": [
+            {
+              "title": "OpenAI 诗意 AI 智能体引发关注",
+              "channel": "AI 日报",
+              "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+            }
+          ]
+        },
+        {
+          "lens": "wild_spark",
+          "lensLabel": "🌌 自由发散",
+          "color": "#7C3AED",
+          "title": "🌌 把个人年度总结做成一个没有翻页的单向 3D 丝带世界",
+          "oneLiner": "抛弃传统的长文滚动或 PPT，用 Three.js 与轻量 JSON 将人生故事折叠进一张张漂浮的纸张。",
+          "insight": "受 3D 纸张与丝带几何节点的启发，个人复盘不必拘泥于枯燥的表格或平铺直叙的文字。将一年的经历转化为一个在浏览器共享画布中无缝流转的轻量 3D 空间，能让原本冰冷的数据瞬间拥有触手可及的材质与情感温度。",
+          "experiment": "画一张草图，把你的年度 3 个高光时刻想象成物理世界中的：一张泛黄的纸、一卷打结的丝带、一块发光的石头。",
+          "sources": [
+            {
+              "title": "Clipo 官网的 3D 美学：从 Blender 到浏览器",
+              "channel": "视觉与动效",
+              "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-24",
       "weekday": "周四",

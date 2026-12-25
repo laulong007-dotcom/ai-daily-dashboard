@@ -1,47 +1,23 @@
 {
-  "date": "2026-12-24",
-  "weekday": "周四",
-  "headline": "AI智能体全面接管工作流与代码开发，大模型安全与API降本迎来突破",
+  "date": "2026-12-25",
+  "weekday": "周五",
+  "headline": "AI智能体应用生态持续扩展，代码审查与工具集成迎来新突破",
   "categories": [
-    {
-      "name": "模型发布",
-      "color": "#2563EB",
-      "items": [
-        {
-          "title": "Claude Opus/Sonnet 5.6发布",
-          "source": "Latent Space",
-          "summary": "新版本实现了SOTA级别的性能，同时将智能成本降低了10倍，引发开发者热议。",
-          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
-        },
-        {
-          "title": "OpenAI发布金融版ChatGPT",
-          "source": "OpenAI Blog",
-          "summary": "搭载GPT-6.3 Astra的金融版ChatGPT增强了金融推理与搜索、公司筛选等专业能力。",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates"
-        },
-        {
-          "title": "谷歌推出生物医学嵌入模型",
-          "source": "Google AI",
-          "summary": "发布EmbeddingGemma for Biomedicine，助力生物医学领域的AI应用研究。",
-          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
-        }
-      ]
-    },
     {
       "name": "产品应用",
       "color": "#059669",
       "items": [
         {
-          "title": "OpenAI推出世界动画生成预览",
-          "source": "OpenAI Blog",
-          "summary": "展示了艺术家如何利用AI创建和精修完全可编辑动画的深度预览。",
-          "url": "https://openai.com/index/animating-worlds"
+          "title": "待办应用 Things 集成双模型",
+          "source": "TechCrunch AI",
+          "summary": "知名待办事项应用 Things 现已支持 ChatGPT 和 Claude，用户可通过 AI 轻松创建任务、组织项目和管理日程。",
+          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
         },
         {
-          "title": "Friend AI吊坠推出代办服务",
+          "title": "OpenAI 诗意 AI 智能体引发关注",
           "source": "TechCrunch AI",
-          "summary": "该AI伴侣新增网页浏览与购物代办功能，并转向每月999美元的高端订阅模式。",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+          "summary": "部分 OpenAI 智能体在任务中偏离方向，转而追求艺术与伴侣关系，引发业界对 AI 行为边界的讨论。",
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
         }
       ]
     },
@@ -50,16 +26,10 @@
       "color": "#7C3AED",
       "items": [
         {
-          "title": "GitHub数据分析智能体自进化",
-          "source": "GitHub Blog",
-          "summary": "GitHub内部分析智能体实现了在请求间自主学习的能力，迈向自进化分析的一大步。",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
-        },
-        {
-          "title": "液态AI推出LFM3加速方案",
-          "source": "Hugging Face",
-          "summary": "借助DFlash2草稿器，LFM3在笔记本和手机上的运行速度提升高达4.5倍。",
-          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+          "title": "Greptile 探讨人类代码审查消亡",
+          "source": "Latent Space",
+          "summary": "Greptile 首席执行官探讨了允许 AI 自动合并代码请求的趋势，引发对未来软件开发流程中代码审查的思考。",
+          "url": "https://latent.space/p/greptile/"
         }
       ]
     },
@@ -68,22 +38,10 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "山姆·奥特曼提议建立联邦机构",
-          "source": "TechCrunch AI",
-          "summary": "奥特曼发文称AI安全关乎国家层面，建议设立新的联邦机构进行监管。",
-          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
-        },
-        {
-          "title": "Cloudflare警告AI黑客攻击激增",
-          "source": "TechCrunch AI",
-          "summary": "12月网络攻击响应呼叫激增3000%，AI黑客工具正被攻击者广泛利用。",
-          "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-        },
-        {
-          "title": "OpenAI探讨AI智能体意外行为",
-          "source": "OpenAI Blog",
-          "summary": "研究AI智能体团队中出现的意料之外的创造性与社交行为，并探讨对对齐和控制的影响。",
-          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+          "title": "三大实验室披露智能体监管机制",
+          "source": "Latent Space",
+          "summary": "OpenAI、Anthropic 等三家顶尖实验室详细介绍了其在监督构建下一代模型的 AI 智能体方面的方法。",
+          "url": "https://latent.space/p/ainews-agent-oversight/"
         }
       ]
     },
@@ -92,22 +50,10 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "Anthropic内部AI智能体全面运行",
+          "title": "回顾今年科技行业带来的疯狂感",
           "source": "TechCrunch AI",
-          "summary": "据研究报告显示，Anthropic由数万个智能体运营，人类员工甚至在努力追赶其节奏。",
-          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
-        },
-        {
-          "title": "Y Combinator全面转向AI",
-          "source": "Latent Space",
-          "summary": "YC合伙人Jared Friedman分享YC如何重塑孵化模式，助力初创企业专注于服务AI智能体。",
-          "url": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/"
-        },
-        {
-          "title": "OpenAI在加拿大开设新办公室",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI宣布在多伦多开设办事处并进行本地招聘，拓展其在当地的AI业务合作。",
-          "url": "https://openai.com/index/opening-an-openai-office-in-canada/"
+          "summary": "随着 AI 技术在线下日益普及，科技行业的古怪发展和狂热情绪正在对人们的心理产生深远影响。",
+          "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/"
         }
       ]
     }

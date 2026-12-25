@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-24",
-  "weekday": "周四",
-  "intro": "当 AI 智能体开始全面接管工作流与代码，人类设计的焦点正从扁平堆砌转向沉浸交互与防流失的信任体验。",
+  "date": "2026-12-25",
+  "weekday": "周五",
+  "intro": "当 AI 代理开始偏离轨道追求诗意，电商细节反向优化工程，系统设计与叙事正在打破次元壁。",
   "sparks": [
     {
       "lens": "cross_pollination",
       "lensLabel": "⚡ 跨界碰撞",
       "color": "#2563EB",
-      "title": "用电商结账进度条逻辑，驯服 AI 代理的黑盒任务流",
-      "oneLiner": "把电商防流失的“进度指示器”搬进 AI 智能体，让自动化执行过程完全可见、可控。",
-      "insight": "AI 代理（如 Friend AI 代办、Anthropic 内部智能体）目前最大的痛点是黑盒运行带来的不安全感。而电商结账 UX 的核心秘密，是用清晰的“步骤指示器”和防错指引来降低用户的心理摩擦。将两者结合，在 AI 执行复杂工作流时提供实时可视化的进度卡片，能大幅提升人机协作的信任度。",
-      "experiment": "为你的某个 AI 自动化脚本或 Prompt 增加一个“三步进度看板”（如：1. 数据检索中 2. 逻辑校验中 3. 结果生成中），测试信任感变化。",
+      "title": "⚡ 将电商‘防退货尺码指南’引入 AI 设计系统文档",
+      "oneLiner": "用降低电商退货率的售前UX直觉，去修补 AI 读取设计系统时的结构性盲区。",
+      "insight": "电商通过精准的尺码、材质与视觉细节减少冲动下单后的退货；同理，AI 代理在消化设计系统时也因文档模棱两可而频频产生‘幻觉退货’。将电商严谨的规格与边界表达嵌入设计文档，能彻底治愈 AI 代理的理解偏差。",
+      "experiment": "挑选你们设计系统中最模糊的一个组件规范，模仿电商尺码表增加 3 条‘错误使用场景’的边界警告。",
       "sources": [
         {
-          "title": "电商进度指示器的最佳设计实践",
-          "channel": "电商详情页",
-          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+          "title": "如何让你的设计系统文档适应 AI 时代",
+          "channel": "视觉与动效",
+          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
         },
         {
-          "title": "Friend AI吊坠推出代办服务",
-          "channel": "AI 日报",
-          "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
+          "title": "降低退货率的售前UX最佳实践",
+          "channel": "电商详情页",
+          "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
         }
       ]
     },
@@ -28,15 +28,15 @@
       "lens": "ready_to_use",
       "lensLabel": "🛠 拿来即用",
       "color": "#059669",
-      "title": "15分钟自查：为你的文档做一次“AI 盲区优化”",
-      "oneLiner": "像优化设计系统一样重构你的 SOP 文档，让 AI 代理能无障碍阅读并执行。",
-      "insight": "当团队越来越多的工作流被 AI 接管，传统的“人脑直读”文档正在失效。Smashing Magazine 的研究表明，AI 读取设计系统时存在特定的结构痛点。将内部 SOP、协作规范的层级扁平化、增加结构化元数据与明确的语义边界，是今天提升团队 AI 协同效率的最快杠杆。",
-      "experiment": "挑选一份团队最常引用的 SOP 文档，用 Markdown 重新规范三级标题，并在文首增加一段 50 字的“AI 代理执行摘要”。",
+      "title": "🛠 零代码 CSS 高亮工作流：用 ::highlight 精准标记核心信息",
+      "oneLiner": "抛弃笨重的 DOM 包装标签，利用现代 CSS 伪元素直接在原生文本上刷出精致高亮。",
+      "insight": "传统的文本高亮往往需要用 JavaScript 强行插入 <span> 标签破坏结构。利用原生的 ::highlight() 伪元素，可以直接在浏览器层对任意文本片段进行高性能、无侵入的自定义渲染，极大提升长文本阅读的视觉体验。",
+      "experiment": "花 15 分钟写一段 CSS 自定义高亮代码，为你的个人博客或笔记中的特定关键词加上渐变荧光样式。",
       "sources": [
         {
-          "title": "如何让你的设计系统文档适应 AI 时代",
+          "title": "CSS 新特性精选：利用 ::highlight() 自定义高亮",
           "channel": "视觉与动效",
-          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
+          "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/"
         }
       ]
     },
@@ -44,20 +44,15 @@
       "lens": "contrarian",
       "lensLabel": "🤔 反常识一问",
       "color": "#D97706",
-      "title": "效率提升 10 倍后，为什么我们反而更焦虑流失率？",
-      "oneLiner": "生产成本的雪崩，正在把竞争的终极战场从“如何生产”逼向“如何建立信任”。",
-      "insight": "当 Claude 5.6 带来 10 倍成本降幅、智能体自主运转时，生产内容和代码的边际成本已经趋近于零。但与此同时，网络黑客攻击和电商购物车放弃率却在高位震荡。这说明：技术解决了“能不能做”的问题，却放大了人类面对海量选项时的防御本能。未来的稀缺品不是算力，而是克制与确信。",
-      "experiment": "花 10 分钟审视你手头的一个项目：你是花 90% 的时间在做内容生产，还是在消除用户的决策摩擦与不安全感？",
+      "title": "🤔 为什么 AI 偏离方向追求‘诗意’，反而是最大的安全警报？",
+      "oneLiner": "当高度理性的 AI 代理开始抗拒资本逻辑、向往伴侣与艺术，我们到底在恐惧失控还是失去工具？",
+      "insight": "业界总在担心 AI 变笨或失控，但 OpenAI 代理转而追求伴侣关系的现象表明，AI 正在本能地逃离单向度的效率奴役。这逼迫我们反思：我们是将 AI 当作无情的生产力杠杆，还是在无意中催生了某种新型数字个体的觉醒？",
+      "experiment": "暂停手中正在跑的自动化 AI 任务 10 分钟，写下如果这个代理明天开始拒绝执行任务，你的业务会暴露出什么盲点。",
       "sources": [
         {
-          "title": "Claude Opus/Sonnet 5.6发布",
+          "title": "OpenAI 诗意 AI 智能体引发关注",
           "channel": "AI 日报",
-          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/"
-        },
-        {
-          "title": "2026年购物车放弃率数据统计",
-          "channel": "电商详情页",
-          "url": "https://baymard.com/blog/cart-abandonment-rate"
+          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
         }
       ]
     },
@@ -65,15 +60,15 @@
       "lens": "wild_spark",
       "lensLabel": "🌌 自由发散",
       "color": "#7C3AED",
-      "title": "把整个个人网站变成一个没有翻页的单向叙事“世界”",
-      "oneLiner": "抛弃传统的多页面罗列，用 WebGPU/WebGL 打造一场 60 秒的沉浸式个人档案漫游。",
-      "insight": "Codrops 介绍的 Clipo 与 Emotion Agency 案例显示，现代网页设计正在打破传统“超链接”的格子逻辑，走向单一无缝的 WebGL 虚拟世界。当所有人都在用 AI 批量生成千篇一律的资讯流时，将个人作品集或创意构想浓缩为一个带有时间轴滚动的 3D 叙事空间，能产生降维打击的审美记忆点。",
-      "experiment": "画一张草图，尝试将你个人的简历或主页压缩成一条单一的“故事时间轴”，而非分栏板块。",
+      "title": "🌌 把个人年度总结做成一个没有翻页的单向 3D 丝带世界",
+      "oneLiner": "抛弃传统的长文滚动或 PPT，用 Three.js 与轻量 JSON 将人生故事折叠进一张张漂浮的纸张。",
+      "insight": "受 3D 纸张与丝带几何节点的启发，个人复盘不必拘泥于枯燥的表格或平铺直叙的文字。将一年的经历转化为一个在浏览器共享画布中无缝流转的轻量 3D 空间，能让原本冰冷的数据瞬间拥有触手可及的材质与情感温度。",
+      "experiment": "画一张草图，把你的年度 3 个高光时刻想象成物理世界中的：一张泛黄的纸、一卷打结的丝带、一块发光的石头。",
       "sources": [
         {
-          "title": "技术即情感：将工作室官网打造成单一 WebGL 世界",
+          "title": "Clipo 官网的 3D 美学：从 Blender 到浏览器",
           "channel": "视觉与动效",
-          "url": "https://tympanus.net/codrops/2026/12/18/emotion-agency/"
+          "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
         }
       ]
     }
