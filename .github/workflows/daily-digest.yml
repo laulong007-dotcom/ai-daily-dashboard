@@ -2,8 +2,8 @@ name: Daily AI Digest & Deploy
 
 on:
   schedule:
-    # 每天北京时间 08:00（UTC 00:00）自动执行
-    - cron: '0 0 * * *'
+    # 每天北京时间 10:15（UTC 02:15）自动执行
+    - cron: '15 2 * * *'
   workflow_dispatch: # 支持在 GitHub 网页手动一键触发测试
 
 permissions:
