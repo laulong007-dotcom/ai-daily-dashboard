@@ -1,6 +1,6 @@
 {
   "retentionDays": 7,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "channels": {
     "ai": {
       "https://openai.com/index/animating-worlds": "2026-12-24",
@@ -37,7 +37,18 @@
       "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/": "2026-12-25",
       "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/": "2026-12-25",
       "https://latent.space/p/greptile/": "2026-12-25",
-      "https://latent.space/p/ainews-agent-oversight/": "2026-12-25"
+      "https://latent.space/p/ainews-agent-oversight/": "2026-12-25",
+      "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/": "2026-12-26",
+      "https://www.youtube.com/shorts/q91oImliFYw": "2026-12-26",
+      "https://www.youtube.com/shorts/SIB2b2K161o": "2026-12-26",
+      "https://www.youtube.com/watch?v=JZEhiOPv0Fs": "2026-12-26",
+      "https://www.youtube.com/watch?v=e_MSUMAZ3B0": "2026-12-26",
+      "https://www.youtube.com/shorts/kvvBeUA2fDU": "2026-12-26",
+      "https://www.youtube.com/watch?v=7GZkLqD6qJg": "2026-12-26",
+      "https://www.youtube.com/watch?v=S402tNrNeg4": "2026-12-26",
+      "https://www.youtube.com/watch?v=KGA7B_c_S4s": "2026-12-26",
+      "https://www.youtube.com/watch?v=583ThJIqQ7k": "2026-12-26",
+      "https://www.youtube.com/watch?v=0Kw6_DTZPrY": "2026-12-26"
     },
     "pdp": {
       "https://baymard.com/lp/checkout-ux-playbook": "2026-12-24",

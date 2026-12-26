@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-25T11:49:10+08:00",
+  "checkedAt": "2026-12-26T11:44:22+08:00",
   "summary": {
     "total": 16,
-    "ok": 10,
+    "ok": 13,
     "empty": 0,
-    "error": 6
+    "error": 3
   },
   "feeds": [
     {
@@ -13,7 +13,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 649,
+      "durationMs": 672,
       "error": ""
     },
     {
@@ -22,7 +22,7 @@
       "url": "https://huggingface.co/blog/feed.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 142,
+      "durationMs": 189,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://github.blog/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 306,
+      "durationMs": 158,
       "error": ""
     },
     {
@@ -40,7 +40,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 349,
+      "durationMs": 270,
       "error": ""
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 109,
+      "durationMs": 99,
       "error": ""
     },
     {
@@ -58,26 +58,26 @@
       "url": "https://www.latent.space/feed",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 711,
+      "durationMs": 544,
       "error": ""
     },
     {
       "channelId": "ai",
       "feedName": "Matt Wolfe (YT)",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
-      "status": "error",
-      "articleCount": 0,
-      "durationMs": 121,
-      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 55,
+      "error": ""
     },
     {
       "channelId": "ai",
       "feedName": "AI Explained (YT)",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
-      "status": "error",
-      "articleCount": 0,
-      "durationMs": 160,
-      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
+      "status": "ok",
+      "articleCount": 5,
+      "durationMs": 50,
+      "error": ""
     },
     {
       "channelId": "ai",
@@ -85,7 +85,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 69,
+      "durationMs": 96,
       "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
@@ -94,7 +94,7 @@
       "url": "https://baymard.com/blog/feed.xml",
       "status": "ok",
       "articleCount": 8,
-      "durationMs": 189,
+      "durationMs": 185,
       "error": ""
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://www.shopify.com/blog.atom",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 329,
+      "durationMs": 260,
       "error": "RSS 解析失败: <unknown>:2:190: not well-formed (invalid token)"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://tympanus.net/codrops/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 114,
+      "durationMs": 115,
       "error": ""
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://www.awwwards.com/blog/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 643,
+      "durationMs": 818,
       "error": ""
     },
     {
@@ -130,7 +130,7 @@
       "url": "https://www.itsnicethat.com/rss",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 375,
+      "durationMs": 415,
       "error": "RSS 解析失败: <unknown>:2:0: syntax error"
     },
     {
@@ -139,17 +139,17 @@
       "url": "https://www.smashingmagazine.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 633,
+      "durationMs": 721,
       "error": ""
     },
     {
       "channelId": "design",
       "feedName": "CSS-Tricks",
       "url": "https://css-tricks.com/feed/",
-      "status": "error",
-      "articleCount": 0,
-      "durationMs": 174,
-      "error": "RSS 解析失败: <unknown>:7:2: mismatched tag"
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 705,
+      "error": ""
     }
   ],
   "channels": {

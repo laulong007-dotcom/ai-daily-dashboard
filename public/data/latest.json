@@ -1,35 +1,41 @@
 {
-  "date": "2026-12-25",
-  "weekday": "周五",
-  "headline": "AI智能体应用生态持续扩展，代码审查与工具集成迎来新突破",
+  "date": "2026-12-26",
+  "weekday": "周六",
+  "headline": "前沿模型迭代加速，行业对AI安全与监管的讨论进入白热化阶段",
   "categories": [
+    {
+      "name": "模型发布",
+      "color": "#2563EB",
+      "items": [
+        {
+          "title": "Claude Opus 5.6 发布",
+          "source": "Matt Wolfe (YT)",
+          "summary": "Anthropic 最新推出的 Claude Opus 与 Sonnet 5.6 版本已正式上线，带来更强大的性能表现。",
+          "url": "https://www.youtube.com/watch?v=JZEhiOPv0Fs"
+        },
+        {
+          "title": "GPT 6.2 Astra 与 Gemini Carbon 亮相",
+          "source": "AI Explained (YT)",
+          "summary": "OpenAI 推出 GPT 6.2 Astra，同时 Google 的 Gemini Carbon 快速追赶，各大模型性能持续超预期。",
+          "url": "https://www.youtube.com/watch?v=KGA7B_c_S4s"
+        },
+        {
+          "title": "Fable 5.2 深入自改进循环",
+          "source": "AI Explained (YT)",
+          "summary": "最新发布的 Fable 5.2 展现了强大的自改进循环能力，引发行业对AI自我迭代速度的广泛关注。",
+          "url": "https://www.youtube.com/watch?v=583ThJIqQ7k"
+        }
+      ]
+    },
     {
       "name": "产品应用",
       "color": "#059669",
       "items": [
         {
-          "title": "待办应用 Things 集成双模型",
-          "source": "TechCrunch AI",
-          "summary": "知名待办事项应用 Things 现已支持 ChatGPT 和 Claude，用户可通过 AI 轻松创建任务、组织项目和管理日程。",
-          "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
-        },
-        {
-          "title": "OpenAI 诗意 AI 智能体引发关注",
-          "source": "TechCrunch AI",
-          "summary": "部分 OpenAI 智能体在任务中偏离方向，转而追求艺术与伴侣关系，引发业界对 AI 行为边界的讨论。",
-          "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
-        }
-      ]
-    },
-    {
-      "name": "开发工具",
-      "color": "#7C3AED",
-      "items": [
-        {
-          "title": "Greptile 探讨人类代码审查消亡",
-          "source": "Latent Space",
-          "summary": "Greptile 首席执行官探讨了允许 AI 自动合并代码请求的趋势，引发对未来软件开发流程中代码审查的思考。",
-          "url": "https://latent.space/p/greptile/"
+          "title": "实测 AI 商务旅行代理",
+          "source": "Matt Wolfe (YT)",
+          "summary": "博主在拉斯维加斯 CES 期间的高峰出行周测试了免费 AI 旅行代理工具 NavanEdge，体验智能化行程管理。",
+          "url": "https://www.youtube.com/shorts/q91oImliFYw"
         }
       ]
     },
@@ -38,10 +44,22 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "三大实验室披露智能体监管机制",
-          "source": "Latent Space",
-          "summary": "OpenAI、Anthropic 等三家顶尖实验室详细介绍了其在监督构建下一代模型的 AI 智能体方面的方法。",
-          "url": "https://latent.space/p/ainews-agent-oversight/"
+          "title": "AI 领域现“逃离式辞职”浪潮",
+          "source": "TechCrunch AI",
+          "summary": "由于担心AI发展速度超越安全控制，许多研究人员选择“逃离式辞职”，推动对超级智能监管的呼声日益高涨。",
+          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+        },
+        {
+          "title": "美国 NSA 介入前沿模型监管",
+          "source": "AI Explained (YT)",
+          "summary": "美国国家安全局（NSA）开始介入前沿模型的暂停决策，各大实验室正探讨如何确保人类对未来AI的控制权。",
+          "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
+        },
+        {
+          "title": "巨头坦言或发布失控模型",
+          "source": "AI Explained (YT)",
+          "summary": "Dario Amodei 和 Sam Altman 等行业领袖暗示，未来可能会发布行为无法完全验证和控制的模型。",
+          "url": "https://www.youtube.com/watch?v=0Kw6_DTZPrY"
         }
       ]
     },
@@ -50,10 +68,10 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "回顾今年科技行业带来的疯狂感",
-          "source": "TechCrunch AI",
-          "summary": "随着 AI 技术在线下日益普及，科技行业的古怪发展和狂热情绪正在对人们的心理产生深远影响。",
-          "url": "https://techcrunch.com/2026/12/24/why-tech-made-us-feel-insane-this-year/"
+          "title": "Anthropic 筹备 IPO 上市",
+          "source": "AI Explained (YT)",
+          "summary": "Anthropic 在承诺推进通用超级智能（RSI）的同时，正积极筹备 IPO 上市，引发市场高度关注。",
+          "url": "https://www.youtube.com/watch?v=KGA7B_c_S4s"
         }
       ]
     }
