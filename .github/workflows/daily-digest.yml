@@ -2,17 +2,67 @@ name: Daily AI Digest & Deploy
 
 on:
   schedule:
-    # 每天北京时间 10:15（UTC 02:15）自动执行
-    - cron: '15 2 * * *'
-  workflow_dispatch: # 支持在 GitHub 网页手动一键触发测试
+    # 双冷门分钟定时（避开整点/刻钟高峰），配合下方 check-schedule 当日去重：
+    # 主触发：北京时间 10:13（UTC 02:13）；兜底：北京时间 10:43（UTC 02:43），当天已成功则自动跳过
+    - cron: '13 2 * * *'
+    - cron: '43 2 * * *'
+  workflow_dispatch: # 支持网页手动触发及外部定时任务准点触发
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
 
+concurrency:
+  group: daily-ai-digest
+  cancel-in-progress: false
+
 jobs:
+  check-schedule:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - name: Skip if today's digest already succeeded
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, subprocess, zoneinfo
+
+          tz = zoneinfo.ZoneInfo("Asia/Shanghai")
+          today = datetime.datetime.now(tz).strftime("%Y-%m-%d")
+          current_id = str(os.environ.get("GITHUB_RUN_ID", ""))
+          repo = os.environ["GITHUB_REPOSITORY"]
+
+          raw = subprocess.check_output(
+              [
+                  "gh", "api",
+                  f"repos/{repo}/actions/workflows/daily-digest.yml/runs?status=success&per_page=10",
+              ],
+              text=True,
+          )
+          runs = json.loads(raw).get("workflow_runs", [])
+          already_ran = False
+          for r in runs:
+              if str(r.get("id")) == current_id:
+                  continue
+              created = datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00"))
+              if created.astimezone(tz).strftime("%Y-%m-%d") == today:
+                  already_ran = True
+                  print(f"Skipping fallback schedule: run #{r['id']} already succeeded today ({today} CST).")
+                  break
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"skip={'true' if already_ran else 'false'}\n")
+          PY
+
   build-and-notify:
+    needs: check-schedule
+    if: always() && !cancelled() && needs.check-schedule.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
