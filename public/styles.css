@@ -38,12 +38,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 14px;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 12px 8px 16px;
+      border-radius: 22px;
+      padding: 10px 14px;
       box-shadow: var(--shadow-sm);
       position: sticky;
       top: 14px;
@@ -52,9 +52,11 @@
     }
 
     .brand-group {
+      order: 1;
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand {
@@ -65,6 +67,7 @@
       font-size: 16px;
       letter-spacing: -0.02em;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .brand-dot {
@@ -88,8 +91,11 @@
       padding: 3px;
       border-radius: 999px;
       gap: 2px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
     }
+    .channel-switch::-webkit-scrollbar { display: none; }
     .channel-btn {
       border: none;
       background: transparent;
@@ -100,6 +106,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      flex: 0 0 auto;
       transition: all 0.22s var(--ease-spring);
     }
     .channel-btn.active {
@@ -116,8 +123,10 @@
       box-shadow: 0 2px 8px rgba(49, 46, 129, 0.25);
     }
 
-    /* 04 | 滑动高亮块导航 */
+    /* 04 | 滑动高亮块导航（独立二级行，切换频道不引起主顶栏跳动） */
     .nav-tabs {
+      order: 3;
+      flex: 1 0 100%;
       position: relative;
       display: flex;
       align-items: center;
@@ -154,14 +163,19 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      flex: 0 0 auto;
       transition: color 0.25s ease;
     }
     .nav-tab.active { color: #FFFFFF; }
 
     .topbar-actions {
+      order: 2;
+      margin-left: auto;
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
     .search-box {
@@ -600,6 +614,7 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      flex: 0 0 auto;
       transition: all 0.2s var(--ease-spring);
     }
     .history-pill:hover {
@@ -1277,9 +1292,102 @@
       .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .charts-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 960px) {
+      .topbar-actions {
+        margin-left: 0;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .search-box {
+        flex: 1 1 200px;
+      }
+      .search-input,
+      .search-input:focus {
+        width: 100%;
+      }
+    }
     @media (max-width: 720px) {
-      .topbar { border-radius: 20px; }
-      .search-input { width: 150px; }
-      .search-input:focus { width: 170px; }
+      .container { padding: 12px 14px 44px; }
+      .topbar {
+        position: static;
+        border-radius: 18px;
+        padding: 12px;
+        gap: 10px;
+      }
+      .brand-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .channel-switch {
+        width: 100%;
+        border-radius: 12px;
+        padding: 4px;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+      }
+      .channel-btn {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .nav-tabs {
+        width: 100%;
+        border-radius: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .nav-tab {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+      .topbar-actions {
+        width: 100%;
+        margin-left: 0;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .search-box {
+        flex: 1 0 100%;
+        width: 100%;
+      }
+      .search-input,
+      .search-input:focus {
+        width: 100%;
+      }
+      .mode-btn {
+        flex: 1 1 calc(50% - 4px);
+        justify-content: center;
+        padding: 8px 10px;
+      }
+      .hero-header {
+        margin: 18px 2px 14px;
+        gap: 10px;
+      }
+      .hero-title { font-size: 24px; }
+      .hero-sub { font-size: 13px; }
+      .bento-card {
+        min-height: auto;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 16px 18px;
+        cursor: default;
+      }
+      .bento-card:active { cursor: default; }
+      .drag-hint { display: none; }
+      .headline-text {
+        margin-top: 2px;
+        font-size: 15px;
+      }
+      .kpi-value {
+        margin: 4px 0 2px;
+        font-size: 30px;
+      }
+      .spark-card { padding: 18px; }
+      .spark-source-title { max-width: 190px; }
+      .modal-backdrop { padding: 12px; }
+      .modal-card {
+        padding: 20px;
+        border-radius: 18px;
+      }
       .bento-grid, .news-grid, .inspiration-grid { grid-template-columns: 1fr; }
     }

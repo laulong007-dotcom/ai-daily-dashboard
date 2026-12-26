@@ -68,6 +68,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
     }
 
     function bindTiltCards() {
+      if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -93,7 +94,8 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
           });
         } catch (_) {}
       }
-      if (window.Sortable) {
+      const isMobile = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+      if (window.Sortable && !isMobile) {
         Sortable.create(grid, {
           animation: 220,
           ghostClass: 'sortable-ghost',
@@ -270,16 +272,26 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
     document.getElementById('searchInput').addEventListener('input', (e) => {
       searchKeyword = e.target.value;
       if (currentChannel === INSPIRATION_CHANNEL_ID) {
-        renderInspirationView();
+        renderInspirationView(false);
       } else {
         renderNewsList();
       }
     });
 
+    function updateSearchPlaceholder(isInspiration) {
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) {
+        searchEl.placeholder = isInspiration
+          ? '搜索灵感标题、洞察或微实验…'
+          : '搜索标题、摘要或来源…';
+      }
+    }
+
     function setInspirationMode(isInspiration) {
       document.body.classList.toggle('inspiration-mode', isInspiration);
       const view = document.getElementById('inspirationView');
       if (view) view.hidden = !isInspiration;
+      updateSearchPlaceholder(isInspiration);
     }
 
     function isSafeHttpUrl(url) {
@@ -385,12 +397,14 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       }
     }
 
-    function buildSparkCard(spark, date, weekday, idx, showDateTag) {
+    function buildSparkCard(spark, date, weekday, idx, showDateTag, animate = true) {
       const accentColor = spark.color || '#4F46E5';
       const card = document.createElement('article');
-      card.className = 'spark-card wake';
+      card.className = animate ? 'spark-card wake' : 'spark-card';
       card.style.borderTopColor = accentColor;
-      card.style.animationDelay = `${Math.min(idx * 0.06, 0.3)}s`;
+      if (animate) {
+        card.style.animationDelay = `${Math.min(idx * 0.06, 0.3)}s`;
+      }
 
       const head = document.createElement('div');
       head.className = 'spark-head';
@@ -489,7 +503,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         const active = toggleBookmark(date, weekday, spark);
         starBtn.classList.toggle('bookmarked', active);
         starBtn.textContent = active ? '★ 已收藏' : '☆ 收藏';
-        renderInspirationView();
+        renderInspirationView(false);
       });
       actions.appendChild(starBtn);
 
@@ -524,9 +538,9 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       return isFirst ? `${short}${suffix} · 最新` : `${short}${suffix}`;
     }
 
-    function buildWeeklyBriefCard(brief) {
+    function buildWeeklyBriefCard(brief, animate = true) {
       const card = document.createElement('section');
-      card.className = 'weekly-brief-card wake';
+      card.className = animate ? 'weekly-brief-card wake' : 'weekly-brief-card';
       card.setAttribute('aria-label', '本周灵感复盘');
 
       const head = document.createElement('div');
@@ -554,7 +568,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       toggleBtn.textContent = weeklyBriefExpanded ? '收起复盘 ▲' : '展开复盘 ▼';
       toggleBtn.addEventListener('click', () => {
         weeklyBriefExpanded = !weeklyBriefExpanded;
-        renderInspirationView();
+        renderInspirationView(false);
       });
       head.appendChild(toggleBtn);
       card.appendChild(head);
@@ -668,12 +682,12 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       return card;
     }
 
-    function renderInspirationView() {
+    function renderInspirationView(animate = true) {
       const view = document.getElementById('inspirationView');
       view.innerHTML = '';
 
       if (weeklyBriefData && Array.isArray(weeklyBriefData.themes) && weeklyBriefData.themes.length) {
-        view.appendChild(buildWeeklyBriefCard(weeklyBriefData));
+        view.appendChild(buildWeeklyBriefCard(weeklyBriefData, animate));
       }
 
       const bookmarks = loadBookmarks();
@@ -690,7 +704,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         btn.textContent = formatShortDate(entry.date, entry.weekday, idx === 0);
         btn.addEventListener('click', () => {
           selectedInspirationTab = entry.date;
-          renderInspirationView();
+          renderInspirationView(true);
         });
         pills.appendChild(btn);
       });
@@ -701,7 +715,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       bmBtn.textContent = `★ 已收藏 (${bookmarks.length})`;
       bmBtn.addEventListener('click', () => {
         selectedInspirationTab = BOOKMARKS_TAB_ID;
-        renderInspirationView();
+        renderInspirationView(true);
       });
       pills.appendChild(bmBtn);
 
@@ -757,7 +771,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
           grid.appendChild(empty);
         } else {
           filteredBm.forEach((item, idx) => {
-            grid.appendChild(buildSparkCard(item.spark, item.date, item.weekday, idx, true));
+            grid.appendChild(buildSparkCard(item.spark, item.date, item.weekday, idx, true, animate));
           });
         }
         view.appendChild(grid);
@@ -777,7 +791,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
 
       if (activeEntry.intro) {
         const introBox = document.createElement('div');
-        introBox.className = 'inspiration-intro wake';
+        introBox.className = animate ? 'inspiration-intro wake' : 'inspiration-intro';
 
         const introTag = document.createElement('div');
         introTag.className = 'inspiration-intro-tag';
@@ -803,7 +817,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         grid.appendChild(empty);
       } else {
         sparks.forEach((spark, idx) => {
-          grid.appendChild(buildSparkCard(spark, activeEntry.date, activeEntry.weekday, idx, false));
+          grid.appendChild(buildSparkCard(spark, activeEntry.date, activeEntry.weekday, idx, false, animate));
         });
       }
 
@@ -847,7 +861,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         if (selectedInspirationTab !== BOOKMARKS_TAB_ID) {
           selectedInspirationTab = entries[0]?.date || '';
         }
-        renderInspirationView();
+        renderInspirationView(true);
       } catch (err) {
         const view = document.getElementById('inspirationView');
         view.innerHTML = '';
@@ -862,6 +876,9 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       if (channelId === currentChannel) return;
       currentChannel = channelId;
       activeCategory = '全部';
+      searchKeyword = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
       const container = document.getElementById('channelSwitch');
       if (container) {
         container.querySelectorAll('.channel-btn').forEach((b) => {
