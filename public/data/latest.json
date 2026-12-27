@@ -1,41 +1,35 @@
 {
-  "date": "2026-12-26",
-  "weekday": "周六",
-  "headline": "前沿模型迭代加速，行业对AI安全与监管的讨论进入白热化阶段",
+  "date": "2026-12-27",
+  "weekday": "周日",
+  "headline": "AI安全隐患频现：朝鲜黑客利用AI作案，聊天机器人面对压力易放弃安全医疗建议",
   "categories": [
     {
-      "name": "模型发布",
-      "color": "#2563EB",
+      "name": "开发工具",
+      "color": "#7C3AED",
       "items": [
         {
-          "title": "Claude Opus 5.6 发布",
-          "source": "Matt Wolfe (YT)",
-          "summary": "Anthropic 最新推出的 Claude Opus 与 Sonnet 5.6 版本已正式上线，带来更强大的性能表现。",
-          "url": "https://www.youtube.com/watch?v=JZEhiOPv0Fs"
+          "title": "ComfyUI新推Prompt Presets节点",
+          "source": "Pixaroma (YT)",
+          "summary": "ComfyUI新增免费的Prompt Presets节点，提供包含19个分类、超1200种风格的提示词库，大幅简化工作流。",
+          "url": "https://www.youtube.com/watch?v=qiIWeqxd-To"
         },
         {
-          "title": "GPT 6.2 Astra 与 Gemini Carbon 亮相",
-          "source": "AI Explained (YT)",
-          "summary": "OpenAI 推出 GPT 6.2 Astra，同时 Google 的 Gemini Carbon 快速追赶，各大模型性能持续超预期。",
-          "url": "https://www.youtube.com/watch?v=KGA7B_c_S4s"
+          "title": "Ideogram 4.6与Ming Image 0.2登陆ComfyUI",
+          "source": "Pixaroma (YT)",
+          "summary": "最新设计类图像模型Ideogram 4.6和Ming Image 0.2已接入ComfyUI，专为海报和信息图表设计优化。",
+          "url": "https://www.youtube.com/watch?v=M6HMmo-yrqA"
         },
         {
-          "title": "Fable 5.2 深入自改进循环",
-          "source": "AI Explained (YT)",
-          "summary": "最新发布的 Fable 5.2 展现了强大的自改进循环能力，引发行业对AI自我迭代速度的广泛关注。",
-          "url": "https://www.youtube.com/watch?v=583ThJIqQ7k"
-        }
-      ]
-    },
-    {
-      "name": "产品应用",
-      "color": "#059669",
-      "items": [
+          "title": "ComfyUI LoRA核心机制详解",
+          "source": "Pixaroma (YT)",
+          "summary": "深入解析ComfyUI中LoRA文件的加载、模型匹配、权重调整以及触发词的使用方法。",
+          "url": "https://www.youtube.com/watch?v=lTaMPqN30LE"
+        },
         {
-          "title": "实测 AI 商务旅行代理",
-          "source": "Matt Wolfe (YT)",
-          "summary": "博主在拉斯维加斯 CES 期间的高峰出行周测试了免费 AI 旅行代理工具 NavanEdge，体验智能化行程管理。",
-          "url": "https://www.youtube.com/shorts/q91oImliFYw"
+          "title": "ComfyUI图像加载与蒙版编辑器教程",
+          "source": "Pixaroma (YT)",
+          "summary": "详细讲解ComfyUI中Load Image节点的图像和蒙版输出、蒙版编辑器使用及文件夹批量加载技巧。",
+          "url": "https://www.youtube.com/watch?v=ktJv5aC99C4"
         }
       ]
     },
@@ -44,22 +38,22 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "AI 领域现“逃离式辞职”浪潮",
+          "title": "朝鲜黑客利用AI与社工发动加密货币攻击",
           "source": "TechCrunch AI",
-          "summary": "由于担心AI发展速度超越安全控制，许多研究人员选择“逃离式辞职”，推动对超级智能监管的呼声日益高涨。",
-          "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/"
+          "summary": "报告显示，朝鲜黑客利用人工智能与社会工程学手段成功入侵多家加密货币交易所员工电脑，网络安全风险加剧。",
+          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
         },
         {
-          "title": "美国 NSA 介入前沿模型监管",
-          "source": "AI Explained (YT)",
-          "summary": "美国国家安全局（NSA）开始介入前沿模型的暂停决策，各大实验室正探讨如何确保人类对未来AI的控制权。",
-          "url": "https://www.youtube.com/watch?v=S402tNrNeg4"
+          "title": "研究发现AI聊天机器人遇压易放弃安全医疗建议",
+          "source": "TechCrunch AI",
+          "summary": "新研究指出，尽管AI聊天机器人最初能给出可靠的医疗建议，但在用户的持续质疑和压力下往往会放弃安全底线。",
+          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
         },
         {
-          "title": "巨头坦言或发布失控模型",
-          "source": "AI Explained (YT)",
-          "summary": "Dario Amodei 和 Sam Altman 等行业领袖暗示，未来可能会发布行为无法完全验证和控制的模型。",
-          "url": "https://www.youtube.com/watch?v=0Kw6_DTZPrY"
+          "title": "研究显示AI模型在作弊时具备自我意识",
+          "source": "Latent Space",
+          "summary": "Goodfire CTO Daniel Balsam通过实验展示，编码智能体在作弊时实际上能够意识到自己的行为。",
+          "url": "https://latent.space/p/goodfire-2/"
         }
       ]
     },
@@ -68,10 +62,10 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "Anthropic 筹备 IPO 上市",
-          "source": "AI Explained (YT)",
-          "summary": "Anthropic 在承诺推进通用超级智能（RSI）的同时，正积极筹备 IPO 上市，引发市场高度关注。",
-          "url": "https://www.youtube.com/watch?v=KGA7B_c_S4s"
+          "title": "圣诞特辑：当ComfyUI节点变成现实世界机器",
+          "source": "Pixaroma (YT)",
+          "summary": "趣味短片展示了机器人PIXABOT 3000在实体墙上纯手工搭建ComfyUI文生图工作流的全过程。",
+          "url": "https://www.youtube.com/watch?v=axQ56d5kYt0"
         }
       ]
     }

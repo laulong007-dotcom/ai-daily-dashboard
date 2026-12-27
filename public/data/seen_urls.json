@@ -1,6 +1,6 @@
 {
   "retentionDays": 7,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "channels": {
     "ai": {
       "https://openai.com/index/animating-worlds": "2026-12-24",
@@ -48,7 +48,15 @@
       "https://www.youtube.com/watch?v=S402tNrNeg4": "2026-12-26",
       "https://www.youtube.com/watch?v=KGA7B_c_S4s": "2026-12-26",
       "https://www.youtube.com/watch?v=583ThJIqQ7k": "2026-12-26",
-      "https://www.youtube.com/watch?v=0Kw6_DTZPrY": "2026-12-26"
+      "https://www.youtube.com/watch?v=0Kw6_DTZPrY": "2026-12-26",
+      "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/": "2026-12-27",
+      "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/": "2026-12-27",
+      "https://latent.space/p/goodfire-2/": "2026-12-27",
+      "https://www.youtube.com/watch?v=axQ56d5kYt0": "2026-12-27",
+      "https://www.youtube.com/watch?v=qiIWeqxd-To": "2026-12-27",
+      "https://www.youtube.com/watch?v=lTaMPqN30LE": "2026-12-27",
+      "https://www.youtube.com/watch?v=M6HMmo-yrqA": "2026-12-27",
+      "https://www.youtube.com/watch?v=ktJv5aC99C4": "2026-12-27"
     },
     "pdp": {
       "https://baymard.com/lp/checkout-ux-playbook": "2026-12-24",
