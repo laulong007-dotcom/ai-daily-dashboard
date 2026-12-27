@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T10:18:29+08:00",
+  "checkedAt": "2026-12-27T11:41:49+08:00",
   "summary": {
     "total": 16,
     "ok": 13,
@@ -13,7 +13,7 @@
       "url": "https://openai.com/news/rss.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 920,
+      "durationMs": 494,
       "error": ""
     },
     {
@@ -22,7 +22,7 @@
       "url": "https://huggingface.co/blog/feed.xml",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 65,
+      "durationMs": 176,
       "error": ""
     },
     {
@@ -31,7 +31,7 @@
       "url": "https://github.blog/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 243,
+      "durationMs": 237,
       "error": ""
     },
     {
@@ -40,7 +40,7 @@
       "url": "https://blog.google/technology/ai/rss/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 224,
+      "durationMs": 238,
       "error": ""
     },
     {
@@ -49,7 +49,7 @@
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 59,
+      "durationMs": 117,
       "error": ""
     },
     {
@@ -58,7 +58,7 @@
       "url": "https://www.latent.space/feed",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 850,
+      "durationMs": 540,
       "error": ""
     },
     {
@@ -67,7 +67,7 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChpleBmo18P08aKCIgti38g",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 39,
+      "durationMs": 57,
       "error": ""
     },
     {
@@ -76,17 +76,17 @@
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
       "status": "ok",
       "articleCount": 5,
-      "durationMs": 42,
+      "durationMs": 70,
       "error": ""
     },
     {
       "channelId": "ai",
       "feedName": "Pixaroma (YT)",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmMbwA-s3GZDKVzGZ-kPwaQ",
-      "status": "ok",
-      "articleCount": 5,
-      "durationMs": 87,
-      "error": ""
+      "status": "error",
+      "articleCount": 0,
+      "durationMs": 112,
+      "error": "RSS 解析失败: <unknown>:3:11: not well-formed (invalid token)"
     },
     {
       "channelId": "pdp",
@@ -94,7 +94,7 @@
       "url": "https://baymard.com/blog/feed.xml",
       "status": "ok",
       "articleCount": 8,
-      "durationMs": 160,
+      "durationMs": 180,
       "error": ""
     },
     {
@@ -103,7 +103,7 @@
       "url": "https://www.shopify.com/blog.atom",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 426,
+      "durationMs": 295,
       "error": "RSS 解析失败: <unknown>:2:190: not well-formed (invalid token)"
     },
     {
@@ -112,17 +112,17 @@
       "url": "https://tympanus.net/codrops/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 79,
+      "durationMs": 106,
       "error": ""
     },
     {
       "channelId": "design",
       "feedName": "Awwwards",
       "url": "https://www.awwwards.com/blog/feed/",
-      "status": "error",
-      "articleCount": 0,
-      "durationMs": 135851,
-      "error": "RSS 解析失败: <urlopen error [Errno 101] Network is unreachable>"
+      "status": "ok",
+      "articleCount": 6,
+      "durationMs": 814,
+      "error": ""
     },
     {
       "channelId": "design",
@@ -130,7 +130,7 @@
       "url": "https://www.itsnicethat.com/rss",
       "status": "error",
       "articleCount": 0,
-      "durationMs": 313,
+      "durationMs": 398,
       "error": "RSS 解析失败: <unknown>:2:0: syntax error"
     },
     {
@@ -139,7 +139,7 @@
       "url": "https://www.smashingmagazine.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 753,
+      "durationMs": 617,
       "error": ""
     },
     {
@@ -148,12 +148,12 @@
       "url": "https://css-tricks.com/feed/",
       "status": "ok",
       "articleCount": 6,
-      "durationMs": 629,
+      "durationMs": 653,
       "error": ""
     }
   ],
   "channels": {
-    "ai": "updated",
+    "ai": "unchanged",
     "pdp": "unchanged",
     "design": "unchanged"
   }
