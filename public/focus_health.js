@@ -1,5 +1,26 @@
-function buildAllBookmarksMarkdown(bookmarks) {
-      const today = new Date().toISOString().slice(0, 10);
+function getBeijingDateString() {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Shanghai',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date());
+      } catch (_) {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+    }
+
+    function formatHealthCheckedAt(raw) {
+      const str = String(raw || '').trim();
+      const m = str.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/);
+      return m ? `${m[1]} ${m[2]}` : str;
+    }
+
+    function buildAllBookmarksMarkdown(bookmarks) {
+      const today = getBeijingDateString();
       const header = `# AI Daily 灵感收藏集\n\n> 导出日期：${today} · 共 ${bookmarks.length} 条\n`;
       const body = bookmarks
         .map((item) => buildSparkMarkdown(item.spark || {}, item.date || ''))
@@ -13,7 +34,7 @@ function buildAllBookmarksMarkdown(bookmarks) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `ai-daily-bookmarks-${new Date().toISOString().slice(0, 10)}.md`;
+      a.download = `ai-daily-bookmarks-${getBeijingDateString()}.md`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -76,19 +97,21 @@ function buildAllBookmarksMarkdown(bookmarks) {
       if (statusEl) statusEl.className = 'save-status';
       focusModal.classList.add('open');
       focusModal.setAttribute('aria-hidden', 'false');
+      syncBodyModalLock();
     }
 
     function closeFocusModal() {
       if (!focusModal) return;
       focusModal.classList.remove('open');
       focusModal.setAttribute('aria-hidden', 'true');
+      syncBodyModalLock();
     }
 
     function buildFocusPayloadFromForm() {
       return {
         projects: parseLines(document.getElementById('focusProjectsInput').value),
         blockers: parseLines(document.getElementById('focusBlockersInput').value),
-        updatedAt: new Date().toISOString().slice(0, 10),
+        updatedAt: getBeijingDateString(),
       };
     }
 
@@ -187,6 +210,7 @@ function buildAllBookmarksMarkdown(bookmarks) {
       if (!healthModal) return;
       healthModal.classList.remove('open');
       healthModal.setAttribute('aria-hidden', 'true');
+      syncBodyModalLock();
     }
 
     function openHealthModal() {
@@ -194,7 +218,7 @@ function buildAllBookmarksMarkdown(bookmarks) {
       const summary = feedHealthData.summary || {};
       const dot = document.getElementById('healthModalDot');
       dot.style.backgroundColor = summary.error > 0 ? '#EF4444' : (summary.empty > 0 ? '#F59E0B' : '#22C55E');
-      document.getElementById('healthCheckedAt').textContent = feedHealthData.checkedAt || '';
+      document.getElementById('healthCheckedAt').textContent = formatHealthCheckedAt(feedHealthData.checkedAt);
 
       const summaryEl = document.getElementById('healthSummary');
       summaryEl.innerHTML = '';
@@ -249,6 +273,7 @@ function buildAllBookmarksMarkdown(bookmarks) {
 
       healthModal.classList.add('open');
       healthModal.setAttribute('aria-hidden', 'false');
+      syncBodyModalLock();
     }
 
     async function loadFeedHealth() {

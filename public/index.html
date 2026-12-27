@@ -4,51 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Daily · 情报数据看板</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' fill='%234ADE80'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-    <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="container">
-    <!-- 顶部胶囊导航 -->
+    <!-- 顶部响应式导航栏 -->
     <header class="topbar">
-      <div class="brand-group">
-        <div class="brand">
-          <span class="brand-dot">✦</span>
-          <span>AI Daily</span>
+      <div class="topbar-main">
+        <div class="brand-group">
+          <div class="brand">
+            <span class="brand-dot">✦</span>
+            <span>AI Daily</span>
+          </div>
+          <div class="channel-switch" id="channelSwitch" role="tablist" aria-label="频道切换"></div>
         </div>
-        <div class="channel-switch" id="channelSwitch" role="tablist" aria-label="频道切换"></div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="searchInput" class="search-input" placeholder="搜索标题、摘要或信源…" />
+          </div>
+          <button id="focusToggle" class="mode-btn" type="button">
+            <span>◎</span>
+            <span id="focusLabel">专注阅读</span>
+          </button>
+          <button id="focusConfigBtn" class="mode-btn focus-cfg-btn" type="button" title="配置近期项目与卡点，定向匹配每日灵感">
+            <span>🎯</span>
+            <span id="focusConfigLabel">聚焦设置</span>
+          </button>
+        </div>
       </div>
 
-      <nav class="nav-tabs" id="navTabs" aria-label="分类筛选">
-        <div class="nav-indicator" id="navIndicator"></div>
-      </nav>
-
-      <div class="topbar-actions">
-        <div class="search-box">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input type="search" id="searchInput" class="search-input" placeholder="搜索标题、摘要或信源…" />
-        </div>
-        <button id="focusToggle" class="mode-btn" type="button">
-          <span>◎</span>
-          <span id="focusLabel">专注阅读</span>
-        </button>
-        <button id="focusConfigBtn" class="mode-btn focus-cfg-btn" type="button" title="配置近期项目与卡点，定向匹配每日灵感">
-          <span>🎯</span>
-          <span id="focusConfigLabel">聚焦设置</span>
-        </button>
+      <div class="topbar-nav-row" id="topbarNavRow">
+        <nav class="nav-tabs" id="navTabs" aria-label="分类筛选">
+          <div class="nav-indicator" id="navIndicator"></div>
+        </nav>
       </div>
     </header>
 
     <!-- 标题栏 -->
     <section class="hero-header wake" style="animation-delay: 0.04s;">
-      <div>
+      <div class="hero-copy">
         <h1 class="hero-title" id="heroTitle">Dashboard Overview</h1>
         <p class="hero-sub" id="heroSub">每日自动抓取并由 Gemini 精炼的 AI 行业动态与开发情报</p>
       </div>
@@ -75,60 +80,62 @@
 
     <!-- 可折叠：Bento KPI + 图表 -->
     <div class="collapsible-zone">
-      <section class="bento-grid" id="bentoGrid">
-        <article class="bento-card dark tilt-card wake" data-id="headline" style="animation-delay: 0.08s;">
-          <span class="drag-hint">⋮⋮ 拖拽</span>
-          <div class="kpi-label" id="headlineLabel">✦ 今日核心趋势</div>
-          <div class="headline-text" id="headlineText">正在加载数据…</div>
-        </article>
+      <div class="collapsible-inner">
+        <section class="bento-grid" id="bentoGrid">
+          <article class="bento-card dark tilt-card wake" data-id="headline" style="animation-delay: 0.08s;">
+            <span class="drag-hint" title="拖拽调整卡片顺序">⋮⋮ 拖拽</span>
+            <div class="kpi-label" id="headlineLabel">✦ 今日核心趋势</div>
+            <div class="headline-text" id="headlineText">正在加载数据…</div>
+          </article>
 
-        <article class="bento-card tilt-card wake" data-id="total" style="animation-delay: 0.14s;">
-          <span class="drag-hint">⋮⋮</span>
-          <div class="kpi-label">今日精选条数</div>
-          <div class="kpi-value" id="kpiTotal">0</div>
-          <div class="kpi-meta"><span class="kpi-badge">LIVE</span> 已完成 AI 去重精炼</div>
-        </article>
+          <article class="bento-card tilt-card wake" data-id="total" style="animation-delay: 0.14s;">
+            <span class="drag-hint" title="拖拽调整卡片顺序">⋮⋮</span>
+            <div class="kpi-label">今日精选条数</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-meta"><span class="kpi-badge">LIVE</span> 已完成 AI 去重精炼</div>
+          </article>
 
-        <article class="bento-card tilt-card wake" data-id="sources" style="animation-delay: 0.2s;">
-          <span class="drag-hint">⋮⋮</span>
-          <div class="kpi-label">覆盖活跃信源</div>
-          <div class="kpi-value" id="kpiSources">0</div>
-          <div class="kpi-meta" id="kpiSourcesMeta">官方博客与社区汇总</div>
-        </article>
+          <article class="bento-card tilt-card wake" data-id="sources" style="animation-delay: 0.2s;">
+            <span class="drag-hint" title="拖拽调整卡片顺序">⋮⋮</span>
+            <div class="kpi-label">覆盖活跃信源</div>
+            <div class="kpi-value" id="kpiSources">0</div>
+            <div class="kpi-meta" id="kpiSourcesMeta">官方博客与社区汇总</div>
+          </article>
 
-        <article class="bento-card tilt-card wake" data-id="topcat" style="animation-delay: 0.26s;">
-          <span class="drag-hint">⋮⋮</span>
-          <div class="kpi-label">今日最热分类</div>
-          <div class="kpi-value text-mode" id="kpiTopCat">-</div>
-          <div class="kpi-meta" id="kpiTopCatMeta">占比计算中</div>
-        </article>
-      </section>
+          <article class="bento-card tilt-card wake" data-id="topcat" style="animation-delay: 0.26s;">
+            <span class="drag-hint" title="拖拽调整卡片顺序">⋮⋮</span>
+            <div class="kpi-label">今日最热分类</div>
+            <div class="kpi-value text-mode" id="kpiTopCat">-</div>
+            <div class="kpi-meta" id="kpiTopCatMeta">占比计算中</div>
+          </article>
+        </section>
 
-      <section class="charts-grid">
-        <div class="chart-card wake" style="animation-delay: 0.3s;">
-          <div class="chart-head">
-            <span class="chart-title">信源贡献分布</span>
-            <span class="chart-sub">按本期入选条数统计</span>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="sourceChart"></canvas>
-          </div>
-        </div>
-
-        <div class="chart-card wake" style="animation-delay: 0.35s;">
-          <div class="chart-head">
-            <span class="chart-title">分类占比</span>
-            <span class="chart-sub" id="donutSub">今日 5 大维度</span>
-          </div>
-          <div class="chart-wrap">
-            <canvas id="categoryChart"></canvas>
-            <div class="donut-center">
-              <div class="donut-num" id="donutNum">0</div>
-              <div class="donut-label">精选总数</div>
+        <section class="charts-grid">
+          <div class="chart-card wake" style="animation-delay: 0.3s;">
+            <div class="chart-head">
+              <span class="chart-title">信源贡献分布</span>
+              <span class="chart-sub">按本期入选条数统计</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="sourceChart"></canvas>
             </div>
           </div>
-        </div>
-      </section>
+
+          <div class="chart-card wake" style="animation-delay: 0.35s;">
+            <div class="chart-head">
+              <span class="chart-title">分类占比</span>
+              <span class="chart-sub" id="donutSub">今日 5 大维度</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="categoryChart"></canvas>
+              <div class="donut-center">
+                <div class="donut-num" id="donutNum">0</div>
+                <div class="donut-label">精选总数</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
 
     <!-- 资讯列表 -->
@@ -142,8 +149,8 @@
     <!-- ✦ 今日灵感 独立视图 -->
     <section id="inspirationView" class="inspiration-view" hidden aria-label="今日灵感"></section>
 
-    <footer>
-      由 GitHub Actions 自动整理并推送 · 拖拽上方 Bento 卡片可自定义布局（自动保存在本地浏览器）
+    <footer id="footerText">
+      由 GitHub Actions 自动整理并推送 · 拖拽卡片右上角 ⋮⋮ 可自定义布局（自动保存在本地浏览器）
     </footer>
   </div>
 

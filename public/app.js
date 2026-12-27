@@ -22,21 +22,35 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
     let weeklyBriefExpanded = false;
     let focusProfileData = { projects: [], blockers: [], updatedAt: '' };
     let feedHealthData = null;
+    let channelLoadSeq = 0;
+    const animFrames = new WeakMap();
 
     function animateNumber(el, target, duration = 650) {
+      if (!el) return;
+      const prevId = animFrames.get(el);
+      if (prevId) cancelAnimationFrame(prevId);
       const startTime = performance.now();
       function step(now) {
         const progress = Math.min((now - startTime) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = Math.round(eased * target);
-        if (progress < 1) requestAnimationFrame(step);
+        if (progress < 1) {
+          animFrames.set(el, requestAnimationFrame(step));
+        } else {
+          animFrames.delete(el);
+        }
       }
-      requestAnimationFrame(step);
+      animFrames.set(el, requestAnimationFrame(step));
     }
 
     function moveNavIndicator(btn) {
       const indicator = document.getElementById('navIndicator');
-      if (!btn || !indicator) return;
+      if (!indicator) return;
+      if (!btn || btn.offsetWidth === 0) {
+        indicator.style.opacity = '0';
+        return;
+      }
+      indicator.style.opacity = '1';
       indicator.style.width = `${btn.offsetWidth}px`;
       indicator.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
     }
@@ -56,6 +70,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
           nav.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           moveNavIndicator(btn);
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           renderNewsList();
         });
         nav.appendChild(btn);
@@ -68,6 +83,9 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
     }
 
     function bindTiltCards() {
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        return;
+      }
       document.querySelectorAll('.tilt-card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -83,27 +101,52 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
 
     function initSortable() {
       const grid = document.getElementById('bentoGrid');
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
+      if (!grid) return;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
           const order = JSON.parse(saved);
-          order.forEach((id) => {
-            const el = grid.querySelector(`[data-id="${id}"]`);
-            if (el) grid.appendChild(el);
-          });
-        } catch (_) {}
-      }
+          if (Array.isArray(order)) {
+            order.forEach((id) => {
+              const el = grid.querySelector(`[data-id="${CSS.escape(String(id))}"]`);
+              if (el) grid.appendChild(el);
+            });
+          }
+        }
+      } catch (_) {}
       if (window.Sortable) {
         Sortable.create(grid, {
           animation: 220,
+          handle: '.drag-hint',
+          delay: 150,
+          delayOnTouchOnly: true,
           ghostClass: 'sortable-ghost',
           onEnd: () => {
-            const newOrder = Array.from(grid.children).map((el) => el.dataset.id);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(newOrder));
+            try {
+              const newOrder = Array.from(grid.children).map((el) => el.dataset.id);
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(newOrder));
+            } catch (_) {}
           },
         });
       }
     }
+
+    function syncBodyModalLock() {
+      const hasOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+      document.documentElement.classList.toggle('modal-open', hasOpen);
+      document.body.classList.toggle('modal-open', hasOpen);
+    }
+
+    const alignDonutCenterPlugin = {
+      id: 'alignDonutCenter',
+      afterLayout(chart) {
+        const centerEl = document.querySelector('.donut-center');
+        if (!centerEl || !chart.chartArea) return;
+        const { left, right, top, bottom } = chart.chartArea;
+        centerEl.style.left = `${(left + right) / 2}px`;
+        centerEl.style.top = `${(top + bottom) / 2}px`;
+      },
+    };
 
     function renderCharts() {
       const sourceCounts = {};
@@ -156,18 +199,19 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       const catLabels = categoriesData.map((c) => c.name);
       const catValues = categoriesData.map((c) => (c.items || []).length);
       const catColors = categoriesData.map((c) => c.color || '#4ADE80');
+      const hasCatData = catValues.some((v) => v > 0);
 
       if (categoryChartInstance) categoryChartInstance.destroy();
       categoryChartInstance = new Chart(document.getElementById('categoryChart'), {
         type: 'doughnut',
         data: {
-          labels: catLabels,
+          labels: hasCatData ? catLabels : ['暂无数据'],
           datasets: [{
-            data: catValues,
-            backgroundColor: catColors,
+            data: hasCatData ? catValues : [1],
+            backgroundColor: hasCatData ? catColors : ['#E2E8F0'],
             borderWidth: 3,
             borderColor: '#FFFFFF',
-            hoverOffset: 6,
+            hoverOffset: hasCatData ? 6 : 0,
           }],
         },
         options: {
@@ -175,6 +219,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
           maintainAspectRatio: false,
           cutout: '70%',
           plugins: {
+            tooltip: { enabled: hasCatData },
             legend: {
               position: 'bottom',
               labels: {
@@ -188,23 +233,29 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
             },
           },
         },
+        plugins: [alignDonutCenterPlugin],
       });
     }
 
     const modal = document.getElementById('detailModal');
     function openModal(item) {
       document.getElementById('modalDot').style.backgroundColor = item.categoryColor || '#22C55E';
-      document.getElementById('modalCatName').textContent = item.category;
-      document.getElementById('modalSource').textContent = item.source;
-      document.getElementById('modalTitle').textContent = item.title;
-      document.getElementById('modalSummary').textContent = item.summary;
-      document.getElementById('modalLink').href = item.url;
+      document.getElementById('modalCatName').textContent = item.category || '';
+      document.getElementById('modalSource').textContent = item.source || '';
+      document.getElementById('modalTitle').textContent = item.title || '';
+      document.getElementById('modalSummary').textContent = item.summary || '';
+      const linkEl = document.getElementById('modalLink');
+      const safeUrl = isSafeHttpUrl(item.url) ? item.url.trim() : '';
+      linkEl.href = safeUrl || '#';
+      linkEl.hidden = !safeUrl;
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
+      syncBodyModalLock();
     }
     function closeModal() {
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
+      syncBodyModalLock();
     }
     document.getElementById('modalClose').addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
@@ -223,9 +274,9 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       const filtered = allItems.filter((item) => {
         const matchCat = activeCategory === '全部' || item.category === activeCategory;
         const matchKw = !kw ||
-          item.title.toLowerCase().includes(kw) ||
-          item.summary.toLowerCase().includes(kw) ||
-          item.source.toLowerCase().includes(kw);
+          String(item.title || '').toLowerCase().includes(kw) ||
+          String(item.summary || '').toLowerCase().includes(kw) ||
+          String(item.source || '').toLowerCase().includes(kw);
         return matchCat && matchKw;
       });
 
@@ -235,7 +286,10 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
 
       grid.innerHTML = '';
       if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">没有找到匹配的资讯，试试换个关键词或切换分类。</div>';
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = '没有找到匹配的资讯，试试换个关键词或切换分类。';
+        grid.appendChild(empty);
         return;
       }
 
@@ -243,18 +297,46 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         const card = document.createElement('article');
         card.className = 'news-card wake';
         card.style.animationDelay = `${Math.min(idx * 0.04, 0.4)}s`;
-        card.innerHTML = `
-          <div class="news-meta">
-            <span class="cat-pill">
-              <span class="cat-dot" style="background-color:${item.categoryColor || '#22C55E'}"></span>
-              <span>${item.category}</span>
-            </span>
-            <span class="source-tag">${item.source}</span>
-          </div>
-          <h3 class="news-title">${item.title}</h3>
-          <p class="news-summary">${item.summary}</p>
-          <span class="news-foot">展开详情 →</span>
-        `;
+
+        const meta = document.createElement('div');
+        meta.className = 'news-meta';
+
+        const catPill = document.createElement('span');
+        catPill.className = 'cat-pill';
+
+        const catDot = document.createElement('span');
+        catDot.className = 'cat-dot';
+        catDot.style.backgroundColor = item.categoryColor || '#22C55E';
+
+        const catName = document.createElement('span');
+        catName.textContent = item.category || '';
+
+        catPill.appendChild(catDot);
+        catPill.appendChild(catName);
+
+        const sourceTag = document.createElement('span');
+        sourceTag.className = 'source-tag';
+        sourceTag.textContent = item.source || '';
+
+        meta.appendChild(catPill);
+        meta.appendChild(sourceTag);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'news-title';
+        titleEl.textContent = item.title || '';
+
+        const summaryEl = document.createElement('p');
+        summaryEl.className = 'news-summary';
+        summaryEl.textContent = item.summary || '';
+
+        const foot = document.createElement('span');
+        foot.className = 'news-foot';
+        foot.textContent = '展开详情 →';
+
+        card.appendChild(meta);
+        card.appendChild(titleEl);
+        card.appendChild(summaryEl);
+        card.appendChild(foot);
         card.addEventListener('click', () => openModal(item));
         grid.appendChild(card);
       });
@@ -280,6 +362,16 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       document.body.classList.toggle('inspiration-mode', isInspiration);
       const view = document.getElementById('inspirationView');
       if (view) view.hidden = !isInspiration;
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.placeholder = isInspiration ? '搜索灵感标题、启发或微实验…' : '搜索标题、摘要或信源…';
+      }
+      const footerEl = document.getElementById('footerText');
+      if (footerEl) {
+        footerEl.textContent = isInspiration
+          ? '由 GitHub Actions 自动整理并推送 · 支持本地收藏与一键复制 Prompt / Markdown'
+          : '由 GitHub Actions 自动整理并推送 · 拖拽卡片右上角 ⋮⋮ 可自定义布局（自动保存在本地浏览器）';
+      }
     }
 
     function isSafeHttpUrl(url) {
@@ -810,7 +902,40 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       view.appendChild(grid);
     }
 
+    function renderErrorEmptyState(container, prefixText, codeText, suffixText) {
+      if (!container) return;
+      container.innerHTML = '';
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.appendChild(document.createTextNode(prefixText));
+      if (codeText) {
+        const code = document.createElement('code');
+        code.textContent = codeText;
+        empty.appendChild(code);
+      }
+      if (suffixText) {
+        empty.appendChild(document.createTextNode(suffixText));
+      }
+      container.appendChild(empty);
+    }
+
+    function resetChannelMetrics(headlineMsg) {
+      animateNumber(document.getElementById('kpiTotal'), 0, 200);
+      animateNumber(document.getElementById('kpiSources'), 0, 200);
+      animateNumber(document.getElementById('donutNum'), 0, 200);
+      document.getElementById('kpiTopCat').textContent = '-';
+      document.getElementById('kpiTopCatMeta').textContent = '暂无数据';
+      document.getElementById('updatedAt').textContent = '加载失败';
+      document.getElementById('headlineText').textContent = headlineMsg;
+      document.getElementById('compactHeadline').textContent = headlineMsg;
+      document.getElementById('compactTotal').textContent = '0 条精选';
+      document.getElementById('compactSources').textContent = '0 个信源';
+      document.getElementById('listTitle').textContent = '全部精选资讯';
+      document.getElementById('resultCount').textContent = '0 条';
+    }
+
     async function loadInspirations() {
+      const seq = ++channelLoadSeq;
       setInspirationMode(true);
       document.getElementById('heroTitle').textContent = '✦ 今日灵感';
       document.getElementById('heroSub').textContent = '不限类目的 4 种思维透镜 · 支持 14 天历史回看、本地收藏与一键带走 Prompt / Markdown';
@@ -819,42 +944,48 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       try {
         let entries = [];
         const histRes = await fetch('./data/inspirations_history.json?t=' + Date.now());
+        if (seq !== channelLoadSeq) return;
         if (histRes.ok) {
           const histData = await histRes.json();
+          if (seq !== channelLoadSeq) return;
           if (Array.isArray(histData.entries) && histData.entries.length) {
             entries = histData.entries;
           }
         }
         if (!entries.length) {
           const latestRes = await fetch('./data/inspirations.json?t=' + Date.now());
+          if (seq !== channelLoadSeq) return;
           if (!latestRes.ok) throw new Error(`HTTP ${latestRes.status}`);
           const latestData = await latestRes.json();
+          if (seq !== channelLoadSeq) return;
           entries = [latestData];
         }
         weeklyBriefData = null;
         try {
           const weeklyRes = await fetch('./data/weekly_brief.json?t=' + Date.now());
+          if (seq !== channelLoadSeq) return;
           if (weeklyRes.ok) {
             const parsedWeekly = await weeklyRes.json();
+            if (seq !== channelLoadSeq) return;
             if (parsedWeekly && Array.isArray(parsedWeekly.themes) && parsedWeekly.themes.length) {
               weeklyBriefData = parsedWeekly;
-              weeklyBriefExpanded = Boolean(entries[0]?.date && parsedWeekly.date === entries[0].date);
+              const isMobile = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
+              weeklyBriefExpanded = Boolean(!isMobile && entries[0]?.date && parsedWeekly.date === entries[0].date);
             }
           }
         } catch (_) {}
 
+        if (seq !== channelLoadSeq) return;
         inspirationEntries = entries;
         if (selectedInspirationTab !== BOOKMARKS_TAB_ID) {
           selectedInspirationTab = entries[0]?.date || '';
         }
         renderInspirationView();
       } catch (err) {
+        if (seq !== channelLoadSeq) return;
+        document.getElementById('updatedAt').textContent = '加载失败';
         const view = document.getElementById('inspirationView');
-        view.innerHTML = '';
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.textContent = `暂未读取到今日灵感数据（${err.message}）。请运行一次每日任务生成灵感。`;
-        view.appendChild(empty);
+        renderErrorEmptyState(view, `暂未读取到今日灵感数据（${err.message}）。请运行一次每日任务生成灵感。`, '', '');
       }
     }
 
@@ -903,12 +1034,24 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       container.appendChild(inspBtn);
     }
 
-    window.addEventListener('resize', () => {
+    function syncActiveNavIndicator() {
       const activeBtn = document.querySelector('.nav-tab.active');
       moveNavIndicator(activeBtn);
-    });
+    }
+
+    window.addEventListener('resize', syncActiveNavIndicator);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncActiveNavIndicator).catch(() => {});
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const navEl = document.getElementById('navTabs');
+      if (navEl) {
+        new ResizeObserver(syncActiveNavIndicator).observe(navEl);
+      }
+    }
 
     async function loadChannel(channelKey) {
+      const seq = ++channelLoadSeq;
       setInspirationMode(false);
       const meta = channelsMap[channelKey] || channelsList[0];
       if (!meta) return;
@@ -917,11 +1060,14 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
       document.getElementById('headlineLabel').textContent = meta.headlineLabel;
       document.getElementById('kpiSourcesMeta').textContent = meta.sourcesMeta;
       document.getElementById('donutSub').textContent = meta.donutSub;
+      document.getElementById('updatedAt').textContent = '加载中…';
 
       try {
         const res = await fetch(meta.dataUrl + '?t=' + Date.now());
+        if (seq !== channelLoadSeq) return;
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (seq !== channelLoadSeq) return;
 
         categoriesData = Array.isArray(data.categories) ? data.categories : [];
         allItems = [];
@@ -942,7 +1088,7 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         const topCount = topCat ? (topCat.items || []).length : 0;
         const topPct = totalCount ? Math.round((topCount / totalCount) * 100) : 0;
 
-        document.getElementById('updatedAt').textContent = `${data.date || ''} ${data.weekday || ''}`.trim();
+        document.getElementById('updatedAt').textContent = `${data.date || ''} ${data.weekday || ''}`.trim() || '今日';
         document.getElementById('headlineText').textContent = data.headline || '本期暂无趋势摘要';
         document.getElementById('compactHeadline').textContent = data.headline || meta.title;
         document.getElementById('compactTotal').textContent = `${totalCount} 条精选`;
@@ -958,12 +1104,18 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
         renderCharts();
         renderNewsList();
       } catch (err) {
+        if (seq !== channelLoadSeq) return;
         allItems = [];
         categoriesData = [];
         renderNavTabs();
         renderCharts();
-        document.getElementById('headlineText').textContent = '尚未生成该频道数据，请先运行一次 GitHub Actions。';
-        document.getElementById('newsGrid').innerHTML = `<div class="empty-state">无法读取 <code>${meta.dataUrl}</code>（${err.message}）。请前往 Actions → Daily AI Digest & Deploy → Run workflow 手动触发一次即可生成。</div>`;
+        resetChannelMetrics('尚未生成该频道数据，请先运行一次 GitHub Actions。');
+        renderErrorEmptyState(
+          document.getElementById('newsGrid'),
+          '无法读取 ',
+          meta.dataUrl,
+          `（${err.message}）。请前往 Actions → Daily AI Digest & Deploy → Run workflow 手动触发一次即可生成。`
+        );
       }
     }
 
@@ -1000,7 +1152,12 @@ const INSPIRATION_CHANNEL_ID = 'inspirations';
           await loadChannel(currentChannel);
         }
       } catch (err) {
-        document.getElementById('headlineText').textContent = '频道清单加载失败，请确认 ./data/channels.json 已生成。';
-        document.getElementById('newsGrid').innerHTML = `<div class="empty-state">无法读取 <code>./data/channels.json</code>（${err.message}）。请通过 HTTP 服务或 GitHub Pages 打开，或运行一次 GitHub Actions 生成频道清单。</div>`;
+        resetChannelMetrics('频道清单加载失败，请确认 ./data/channels.json 已生成。');
+        renderErrorEmptyState(
+          document.getElementById('newsGrid'),
+          '无法读取 ',
+          './data/channels.json',
+          `（${err.message}）。请通过 HTTP 服务或 GitHub Pages 打开，或运行一次 GitHub Actions 生成频道清单。`
+        );
       }
     }
