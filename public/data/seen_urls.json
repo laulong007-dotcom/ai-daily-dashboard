@@ -1,6 +1,6 @@
 {
   "retentionDays": 7,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "channels": {
     "ai": {
       "https://openai.com/index/animating-worlds": "2026-12-24",
@@ -56,7 +56,10 @@
       "https://www.youtube.com/watch?v=qiIWeqxd-To": "2026-12-27",
       "https://www.youtube.com/watch?v=lTaMPqN30LE": "2026-12-27",
       "https://www.youtube.com/watch?v=M6HMmo-yrqA": "2026-12-27",
-      "https://www.youtube.com/watch?v=ktJv5aC99C4": "2026-12-27"
+      "https://www.youtube.com/watch?v=ktJv5aC99C4": "2026-12-27",
+      "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/": "2026-12-28",
+      "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/": "2026-12-28",
+      "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/": "2026-12-28"
     },
     "pdp": {
       "https://baymard.com/lp/checkout-ux-playbook": "2026-12-24",

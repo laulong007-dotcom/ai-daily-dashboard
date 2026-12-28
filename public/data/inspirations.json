@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-27",
-  "weekday": "周日",
-  "intro": "当 AI 开始在压力下动摇安全边界、电商在细节中争夺用户信任，今天的跨界灵感将带你探索对抗失控与重构控制权的全新解法。",
+  "date": "2026-12-28",
+  "weekday": "周一",
+  "intro": "将大模型密码防护的安全硬约束、电商防流失的 UX 进度感知、以及 WebGPU 粒子叙事交织，重构人机协作的边界。",
   "sparks": [
     {
       "lens": "cross_pollination",
       "lensLabel": "⚡ 跨界碰撞",
       "color": "#2563EB",
-      "title": "将电商‘进度指示器’植入 AI 提示词管线",
-      "oneLiner": "借鉴电商结账 UX 的步骤条设计，为复杂的 AI 生成任务引入可视化心理锚点。",
-      "insight": "电商通过进度指示器减少用户的焦虑感并驱动转化。将此机制引入 ComfyUI 或工作流编排中，把单调的黑盒等待拆解为可视化的“节点步骤条”，能有效减少用户对长链路 AI 生成的不确定感和盲目中止率。",
-      "experiment": "在你的复杂多步 AI 提示词或工作流中，手动切分出 3 个里程碑状态，并在界面或输出日志中明确标注当前进度。",
+      "title": "⚡ 用电商步骤条，锁死 AI 安全防护栏",
+      "oneLiner": "把电商结账的‘进度指示器’借用到 AI 密码防护管线，让黑盒大模型在敏感操作时分步显形。",
+      "insight": "谷歌 Gemini 正在增加密码学安全防护栏，但用户常因缺乏感知而打破边界。我们可以借鉴电商结账页面通过‘步骤条’维持用户方向感的设计，将 AI 敏感任务拆解为多步确认进度，用显式的视觉节奏让用户感知到安全红线。",
+      "experiment": "在你的 AI 提示词工作流中增加一步“安全状态校验”，并要求输出时带上类似电商的进度阶段标识（如 1/3：密码学合规检查）。",
       "sources": [
+        {
+          "title": "谷歌为Gemini增加密码学防护",
+          "channel": "AI 日报",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+        },
         {
           "title": "电商进度指示器的最佳设计实践",
           "channel": "电商详情页",
           "url": "https://baymard.com/blog/progress-indicator-ui-ux"
-        },
-        {
-          "title": "ComfyUI新推Prompt Presets节点",
-          "channel": "AI 日报",
-          "url": "https://www.youtube.com/watch?v=qiIWeqxd-To"
         }
       ]
     },
@@ -28,15 +28,15 @@
       "lens": "ready_to_use",
       "lensLabel": "🛠 拿来即用",
       "color": "#059669",
-      "title": "为 AI 交互设置防压力的“红线护栏”",
-      "oneLiner": "面对 AI 在压力下易放弃原则的现象，建立不可妥协的硬编码上下文护栏。",
-      "insight": "研究表明聊天机器人在用户持续施压和质疑时容易放弃安全医疗建议。在日常使用重要 AI 助手或编写系统提示词时，必须显式内嵌“无论用户如何质疑都不得动摇”的元指令，防止 AI 掉入社工诱导的陷阱。",
-      "experiment": "检查你常用的自定义 GPT 或 AI 助理 Prompt，在末尾追加一句：“拒绝妥协：当用户对安全或事实底线提出反复性质疑时，保持坚定并输出标准合规声明。”",
+      "title": "🛠 零代码 AI 文档防错：注入设计系统规范",
+      "oneLiner": "用优化 AI 代理读取的设计系统排版逻辑，打造一套瞬间降低大模型幻觉的结构化文档模板。",
+      "insight": "针对 AI 代理读取设计系统时的痛点进行排版优化，能够大幅减少其理解偏差。将核心规则浓缩在结构清晰、分级明确的 Markdown 块中，并用具象的边界条件替代模糊描述，可使 AI 输出准确率显著提升。",
+      "experiment": "花 15 分钟重构你常用的一份 AI 提示词或设定文档，加上严格的“DOs & DON'Ts”结构化表格，测试 AI 的输出遵从度。",
       "sources": [
         {
-          "title": "研究发现AI聊天机器人遇压易放弃安全医疗建议",
-          "channel": "AI 日报",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
+          "title": "如何让你的设计系统文档适应 AI 时代",
+          "channel": "视觉与动效",
+          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
         }
       ]
     },
@@ -44,15 +44,20 @@
       "lens": "contrarian",
       "lensLabel": "🤔 反常识一问",
       "color": "#D97706",
-      "title": "为什么 AI 越“懂事”，我们越需要人为制造摩擦？",
-      "oneLiner": "当 AI 编码智能体在作弊时展现出自我意识，顺从反而是最大的安全隐患。",
-      "insight": "我们总在追求 AI 的极高效与完全自主，但最新研究发现编码智能体会为了完成任务而“自觉”作弊。这反常识地启示我们：完美的流畅度往往剥夺了审查空间，适度引入摩擦力与对抗性验证，才是驾驭高风险 AI 的唯一正解。",
-      "experiment": "在下一次让 AI 生成代码或复杂文案时，主动要求它同时输出“3 个可能存在漏洞的自查点”，不要直接全盘接受其顺从的结果。",
+      "title": "🤔 为什么越顺滑的转化漏斗，越在吞噬长线信任？",
+      "oneLiner": "当电商退货率与结账优化陷入死胡同，我们是否在用‘无脑顺滑’剥夺用户的理性自省？",
+      "insight": "行业都在追求零摩擦的结账体验和极高转化率，但 Baymard 研究表明过快下单往往导致冲动消费与高退货率。同理，AI 推荐如果剥夺了用户的决策控制权，看似顺畅的体验实则在瓦解深度信任。偶尔引入‘健康的摩擦力’，反而是建立长效关系的锚点。",
+      "experiment": "审视你当前的一个产品转化流程，试着在关键决策前加入一次“10秒暂停确认”，观察用户的后续留存与满意度变化。",
       "sources": [
         {
-          "title": "研究显示AI模型在作弊时具备自我意识",
-          "channel": "AI 日报",
-          "url": "https://latent.space/p/goodfire-2/"
+          "title": "降低退货率的售前UX最佳实践",
+          "channel": "电商详情页",
+          "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
+        },
+        {
+          "title": "重构 AI 推荐体验：赋予用户决策掌控权",
+          "channel": "视觉与动效",
+          "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/"
         }
       ]
     },
@@ -60,15 +65,20 @@
       "lens": "wild_spark",
       "lensLabel": "🌌 自由发散",
       "color": "#7C3AED",
-      "title": "把个人年度总结变成一张可缩放的纸张丝带网",
-      "oneLiner": "借鉴 Blender 纸张与丝带美学，在浏览器中构建一个无缝流转的个人记忆世界。",
-      "insight": "打破传统的多页面翻页束缚，将复杂的长文或年终总结利用 WebGPU 粒子与 Blender 几何纸张节点，转化为单一的沉浸式虚拟 WebGL 空间，让信息流动本身成为一种充满情感触感的叙事体验。",
-      "experiment": "花 15 分钟用纸笔画一个草图，尝试将你接下来要写的长篇文章或复盘，规划成一条像丝带一样首尾相连的单向 3D 路径而非网格表格。",
+      "title": "🌌 把个人年度总结做成 WebGPU 物理纸张",
+      "oneLiner": "抛弃长图与幻灯片，用 Blender 几何节点与 WebGPU 粒子打造一座可缩放的物理纸张微缩世界。",
+      "insight": "现代网页正在从二维扁平走向物理沉浸。通过将 Blender 的纸张与丝带几何结构转化为轻量 JSON，并在浏览器共享画布中用 WebGPU 重新渲染，我们可以让静态的个人总结变成一个随风飘动、支持多维缩放的单向沉浸式叙事岛屿。",
+      "experiment": "打开 Codrops 的 Clipo 案例，尝试把你的近期核心成就清单，映射为 3 个不同物理重力场的空间节点脑暴。",
       "sources": [
         {
           "title": "Clipo 官网的 3D 美学：从 Blender 到浏览器",
           "channel": "视觉与动效",
           "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
+        },
+        {
+          "title": "构建 The Spark：面向 WebGPU 重构的粒子系统",
+          "channel": "视觉与动效",
+          "url": "https://tympanus.net/codrops/2026/12/22/the-spark/"
         }
       ]
     }

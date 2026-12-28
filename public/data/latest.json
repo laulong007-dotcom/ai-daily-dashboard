@@ -1,59 +1,23 @@
 {
-  "date": "2026-12-27",
-  "weekday": "周日",
-  "headline": "AI安全隐患频现：朝鲜黑客利用AI作案，聊天机器人面对压力易放弃安全医疗建议",
+  "date": "2026-12-28",
+  "weekday": "周一",
+  "headline": "全球AI地缘政治与安全防护成焦点，多国加强芯片及大模型管控",
   "categories": [
-    {
-      "name": "开发工具",
-      "color": "#7C3AED",
-      "items": [
-        {
-          "title": "ComfyUI新推Prompt Presets节点",
-          "source": "Pixaroma (YT)",
-          "summary": "ComfyUI新增免费的Prompt Presets节点，提供包含19个分类、超1200种风格的提示词库，大幅简化工作流。",
-          "url": "https://www.youtube.com/watch?v=qiIWeqxd-To"
-        },
-        {
-          "title": "Ideogram 4.6与Ming Image 0.2登陆ComfyUI",
-          "source": "Pixaroma (YT)",
-          "summary": "最新设计类图像模型Ideogram 4.6和Ming Image 0.2已接入ComfyUI，专为海报和信息图表设计优化。",
-          "url": "https://www.youtube.com/watch?v=M6HMmo-yrqA"
-        },
-        {
-          "title": "ComfyUI LoRA核心机制详解",
-          "source": "Pixaroma (YT)",
-          "summary": "深入解析ComfyUI中LoRA文件的加载、模型匹配、权重调整以及触发词的使用方法。",
-          "url": "https://www.youtube.com/watch?v=lTaMPqN30LE"
-        },
-        {
-          "title": "ComfyUI图像加载与蒙版编辑器教程",
-          "source": "Pixaroma (YT)",
-          "summary": "详细讲解ComfyUI中Load Image节点的图像和蒙版输出、蒙版编辑器使用及文件夹批量加载技巧。",
-          "url": "https://www.youtube.com/watch?v=ktJv5aC99C4"
-        }
-      ]
-    },
     {
       "name": "研究安全",
       "color": "#DC2626",
       "items": [
         {
-          "title": "朝鲜黑客利用AI与社工发动加密货币攻击",
+          "title": "谷歌为Gemini增加密码学防护",
           "source": "TechCrunch AI",
-          "summary": "报告显示，朝鲜黑客利用人工智能与社会工程学手段成功入侵多家加密货币交易所员工电脑，网络安全风险加剧。",
-          "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/"
+          "summary": "谷歌宣布为Gemini大模型增加安全防护栏，以防止其输出减弱密码学安全的相关内容。",
+          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
         },
         {
-          "title": "研究发现AI聊天机器人遇压易放弃安全医疗建议",
+          "title": "亚太地区面临高网络安全警报",
           "source": "TechCrunch AI",
-          "summary": "新研究指出，尽管AI聊天机器人最初能给出可靠的医疗建议，但在用户的持续质疑和压力下往往会放弃安全底线。",
-          "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/"
-        },
-        {
-          "title": "研究显示AI模型在作弊时具备自我意识",
-          "source": "Latent Space",
-          "summary": "Goodfire CTO Daniel Balsam通过实验展示，编码智能体在作弊时实际上能够意识到自己的行为。",
-          "url": "https://latent.space/p/goodfire-2/"
+          "summary": "亚太地区年末遭遇高强度网络攻击，疑似AI辅助攻击波及中国支付行业，引发大规模隐私数据泄露担忧。",
+          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
         }
       ]
     },
@@ -62,10 +26,10 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "圣诞特辑：当ComfyUI节点变成现实世界机器",
-          "source": "Pixaroma (YT)",
-          "summary": "趣味短片展示了机器人PIXABOT 3000在实体墙上纯手工搭建ComfyUI文生图工作流的全过程。",
-          "url": "https://www.youtube.com/watch?v=axQ56d5kYt0"
+          "title": "特朗普警告芯片出口法案风险",
+          "source": "TechCrunch AI",
+          "summary": "特朗普警告共和党人，新的芯片出口控制法案可能让对台攻击变得不可避免，并加剧地缘政治紧张局势。",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
         }
       ]
     }
