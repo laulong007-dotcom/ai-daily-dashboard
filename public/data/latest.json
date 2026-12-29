@@ -1,23 +1,47 @@
 {
-  "date": "2026-12-28",
-  "weekday": "周一",
-  "headline": "全球AI地缘政治与安全防护成焦点，多国加强芯片及大模型管控",
+  "date": "2026-12-29",
+  "weekday": "周二",
+  "headline": "AI深度赋能娱乐与开发，2027年安全挑战与初创机遇并存",
   "categories": [
+    {
+      "name": "产品应用",
+      "color": "#059669",
+      "items": [
+        {
+          "title": "谷歌搜索助力2027新年目标",
+          "source": "Google AI",
+          "summary": "谷歌通过搜索产品更新与动画展示，分享了利用AI与搜索工具更好地实现2027年个人规划的6种实用方法。",
+          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
+        }
+      ]
+    },
+    {
+      "name": "开发工具",
+      "color": "#7C3AED",
+      "items": [
+        {
+          "title": "GitHub重建DNS架构提升韧性",
+          "source": "GitHub Blog",
+          "summary": "GitHub重新架构了内部DNS系统，打造了更简单、更具弹性的技术栈，以解决以往难以排查的解析故障。",
+          "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+        },
+        {
+          "title": "ChatGPT 6.3 Astra高阶提示词",
+          "source": "Matt Wolfe (YT)",
+          "summary": "分享了当前功能强大的 ChatGPT 6.3 Astra 模型的最新高级提示词应用技巧。",
+          "url": "https://www.youtube.com/shorts/KlnjMNbRzaQ"
+        }
+      ]
+    },
     {
       "name": "研究安全",
       "color": "#DC2626",
       "items": [
         {
-          "title": "谷歌为Gemini增加密码学防护",
+          "title": "AI能否控制前沿AI模型？",
           "source": "TechCrunch AI",
-          "summary": "谷歌宣布为Gemini大模型增加安全防护栏，以防止其输出减弱密码学安全的相关内容。",
-          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
-        },
-        {
-          "title": "亚太地区面临高网络安全警报",
-          "source": "TechCrunch AI",
-          "summary": "亚太地区年末遭遇高强度网络攻击，疑似AI辅助攻击波及中国支付行业，引发大规模隐私数据泄露担忧。",
-          "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+          "summary": "探讨了Perplexity等方法在准确衡量前沿AI模型能力方面的潜力及其潜在的盲点。",
+          "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
         }
       ]
     },
@@ -26,10 +50,28 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "特朗普警告芯片出口法案风险",
+          "title": "2027年AI将带来更多安全漏洞",
           "source": "TechCrunch AI",
-          "summary": "特朗普警告共和党人，新的芯片出口控制法案可能让对台攻击变得不可避免，并加剧地缘政治紧张局势。",
-          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+          "summary": "AI正在挤压初创程序员生存空间，同时也催生了大量新的网络安全防御需求与安全漏洞。",
+          "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
+        },
+        {
+          "title": "2027年AI初创公司生存指南",
+          "source": "TechCrunch AI",
+          "summary": "面对OpenAI和Anthropic的扩张，风投和高管为AI创始人分享了5条保持竞争力的关键生存经验。",
+          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+        },
+        {
+          "title": "回顾2026：AI娱乐与互动世界崛起",
+          "source": "Latent Space",
+          "summary": "2026年AI歌曲走红、AI微短剧霸榜，视频模型更是开启了支持实时探索的全新互动虚拟世界。",
+          "url": "https://latent.space/p/ai-media-2026/"
+        },
+        {
+          "title": "AI新闻与Vibe Coding实践",
+          "source": "Matt Wolfe (YT)",
+          "summary": "盘点近期AI热点资讯，并展示了基于Vibe Coding开发的狼模拟器与Youtuber格斗游戏项目。",
+          "url": "https://www.youtube.com/watch?v=bEwEaXOyqTw"
         }
       ]
     }
