@@ -1,35 +1,23 @@
 {
-  "date": "2026-12-29",
-  "weekday": "周二",
-  "headline": "AI深度赋能娱乐与开发，2027年安全挑战与初创机遇并存",
+  "date": "2026-12-30",
+  "weekday": "周三",
+  "headline": "AI行业持续演进：谷歌盘点年度创新，小鹏预言人形机器人利润超汽车",
   "categories": [
     {
-      "name": "产品应用",
-      "color": "#059669",
+      "name": "模型发布",
+      "color": "#2563EB",
       "items": [
         {
-          "title": "谷歌搜索助力2027新年目标",
+          "title": "谷歌发布12月最新AI动态",
           "source": "Google AI",
-          "summary": "谷歌通过搜索产品更新与动画展示，分享了利用AI与搜索工具更好地实现2027年个人规划的6种实用方法。",
-          "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/"
-        }
-      ]
-    },
-    {
-      "name": "开发工具",
-      "color": "#7C3AED",
-      "items": [
-        {
-          "title": "GitHub重建DNS架构提升韧性",
-          "source": "GitHub Blog",
-          "summary": "GitHub重新架构了内部DNS系统，打造了更简单、更具弹性的技术栈，以解决以往难以排查的解析故障。",
-          "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/"
+          "summary": "谷歌公布了12月最新AI进展，涵盖Gemini Titanium、Nano Banana 3及Lyria 4等前沿与创意模型。",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
         },
         {
-          "title": "ChatGPT 6.3 Astra高阶提示词",
-          "source": "Matt Wolfe (YT)",
-          "summary": "分享了当前功能强大的 ChatGPT 6.3 Astra 模型的最新高级提示词应用技巧。",
-          "url": "https://www.youtube.com/shorts/KlnjMNbRzaQ"
+          "title": "谷歌盘点2026年60大重磅发布",
+          "source": "Google AI",
+          "summary": "谷歌回顾了2026年在产品、硬件和AI领域的60项重大发布与创新成果。",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
         }
       ]
     },
@@ -38,10 +26,10 @@
       "color": "#DC2626",
       "items": [
         {
-          "title": "AI能否控制前沿AI模型？",
-          "source": "TechCrunch AI",
-          "summary": "探讨了Perplexity等方法在准确衡量前沿AI模型能力方面的潜力及其潜在的盲点。",
-          "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
+          "title": "Niels Provos谈AI代理安全",
+          "source": "GitHub Blog",
+          "summary": "bcrypt联合创造者Niels Provos探讨了密码学代码编写、蜜罐技术以及如何确保AI代理的安全性。",
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
         }
       ]
     },
@@ -50,28 +38,34 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "2027年AI将带来更多安全漏洞",
+          "title": "小鹏CEO：人形机器人利润将超汽车",
           "source": "TechCrunch AI",
-          "summary": "AI正在挤压初创程序员生存空间，同时也催生了大量新的网络安全防御需求与安全漏洞。",
-          "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
+          "summary": "小鹏汽车创始人何小鹏表示，预计公司的人形机器人业务将在三到四年内实现利润超越汽车业务。",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-profitable-than-its-cars/"
         },
         {
-          "title": "2027年AI初创公司生存指南",
+          "title": "Meta高层私下AI观点曝光",
           "source": "TechCrunch AI",
-          "summary": "面对OpenAI和Anthropic的扩张，风投和高管为AI创始人分享了5条保持竞争力的关键生存经验。",
-          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+          "summary": "尽管Meta公开对外宣传AI发展一片大好，但其首席AI官在私下对其前景描绘了完全不同的图景。",
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
         },
         {
-          "title": "回顾2026：AI娱乐与互动世界崛起",
+          "title": "英伟达AI帝国：盘点顶级初创投资",
+          "source": "TechCrunch AI",
+          "summary": "英伟达利用其雄厚资金，在过去几年中投资了超过100家AI初创公司，涵盖AI实验室与机器人领域。",
+          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
+        },
+        {
+          "title": "2027年AI展望：使用变便宜构建变贵",
+          "source": "TechCrunch AI",
+          "summary": "业内预测2027年AI智能成本将下降，但基础设施构建成本将上升，行业格局将面临重塑。",
+          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+        },
+        {
+          "title": "开发者对Anthropic情绪低谷",
           "source": "Latent Space",
-          "summary": "2026年AI歌曲走红、AI微短剧霸榜，视频模型更是开启了支持实时探索的全新互动虚拟世界。",
-          "url": "https://latent.space/p/ai-media-2026/"
-        },
-        {
-          "title": "AI新闻与Vibe Coding实践",
-          "source": "Matt Wolfe (YT)",
-          "summary": "盘点近期AI热点资讯，并展示了基于Vibe Coding开发的狼模拟器与Youtuber格斗游戏项目。",
-          "url": "https://www.youtube.com/watch?v=bEwEaXOyqTw"
+          "summary": "随着市值突破2万亿美元，开发者对Anthropic的情绪降至历史新低，引发社区广泛讨论。",
+          "url": "https://latent.space/p/ainews-declaude/"
         }
       ]
     }

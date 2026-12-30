@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-28",
-  "weekday": "周一",
-  "intro": "将大模型密码防护的安全硬约束、电商防流失的 UX 进度感知、以及 WebGPU 粒子叙事交织，重构人机协作的边界。",
+  "date": "2026-12-30",
+  "weekday": "周三",
+  "intro": "从AI基础设施的高昂构筑成本到电商退货率的UX前置防御，当技术变得便宜而边界收窄，我们更需要在关键节点建立物理蜜罐与预期对齐。",
   "sparks": [
     {
       "lens": "cross_pollination",
       "lensLabel": "⚡ 跨界碰撞",
       "color": "#2563EB",
-      "title": "⚡ 用电商步骤条，锁死 AI 安全防护栏",
-      "oneLiner": "把电商结账的‘进度指示器’借用到 AI 密码防护管线，让黑盒大模型在敏感操作时分步显形。",
-      "insight": "谷歌 Gemini 正在增加密码学安全防护栏，但用户常因缺乏感知而打破边界。我们可以借鉴电商结账页面通过‘步骤条’维持用户方向感的设计，将 AI 敏感任务拆解为多步确认进度，用显式的视觉节奏让用户感知到安全红线。",
-      "experiment": "在你的 AI 提示词工作流中增加一步“安全状态校验”，并要求输出时带上类似电商的进度阶段标识（如 1/3：密码学合规检查）。",
+      "title": "用网购防退货尺码指南，给AI智能体套上防御蜜罐",
+      "oneLiner": "把电商减少冲动退货的售前交互逻辑，移植到AI代理的边界安全中，用前置阻尼对抗黑盒失控。",
+      "insight": "AI代理开发往往忽视了‘用户预期管理’，如同电商买家因信息模糊冲动下单导致高退货率。将电商售前尺码与明晰的局限说明引入AI多步代理中，提前暴露风险边界，能大幅降低AI在复杂任务中的幻觉与越权率。",
+      "experiment": "挑选一个你常让AI代理自动执行的复杂任务，为其编写一段“不可做事项尺码表”，强制它在行动前输出风险自测。",
       "sources": [
         {
-          "title": "谷歌为Gemini增加密码学防护",
+          "title": "Niels Provos谈AI代理安全",
           "channel": "AI 日报",
-          "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
         },
         {
-          "title": "电商进度指示器的最佳设计实践",
+          "title": "降低退货率的售前UX最佳实践",
           "channel": "电商详情页",
-          "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+          "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
         }
       ]
     },
@@ -28,15 +28,15 @@
       "lens": "ready_to_use",
       "lensLabel": "🛠 拿来即用",
       "color": "#059669",
-      "title": "🛠 零代码 AI 文档防错：注入设计系统规范",
-      "oneLiner": "用优化 AI 代理读取的设计系统排版逻辑，打造一套瞬间降低大模型幻觉的结构化文档模板。",
-      "insight": "针对 AI 代理读取设计系统时的痛点进行排版优化，能够大幅减少其理解偏差。将核心规则浓缩在结构清晰、分级明确的 Markdown 块中，并用具象的边界条件替代模糊描述，可使 AI 输出准确率显著提升。",
-      "experiment": "花 15 分钟重构你常用的一份 AI 提示词或设定文档，加上严格的“DOs & DON'Ts”结构化表格，测试 AI 的输出遵从度。",
+      "title": "15分钟转化漏斗盲区自查法：修复体验漏水点",
+      "oneLiner": "用标杆级结账页面蓝图对照核心流程，找出并堵住那些正在悄悄吞噬业务转化率的隐藏UX鸿沟。",
+      "insight": "优质的UX不单凭直觉，而是通过步骤条与即时反馈消除用户的焦虑感。利用大型零售商的基准测试框架，对你的落地页或管理后台进行逆向审计，能精准定位并移除导致用户中途流失的摩擦阻力。",
+      "experiment": "打开你最近经手的一个表单或后台页面，用手机模拟真实用户完整走一遍，记录下第一个让你感到不确定或需要思考的瞬间并修正。",
       "sources": [
         {
-          "title": "如何让你的设计系统文档适应 AI 时代",
-          "channel": "视觉与动效",
-          "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/"
+          "title": "大型零售商用户体验基准测试",
+          "channel": "电商详情页",
+          "url": "https://baymard.com/lp/mass-merchant-benchmark-report"
         }
       ]
     },
@@ -44,20 +44,20 @@
       "lens": "contrarian",
       "lensLabel": "🤔 反常识一问",
       "color": "#D97706",
-      "title": "🤔 为什么越顺滑的转化漏斗，越在吞噬长线信任？",
-      "oneLiner": "当电商退货率与结账优化陷入死胡同，我们是否在用‘无脑顺滑’剥夺用户的理性自省？",
-      "insight": "行业都在追求零摩擦的结账体验和极高转化率，但 Baymard 研究表明过快下单往往导致冲动消费与高退货率。同理，AI 推荐如果剥夺了用户的决策控制权，看似顺畅的体验实则在瓦解深度信任。偶尔引入‘健康的摩擦力’，反而是建立长效关系的锚点。",
-      "experiment": "审视你当前的一个产品转化流程，试着在关键决策前加入一次“10秒暂停确认”，观察用户的后续留存与满意度变化。",
+      "title": "AI使用成本越便宜，基础设施构建为什么反而越贵？",
+      "oneLiner": "当大众沉迷于AI调用价格战的红利时，底层算力与信任孤岛的筑墙成本正在走向另一个极端。",
+      "insight": "行业普遍狂热于模型降价与应用普及，但高层私下对AI前景的保守态度与初创巨额投资揭示了真相：AI正在成为新的“廉价石油”，而开采和净化石油的重型基础设施和安全蜜罐成本才刚刚开闸，这会重塑大厂垄断格局。",
+      "experiment": "盘点你团队当前的AI预算结构，计算一下是将资金全部砸在‘API调用量’上，还是预留了至少30%用于构建防线与私有数据安全。",
       "sources": [
         {
-          "title": "降低退货率的售前UX最佳实践",
-          "channel": "电商详情页",
-          "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
+          "title": "2027年AI展望：使用变便宜构建变贵",
+          "channel": "AI 日报",
+          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
         },
         {
-          "title": "重构 AI 推荐体验：赋予用户决策掌控权",
-          "channel": "视觉与动效",
-          "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/"
+          "title": "Meta高层私下AI观点曝光",
+          "channel": "AI 日报",
+          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
         }
       ]
     },
@@ -65,20 +65,15 @@
       "lens": "wild_spark",
       "lensLabel": "🌌 自由发散",
       "color": "#7C3AED",
-      "title": "🌌 把个人年度总结做成 WebGPU 物理纸张",
-      "oneLiner": "抛弃长图与幻灯片，用 Blender 几何节点与 WebGPU 粒子打造一座可缩放的物理纸张微缩世界。",
-      "insight": "现代网页正在从二维扁平走向物理沉浸。通过将 Blender 的纸张与丝带几何结构转化为轻量 JSON，并在浏览器共享画布中用 WebGPU 重新渲染，我们可以让静态的个人总结变成一个随风飘动、支持多维缩放的单向沉浸式叙事岛屿。",
-      "experiment": "打开 Codrops 的 Clipo 案例，尝试把你的近期核心成就清单，映射为 3 个不同物理重力场的空间节点脑暴。",
+      "title": "如果人形机器人全面取代汽车，城市的物理边界会如何坍塌？",
+      "oneLiner": "当人形机器人的利润率预测超越汽车产业，未来的城市动线将从‘为人造车’演变为‘为机器腾路’。",
+      "insight": "当重资产造车逻辑开始向高频迭代的人形机器人让渡资本焦点，物理世界的空间叙事也将彻底改写。停车场、高速公路、甚至是建筑层高，都将因机器人无疲劳、高密度的协作物理特性而面临重新规划的暴风眼。",
+      "experiment": "闭上眼花5分钟想象：如果明天的办公大楼里不再有电梯和走廊（因为机器人全部通过外墙攀爬传送），你的个人工位会搬到哪里？",
       "sources": [
         {
-          "title": "Clipo 官网的 3D 美学：从 Blender 到浏览器",
-          "channel": "视觉与动效",
-          "url": "https://tympanus.net/codrops/2026/12/23/clipo/"
-        },
-        {
-          "title": "构建 The Spark：面向 WebGPU 重构的粒子系统",
-          "channel": "视觉与动效",
-          "url": "https://tympanus.net/codrops/2026/12/22/the-spark/"
+          "title": "小鹏CEO：人形机器人利润将超汽车",
+          "channel": "AI 日报",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-profitable-than-its-cars/"
         }
       ]
     }

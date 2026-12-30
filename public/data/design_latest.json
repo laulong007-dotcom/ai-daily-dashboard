@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-29",
-  "weekday": "周二",
-  "headline": "探索数字视觉美学、WebGL 创意实验与前沿交互动效的演化趋势",
+  "date": "2026-12-30",
+  "weekday": "周三",
+  "headline": "融合数字视觉美学与微交互动效，探索前端创意呈现与无障碍设计的最佳实践",
   "categories": [
     {
-      "name": "创意前沿",
-      "color": "#059669",
+      "name": "视觉美学",
+      "color": "#EC4899",
       "items": [
         {
-          "title": "解码 FFmpeg 的传奇历程与幕后开发者社群",
-          "source": "Codrops",
-          "summary": "深入探讨由 Fabrice Bellard 于 2000 年发起的项目如何成为数字媒体的基石，以及背后的社区力量。",
-          "url": "https://tympanus.net/codrops/2026/12/28/ffmpeg-history/"
+          "title": "人工与自动化无障碍测试的边界与融合",
+          "source": "Smashing Magazine",
+          "summary": "探讨无障碍测试在实际应用中的盲区，结合手动与自动化测试能更全面地发现并解决交互体验中的可访问性问题。",
+          "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/"
         }
       ]
     }

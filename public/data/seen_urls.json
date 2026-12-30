@@ -1,6 +1,6 @@
 {
   "retentionDays": 7,
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "channels": {
     "ai": {
       "https://openai.com/index/animating-worlds": "2026-12-24",
@@ -67,7 +67,18 @@
       "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/": "2026-12-29",
       "https://latent.space/p/ai-media-2026/": "2026-12-29",
       "https://www.youtube.com/watch?v=bEwEaXOyqTw": "2026-12-29",
-      "https://www.youtube.com/shorts/KlnjMNbRzaQ": "2026-12-29"
+      "https://www.youtube.com/shorts/KlnjMNbRzaQ": "2026-12-29",
+      "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/": "2026-12-30",
+      "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/": "2026-12-30",
+      "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/": "2026-12-30",
+      "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": "2026-12-30",
+      "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/": "2026-12-30",
+      "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/": "2026-12-30",
+      "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/": "2026-12-30",
+      "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": "2026-12-30",
+      "https://latent.space/p/dailygram/": "2026-12-30",
+      "https://latent.space/p/ainews-declaude/": "2026-12-30",
+      "https://www.youtube.com/shorts/JvNhxEwfWo4": "2026-12-30"
     },
     "pdp": {
       "https://baymard.com/lp/checkout-ux-playbook": "2026-12-24",
@@ -104,7 +115,8 @@
       "https://css-tricks.com/css-random-cache/": "2026-12-24",
       "https://css-tricks.com/styling-audio-video-css/": "2026-12-24",
       "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/": "2026-12-24",
-      "https://tympanus.net/codrops/2026/12/28/ffmpeg-history/": "2026-12-29"
+      "https://tympanus.net/codrops/2026/12/28/ffmpeg-history/": "2026-12-29",
+      "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/": "2026-12-30"
     }
   }
 }
