@@ -1,6 +1,6 @@
 {
   "retentionDays": 7,
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "channels": {
     "ai": {
       "https://openai.com/index/animating-worlds": "2026-12-24",
@@ -78,7 +78,13 @@
       "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": "2026-12-30",
       "https://latent.space/p/dailygram/": "2026-12-30",
       "https://latent.space/p/ainews-declaude/": "2026-12-30",
-      "https://www.youtube.com/shorts/JvNhxEwfWo4": "2026-12-30"
+      "https://www.youtube.com/shorts/JvNhxEwfWo4": "2026-12-30",
+      "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/": "2026-12-31",
+      "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/": "2026-12-31",
+      "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/": "2026-12-31",
+      "https://latent.space/p/ainews-gemini-4-breach/": "2026-12-31",
+      "https://www.youtube.com/watch?v=gUOe-SmydV8": "2026-12-31",
+      "https://www.youtube.com/shorts/5Tkm88jI2ZY": "2026-12-31"
     },
     "pdp": {
       "https://baymard.com/lp/checkout-ux-playbook": "2026-12-24",
@@ -116,7 +122,9 @@
       "https://css-tricks.com/styling-audio-video-css/": "2026-12-24",
       "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/": "2026-12-24",
       "https://tympanus.net/codrops/2026/12/28/ffmpeg-history/": "2026-12-29",
-      "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/": "2026-12-30"
+      "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/": "2026-12-30",
+      "https://tympanus.net/codrops/2026/12/30/new-on-the-creative-web-3/": "2026-12-31",
+      "https://tympanus.net/codrops/2026/12/30/tonami-komuro-portfolio/": "2026-12-31"
     }
   }
 }

@@ -1,17 +1,29 @@
 {
-  "date": "2026-12-30",
-  "weekday": "周三",
-  "headline": "融合数字视觉美学与微交互动效，探索前端创意呈现与无障碍设计的最佳实践",
+  "date": "2026-12-31",
+  "weekday": "周四",
+  "headline": "探索网页端 Blender 3D 渲染、代码定格动画与沉浸式空间作品集的新前沿",
   "categories": [
     {
-      "name": "视觉美学",
-      "color": "#EC4899",
+      "name": "交互动效",
+      "color": "#7C3AED",
       "items": [
         {
-          "title": "人工与自动化无障碍测试的边界与融合",
-          "source": "Smashing Magazine",
-          "summary": "探讨无障碍测试在实际应用中的盲区，结合手动与自动化测试能更全面地发现并解决交互体验中的可访问性问题。",
-          "url": "https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/"
+          "title": "穿墙而入的沉浸式数字作品集",
+          "source": "Codrops",
+          "summary": "Tonami Komuro 的创意作品集打破常规，通过逐面开启墙壁的交互方式带领用户进入梦幻般的札幌时空房间。",
+          "url": "https://tympanus.net/codrops/2026/12/30/tonami-komuro-portfolio/"
+        }
+      ]
+    },
+    {
+      "name": "创意前沿",
+      "color": "#059669",
+      "items": [
+        {
+          "title": "Blender 上云与代码定格动画",
+          "source": "Codrops",
+          "summary": "精选网页创意实验，展示了将 Blender 模型引入 Web 端以及纯代码实现的泥塑定格动画，极具视觉冲击力。",
+          "url": "https://tympanus.net/codrops/2026/12/30/new-on-the-creative-web-3/"
         }
       ]
     }

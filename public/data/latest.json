@@ -1,35 +1,41 @@
 {
-  "date": "2026-12-30",
-  "weekday": "周三",
-  "headline": "AI行业持续演进：谷歌盘点年度创新，小鹏预言人形机器人利润超汽车",
+  "date": "2026-12-31",
+  "weekday": "周四",
+  "headline": "AI Agent深入医疗与编程自动化，多模态语音交互迎来新体验",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "谷歌发布12月最新AI动态",
-          "source": "Google AI",
-          "summary": "谷歌公布了12月最新AI进展，涵盖Gemini Titanium、Nano Banana 3及Lyria 4等前沿与创意模型。",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
-        },
-        {
-          "title": "谷歌盘点2026年60大重磅发布",
-          "source": "Google AI",
-          "summary": "谷歌回顾了2026年在产品、硬件和AI领域的60项重大发布与创新成果。",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+          "title": "GPT-Live 1.2全新语音模型",
+          "source": "Matt Wolfe (YT)",
+          "summary": "OpenAI推出GPT-Live 1.2，支持视觉交互、嘈杂环境识别及思考缓冲时间，显著提升语言学习等场景的实时语音体验。",
+          "url": "https://www.youtube.com/shorts/5Tkm88jI2ZY"
         }
       ]
     },
     {
-      "name": "研究安全",
-      "color": "#DC2626",
+      "name": "产品应用",
+      "color": "#059669",
       "items": [
         {
-          "title": "Niels Provos谈AI代理安全",
+          "title": "Google Docs关闭AI弹窗教程",
+          "source": "TechCrunch AI",
+          "summary": "TechCrunch发布指南，教你如何关闭Google Docs中烦人的“使用Gemini写作”等AI自动弹窗提示。",
+          "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+        }
+      ]
+    },
+    {
+      "name": "开发工具",
+      "color": "#7C3AED",
+      "items": [
+        {
+          "title": "GitHub盘点2026编程Agent",
           "source": "GitHub Blog",
-          "summary": "bcrypt联合创造者Niels Provos探讨了密码学代码编写、蜜罐技术以及如何确保AI代理的安全性。",
-          "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/"
+          "summary": "GitHub回顾了2026年最受欢迎的博客，聚焦于开发者如何利用AI Agent和自动化工具处理日常繁杂的Git工作。",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
         }
       ]
     },
@@ -38,34 +44,22 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "小鹏CEO：人形机器人利润将超汽车",
-          "source": "TechCrunch AI",
-          "summary": "小鹏汽车创始人何小鹏表示，预计公司的人形机器人业务将在三到四年内实现利润超越汽车业务。",
-          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-profitable-than-its-cars/"
-        },
-        {
-          "title": "Meta高层私下AI观点曝光",
-          "source": "TechCrunch AI",
-          "summary": "尽管Meta公开对外宣传AI发展一片大好，但其首席AI官在私下对其前景描绘了完全不同的图景。",
-          "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
-        },
-        {
-          "title": "英伟达AI帝国：盘点顶级初创投资",
-          "source": "TechCrunch AI",
-          "summary": "英伟达利用其雄厚资金，在过去几年中投资了超过100家AI初创公司，涵盖AI实验室与机器人领域。",
-          "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
-        },
-        {
-          "title": "2027年AI展望：使用变便宜构建变贵",
-          "source": "TechCrunch AI",
-          "summary": "业内预测2027年AI智能成本将下降，但基础设施构建成本将上升，行业格局将面临重塑。",
-          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
-        },
-        {
-          "title": "开发者对Anthropic情绪低谷",
+          "title": "AI Agent正重塑医疗行业",
           "source": "Latent Space",
-          "summary": "随着市值突破2万亿美元，开发者对Anthropic的情绪降至历史新低，引发社区广泛讨论。",
-          "url": "https://latent.space/p/ainews-declaude/"
+          "summary": "探讨AI Agent如何接管医疗账单、大型基金收购医院作测试床，以及保险公司如何利用对抗性Agent进行反击。",
+          "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/"
+        },
+        {
+          "title": "AI Engineer Europe 2027前瞻",
+          "source": "Latent Space",
+          "summary": "Latent Space盘点AI Engineer Europe大会，展望2027年AI工程领域的核心发展趋势与技术方向。",
+          "url": "https://latent.space/p/ainews-gemini-4-breach/"
+        },
+        {
+          "title": "利用聊天构建Vibe编码游戏",
+          "source": "Matt Wolfe (YT)",
+          "summary": "探讨如何通过简单的对话聊天交互，快速构建和开发Vibe编码游戏的最新趋势。",
+          "url": "https://www.youtube.com/watch?v=gUOe-SmydV8"
         }
       ]
     }
