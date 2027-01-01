@@ -1,7 +1,88 @@
 {
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "maxDays": 14,
   "entries": [
+    {
+      "date": "2027-01-01",
+      "weekday": "周五",
+      "intro": "将电商详情页的“尺码指引防错逻辑”与 AI 大模型的“多模态推理能力”进行深度对撞，探索如何为数字交互筑起防错护栏。",
+      "sparks": [
+        {
+          "lens": "cross_pollination",
+          "lensLabel": "⚡ 跨界碰撞",
+          "color": "#2563EB",
+          "title": "用电商防退货视觉指南，为 AI 代理织一张预期锚点网",
+          "oneLiner": "把电商详情页的尺码和配送视觉指引，搬到复杂 AI 代理的输出管线中，能显著降低幻觉导致的认知“退货率”。",
+          "insight": "电商通过高转化售前图文和尺码指引来减少冲动购买后的退货，而大模型（如 Grok 5 或 Qwen 3.5）同样面临高频“认知退货”——即用户因输出不符预期而反复重试。将电商中显性、前置的确认卡片和视觉指引嵌入 AI 生成链，让复杂推理在每一步都亮出边界条件，能有效锁死失控概率。",
+          "experiment": "在你的 AI 提示词管线或工作流中，模仿电商退货指引，强制在输出结果前插入 3 条核心约束与边界假设确认卡。",
+          "sources": [
+            {
+              "title": "高转化售前视觉与图文指南",
+              "channel": "电商详情页",
+              "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
+            },
+            {
+              "title": "Grok 5 登顶前沿榜单",
+              "channel": "AI 日报",
+              "url": "https://latent.space/p/ainews-grok-5/"
+            }
+          ]
+        },
+        {
+          "lens": "ready_to_use",
+          "lensLabel": "🛠 拿来即用",
+          "color": "#059669",
+          "title": "15分钟 AI 推荐体验“五问诊断法”",
+          "oneLiner": "用可掌控的 AI 推荐设计框架，一键查杀你当前产品的“黑盒推荐”信任危机。",
+          "insight": "当下的 AI 推荐和智能体越发聪明，但往往剥夺了用户的控制权。通过 Smashing Magazine 提出的 5 问诊断法，你可以检查自己的功能设计是否向用户提供了足够的“证据、假设和控制权”，从而把冷冰冰的自动化输出变成用户能够自主掌控的得力工具。",
+          "experiment": "打开你目前参与的产品或任意 AI 工具，用“是否有明确假设、是否允许用户一键重设权重”这两点进行 15 分钟闭眼盲测。",
+          "sources": [
+            {
+              "title": "赋能用户：如何设计可掌控的 AI 推荐体验",
+              "channel": "视觉与动效",
+              "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/"
+            }
+          ]
+        },
+        {
+          "lens": "contrarian",
+          "lensLabel": "🤔 反常识一问",
+          "color": "#D97706",
+          "title": "为什么“氛围编程”越丝滑，无障碍访问负债就越深？",
+          "oneLiner": "当 AI 把写代码的摩擦力降为零，我们正在用看不见的残障缺陷，换取写代码的极速快感。",
+          "insight": "行业都在追求“氛围编程”和几倍的提速，却忽略了 AI 在自主生成或自动填充时，往往会系统性地丢掉人类开发者在长年累月中建立的无障碍（a11y）防御意识。速度越快，隐藏在底层的无障碍债务就积累得越深，最终让技术反噬了产品的包容性。",
+          "experiment": "今天尝试用 AI 生成一段前端代码后，立刻用屏幕阅读器或无障碍检查插件进行一次盲测，找出被 AI 默默抹掉的语义化标签。",
+          "sources": [
+            {
+              "title": "“氛围编程”背后的无障碍访问负债",
+              "channel": "视觉与动效",
+              "url": "https://smashingmagazine.com/2026/12/the-accessibility-debt-of-vibe-coding/"
+            }
+          ]
+        },
+        {
+          "lens": "wild_spark",
+          "lensLabel": "🌌 自由发散",
+          "color": "#7C3AED",
+          "title": "让盲盒数学概念，在 WebGPU 粒子海洋中自主生长",
+          "oneLiner": "结合 AI 正在自主构思的奇异数学概念与 WebGPU 粒子系统，做一场谁也看不懂但极其震撼的网页视觉短片。",
+          "insight": "当人工智能开始自主构思连数学专家都感到陌生的奇异新概念时，人类的感官其实很难直接理解这些抽象逻辑。但如果把这些非人类的数学公式直接灌入基于 WebGPU 和 TSL 的实时粒子系统中，就能把冷冰冰的学术突破，具象化为一场在浏览器中永不重复的有机生命体光影风暴。",
+          "experiment": "找一个你完全不懂的高阶数学名词，用 AI 生成其函数公式，并在网页动效工具里尝试将其转化为一组散开又聚合的粒子轨迹。",
+          "sources": [
+            {
+              "title": "AI 创造全新数学认知",
+              "channel": "AI 日报",
+              "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+            },
+            {
+              "title": "基于 WebGPU 的火花：可组合粒子系统重构",
+              "channel": "视觉与动效",
+              "url": "https://tympanus.net/codrops/2026/12/22/the-spark/"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "weekday": "周四",

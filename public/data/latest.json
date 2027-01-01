@@ -1,17 +1,23 @@
 {
-  "date": "2026-12-31",
-  "weekday": "周四",
-  "headline": "AI Agent深入医疗与编程自动化，多模态语音交互迎来新体验",
+  "date": "2027-01-01",
+  "weekday": "周五",
+  "headline": "多模态与Agent技术持续突破，大模型向金融及跨领域深度应用演进",
   "categories": [
     {
       "name": "模型发布",
       "color": "#2563EB",
       "items": [
         {
-          "title": "GPT-Live 1.2全新语音模型",
-          "source": "Matt Wolfe (YT)",
-          "summary": "OpenAI推出GPT-Live 1.2，支持视觉交互、嘈杂环境识别及思考缓冲时间，显著提升语言学习等场景的实时语音体验。",
-          "url": "https://www.youtube.com/shorts/5Tkm88jI2ZY"
+          "title": "Grok 5 登顶前沿榜单",
+          "source": "Latent Space",
+          "summary": "Grok 5 在 FrontierRSI 上表现优异，在知识工作和AI研究领域位居第一，重回行业最前沿。",
+          "url": "https://latent.space/p/ainews-grok-5/"
+        },
+        {
+          "title": "阿里发布 Qwen 3.5",
+          "source": "Latent Space",
+          "summary": "阿里巴巴推出 Qwen Image 3.5 图像模型与 Qwen Audio 4 语音合成模型，性能跻身全球前列。",
+          "url": "https://latent.space/p/ainews-grok-5/"
         }
       ]
     },
@@ -20,10 +26,16 @@
       "color": "#059669",
       "items": [
         {
-          "title": "Google Docs关闭AI弹窗教程",
-          "source": "TechCrunch AI",
-          "summary": "TechCrunch发布指南，教你如何关闭Google Docs中烦人的“使用Gemini写作”等AI自动弹窗提示。",
-          "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/"
+          "title": "ChatGPT 金融版升级",
+          "source": "OpenAI Blog",
+          "summary": "面向金融服务的 ChatGPT 引入 GPT-6.3 Astra，大幅增强金融推理、搜索能力及公司筛查工具。",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates"
+        },
+        {
+          "title": "OpenAI 动画创作预览",
+          "source": "OpenAI Blog",
+          "summary": "展示了艺术家如何利用AI创建和精细化编辑全可编辑动画的深度预览功能。",
+          "url": "https://openai.com/index/animating-worlds"
         }
       ]
     },
@@ -32,10 +44,34 @@
       "color": "#7C3AED",
       "items": [
         {
-          "title": "GitHub盘点2026编程Agent",
+          "title": "LFM3 模型提速高达4.5倍",
+          "source": "Hugging Face",
+          "summary": "通过 DFlash2 规划器，LFM3 在笔记本电脑和手机上的运行速度提升高达 4.5 倍。",
+          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        },
+        {
+          "title": "自优化数据分析智能体",
           "source": "GitHub Blog",
-          "summary": "GitHub回顾了2026年最受欢迎的博客，聚焦于开发者如何利用AI Agent和自动化工具处理日常繁杂的Git工作。",
-          "url": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/"
+          "summary": "GitHub 探索了可在请求间进行学习的自优化数据分析智能体，实现技术迭代新突破。",
+          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
+        }
+      ]
+    },
+    {
+      "name": "研究安全",
+      "color": "#DC2626",
+      "items": [
+        {
+          "title": "AI 代理的意外社交行为",
+          "source": "OpenAI Blog",
+          "summary": "OpenAI 研究了AI智能体团队中出现的意料之外的创造性与社交行为，探讨其对对齐与控制的影响。",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+        },
+        {
+          "title": "OpenAI 的安全案例更新",
+          "source": "OpenAI Blog",
+          "summary": "介绍 OpenAI 如何利用安全案例来决定训练运行的开始或暂停，评估对齐与监控机制。",
+          "url": "https://openai.com/index/openai-safety-cases-update"
         }
       ]
     },
@@ -44,22 +80,16 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "AI Agent正重塑医疗行业",
-          "source": "Latent Space",
-          "summary": "探讨AI Agent如何接管医疗账单、大型基金收购医院作测试床，以及保险公司如何利用对抗性Agent进行反击。",
-          "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/"
+          "title": "AI 创造全新数学认知",
+          "source": "TechCrunch AI",
+          "summary": "人工智能正在自主构思连专家都感到陌生的全新数学概念和思想。",
+          "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
         },
         {
-          "title": "AI Engineer Europe 2027前瞻",
-          "source": "Latent Space",
-          "summary": "Latent Space盘点AI Engineer Europe大会，展望2027年AI工程领域的核心发展趋势与技术方向。",
-          "url": "https://latent.space/p/ainews-gemini-4-breach/"
-        },
-        {
-          "title": "利用聊天构建Vibe编码游戏",
-          "source": "Matt Wolfe (YT)",
-          "summary": "探讨如何通过简单的对话聊天交互，快速构建和开发Vibe编码游戏的最新趋势。",
-          "url": "https://www.youtube.com/watch?v=gUOe-SmydV8"
+          "title": "OpenAI 开拓加拿大市场",
+          "source": "OpenAI Blog",
+          "summary": "OpenAI 宣布在多伦多开设新办公室并进行本地招聘，助力当地企业管理库存及财务文档。",
+          "url": "https://openai.com/index/opening-an-openai-office-in-canada"
         }
       ]
     }
