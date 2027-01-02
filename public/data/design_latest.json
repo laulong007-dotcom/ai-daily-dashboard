@@ -1,65 +1,17 @@
 {
-  "date": "2027-01-01",
-  "weekday": "周五",
-  "headline": "探索 CSS 滚动叙事、原生多媒体样式重塑与前沿伪元素高亮技巧",
+  "date": "2027-01-02",
+  "weekday": "周六",
+  "headline": "探索2027开年数字视觉美学与创意桌面壁纸趋势",
   "categories": [
-    {
-      "name": "交互动效",
-      "color": "#7C3AED",
-      "items": [
-        {
-          "title": "基于动画时间轴的可重混滚动叙事",
-          "source": "CSS-Tricks",
-          "summary": "利用 CSS 动画时间轴打造高度个性化与技术感的沉浸式滚动叙事体验。",
-          "url": "https://css-tricks.com/scrollytelling-css-animation-timelines/"
-        }
-      ]
-    },
     {
       "name": "视觉美学",
       "color": "#EC4899",
       "items": [
         {
-          "title": "用 CSS 深度定制音视频媒体元素样式",
-          "source": "CSS-Tricks",
-          "summary": "深入探讨在 CSS 中美化原生 <audio> 与 <video> 标签的棘手地形与创意实现方案。",
-          "url": "https://css-tricks.com/styling-audio-video-css/"
-        },
-        {
-          "title": "利用 ::highlight() 打造定制文本高亮",
-          "source": "CSS-Tricks",
-          "summary": "探索 ::highlight() 伪元素在网页特定文本或片段上应用自定义高亮样式的强大能力。",
-          "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/"
-        }
-      ]
-    },
-    {
-      "name": "设计系统",
-      "color": "#2563EB",
-      "items": [
-        {
-          "title": "全新 frame-sizing 属性控制内联框架尺寸",
-          "source": "CSS-Tricks",
-          "summary": "通过 frame-sizing CSS 属性使 iframe 的水平或垂直尺寸自动适配其嵌入的文档。",
-          "url": "https://css-tricks.com/almanac/properties/f/frame-sizing/"
-        }
-      ]
-    },
-    {
-      "name": "创意前沿",
-      "color": "#059669",
-      "items": [
-        {
-          "title": "CSS random() 随机值的缓存机制解析",
-          "source": "CSS-Tricks",
-          "summary": "厘清 CSS 中随机返回值语境下的“缓存”概念，掌握动态样式的底层逻辑。",
-          "url": "https://css-tricks.com/css-random-cache/"
-        },
-        {
-          "title": "CSS 年终精选集：回顾与前沿技巧汇总",
-          "source": "CSS-Tricks",
-          "summary": "盘点年末最具价值的 CSS 干货内容，完美闭环一整年的前沿样式探索。",
-          "url": "https://css-tricks.com/newsletter/whats-important-24/"
+          "title": "2027年1月精美桌面壁纸日历合集",
+          "source": "Smashing Magazine",
+          "summary": "精选艺术家创作的2027年1月主题桌面壁纸与日历，为新一年的数字工作空间注入新鲜的视觉灵感与美学体验。",
+          "url": "https://smashingmagazine.com/2026/12/desktop-wallpaper-calendars-january-2027/"
         }
       ]
     }

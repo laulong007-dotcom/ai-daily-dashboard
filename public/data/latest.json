@@ -1,77 +1,23 @@
 {
-  "date": "2027-01-01",
-  "weekday": "周五",
-  "headline": "多模态与Agent技术持续突破，大模型向金融及跨领域深度应用演进",
+  "date": "2027-01-02",
+  "weekday": "周六",
+  "headline": "AI桌面控制技术持续演进，社交媒体算法掌控权成用户新焦点",
   "categories": [
-    {
-      "name": "模型发布",
-      "color": "#2563EB",
-      "items": [
-        {
-          "title": "Grok 5 登顶前沿榜单",
-          "source": "Latent Space",
-          "summary": "Grok 5 在 FrontierRSI 上表现优异，在知识工作和AI研究领域位居第一，重回行业最前沿。",
-          "url": "https://latent.space/p/ainews-grok-5/"
-        },
-        {
-          "title": "阿里发布 Qwen 3.5",
-          "source": "Latent Space",
-          "summary": "阿里巴巴推出 Qwen Image 3.5 图像模型与 Qwen Audio 4 语音合成模型，性能跻身全球前列。",
-          "url": "https://latent.space/p/ainews-grok-5/"
-        }
-      ]
-    },
     {
       "name": "产品应用",
       "color": "#059669",
       "items": [
         {
-          "title": "ChatGPT 金融版升级",
-          "source": "OpenAI Blog",
-          "summary": "面向金融服务的 ChatGPT 引入 GPT-6.3 Astra，大幅增强金融推理、搜索能力及公司筛查工具。",
-          "url": "https://openai.com/index/chatgpt-financial-services-updates"
+          "title": "OpenAI推出桌面语音控制",
+          "source": "Matt Wolfe (YT)",
+          "summary": "通过全新的Skydive功能，用户可在Mac端通过语音完全免手触操作Photoshop等电脑应用，支持实时打断与指令更改。",
+          "url": "https://www.youtube.com/shorts/gkcx22Z7lqs"
         },
         {
-          "title": "OpenAI 动画创作预览",
-          "source": "OpenAI Blog",
-          "summary": "展示了艺术家如何利用AI创建和精细化编辑全可编辑动画的深度预览功能。",
-          "url": "https://openai.com/index/animating-worlds"
-        }
-      ]
-    },
-    {
-      "name": "开发工具",
-      "color": "#7C3AED",
-      "items": [
-        {
-          "title": "LFM3 模型提速高达4.5倍",
-          "source": "Hugging Face",
-          "summary": "通过 DFlash2 规划器，LFM3 在笔记本电脑和手机上的运行速度提升高达 4.5 倍。",
-          "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
-        },
-        {
-          "title": "自优化数据分析智能体",
-          "source": "GitHub Blog",
-          "summary": "GitHub 探索了可在请求间进行学习的自优化数据分析智能体，实现技术迭代新突破。",
-          "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/"
-        }
-      ]
-    },
-    {
-      "name": "研究安全",
-      "color": "#DC2626",
-      "items": [
-        {
-          "title": "AI 代理的意外社交行为",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI 研究了AI智能体团队中出现的意料之外的创造性与社交行为，探讨其对对齐与控制的影响。",
-          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
-        },
-        {
-          "title": "OpenAI 的安全案例更新",
-          "source": "OpenAI Blog",
-          "summary": "介绍 OpenAI 如何利用安全案例来决定训练运行的开始或暂停，评估对齐与监控机制。",
-          "url": "https://openai.com/index/openai-safety-cases-update"
+          "title": "夺回社交媒体信息流掌控权",
+          "source": "TechCrunch AI",
+          "summary": "探讨在不卸载社交软件的前提下，用户如何通过主动干预和调整算法来重新掌握信息流的主导权。",
+          "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
         }
       ]
     },
@@ -80,16 +26,10 @@
       "color": "#D97706",
       "items": [
         {
-          "title": "AI 创造全新数学认知",
-          "source": "TechCrunch AI",
-          "summary": "人工智能正在自主构思连专家都感到陌生的全新数学概念和思想。",
-          "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
-        },
-        {
-          "title": "OpenAI 开拓加拿大市场",
-          "source": "OpenAI Blog",
-          "summary": "OpenAI 宣布在多伦多开设新办公室并进行本地招聘，助力当地企业管理库存及财务文档。",
-          "url": "https://openai.com/index/opening-an-openai-office-in-canada"
+          "title": "Anthropic近期决策引发争议",
+          "source": "Matt Wolfe (YT)",
+          "summary": "回顾近期AI领域的重大动态，解析Anthropic在产品运营或策略调整中遭遇的用户反馈与失误。",
+          "url": "https://www.youtube.com/watch?v=djqWBt0TY1A"
         }
       ]
     }

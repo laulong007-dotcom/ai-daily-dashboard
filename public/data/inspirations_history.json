@@ -1,7 +1,88 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "maxDays": 14,
   "entries": [
+    {
+      "date": "2027-01-02",
+      "weekday": "周六",
+      "intro": "当桌面语音 AI 带来全手触解放，我们更需要用电商体验中的精细指引，来对抗算法黑盒带来的掌控感失落。",
+      "sparks": [
+        {
+          "lens": "cross_pollination",
+          "lensLabel": "⚡ 跨界碰撞",
+          "color": "#2563EB",
+          "title": "用电商售前尺码指引，校准AI桌面语音控制",
+          "oneLiner": "把电商退货防范的图文指引逻辑，嵌入 AI 桌面语音工具，能大幅减少多应用实时打断带来的误操作。",
+          "insight": "AI 桌面语音控制虽然实现了免手触的多应用切换，但由于缺乏直观的“所见即所得”约束，极易引发误指令。借鉴电商减少退货率的售前图文指引与步骤确认机制，可以让 AI 在执行高危桌面操作前，先通过悬浮窗亮出意图卡片，让极速交互多一层“防呆阻尼”。",
+          "experiment": "在日常用语音驱动电脑时，强制要求 AI 在跨应用（如从浏览器到 Photoshop）前弹窗确认一步，测试误操作率变化。",
+          "sources": [
+            {
+              "title": "OpenAI推出桌面语音控制",
+              "channel": "AI 日报",
+              "url": "https://www.youtube.com/shorts/gkcx22Z7lqs"
+            },
+            {
+              "title": "高转化售前视觉与图文指南",
+              "channel": "电商详情页",
+              "url": "https://baymard.com/blog/ux-tips-reduce-ecommerce-return-rates"
+            }
+          ]
+        },
+        {
+          "lens": "ready_to_use",
+          "lensLabel": "🛠 拿来即用",
+          "color": "#059669",
+          "title": "信息流去肥增瘦：3步夺回算法掌控权",
+          "oneLiner": "不必卸载社交软件，通过主动干预信息流的“退货率”指标，建立个人专属的注意力主权防线。",
+          "insight": "面对被动喂养的信息流算法，用户往往走向极端：要么全盘接受，要么彻底卸载。高阶做法是引入电商优化结账体验的思路——找出让你“放弃思考”的滚动触发点，通过主动点踩、设定关键词白名单和高频干预，在算法漏斗中强行加入用户自定义的过滤摩擦。",
+          "experiment": "花 15 分钟清理各大社交软件的推荐设置，手动屏蔽最近 3 天让你产生负面情绪的 10 个高频内容标签。",
+          "sources": [
+            {
+              "title": "夺回社交媒体信息流掌控权",
+              "channel": "AI 日报",
+              "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
+            }
+          ]
+        },
+        {
+          "lens": "contrarian",
+          "lensLabel": "🤔 反常识一问",
+          "color": "#D97706",
+          "title": "为什么越“丝滑”的桌面AI，越在吞噬长线专注力？",
+          "oneLiner": "完全免手触的语音控制，可能正在剥夺人类在面对复杂工具时必须的思考摩擦力。",
+          "insight": "我们在追求 AI 桌面端“实时打断与免手触”的极致顺滑时，往往忽略了物理操作带来的天然思考缓冲。正如电商结账页需要适度的进度条来建立心理安全感一样，完全抹平摩擦力的数字交互，反而让人更容易陷入失控的多任务混乱中。",
+          "experiment": "在接下来的一小时内，关闭语音直连，体验一次每步操作必须人工按键确认的“慢节奏”工作流，记录焦虑感变化。",
+          "sources": [
+            {
+              "title": "OpenAI推出桌面语音控制",
+              "channel": "AI 日报",
+              "url": "https://www.youtube.com/shorts/gkcx22Z7lqs"
+            },
+            {
+              "title": "UI进度指示器与加载最佳实践",
+              "channel": "电商详情页",
+              "url": "https://baymard.com/blog/progress-indicator-ui-ux"
+            }
+          ]
+        },
+        {
+          "lens": "wild_spark",
+          "lensLabel": "🌌 自由发散",
+          "color": "#7C3AED",
+          "title": "把桌面壁纸日历，变成一座随时间推移坍塌的实体纸模",
+          "oneLiner": "跳出二维数字桌面的平面美学，用具象的物理耗损感来重新定义我们和数字日历的关系。",
+          "insight": "新年伊始的桌面壁纸往往千篇一律地追求精致。如果把 Smashing Magazine 的 1 月日历视觉，和物理世界的“撕日历/纸张老化”结合，让壁纸随着电脑开机时长或 CPU 负载呈现像素级的风化、折痕甚至物理坍塌，数字空间便拥有了真正流逝的时间刻度。",
+          "experiment": "为你的电脑主屏更换一张带有高反差极简线条的月历壁纸，并设想它如果每天被“烧掉”一个像素块会带来什么视觉张力。",
+          "sources": [
+            {
+              "title": "2027年1月精美桌面壁纸日历合集",
+              "channel": "视觉与动效",
+              "url": "https://smashingmagazine.com/2026/12/desktop-wallpaper-calendars-january-2027/"
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "weekday": "周五",
